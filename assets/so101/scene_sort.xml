@@ -1,0 +1,79 @@
+<mujoco model="SO-101 Red and Blue Sorting">
+  <include file="so101.xml"/>
+
+  <statistic center="0.17 0 0.105" extent="0.45"/>
+  <visual>
+    <headlight diffuse="0.66 0.66 0.66" ambient="0.33 0.33 0.33" specular="0.12 0.12 0.12"/>
+    <rgba haze="0.12 0.15 0.19 1"/>
+    <global azimuth="138" elevation="-38"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.23 0.29 0.36" rgb2="0.07 0.10 0.14"
+      width="128" height="768"/>
+    <texture type="2d" name="floor_pattern" builtin="checker" rgb1="0.16 0.20 0.25"
+      rgb2="0.19 0.23 0.28" width="128" height="128"/>
+    <material name="sort_floor" texture="floor_pattern" texrepeat="3 3" texuniform="true"
+      reflectance="0" specular="0"/>
+    <material name="sort_table" rgba="0.59 0.64 0.69 1" specular="0.12" shininess="0.15"/>
+    <material name="red_bin_mat" rgba="0.48 0.045 0.055 1" specular="0.1"/>
+    <material name="blue_bin_mat" rgba="0.045 0.17 0.50 1" specular="0.1"/>
+    <material name="red_block_mat" rgba="0.97 0.12 0.10 1" specular="0.20"/>
+    <material name="blue_block_mat" rgba="0.11 0.44 1.0 1" specular="0.20"/>
+  </asset>
+
+  <default>
+    <default class="sort_bin">
+      <geom type="box" friction="1.1 0.02 0.003"/>
+    </default>
+    <default class="sort_block">
+      <geom type="box" size="0.014 0.014 0.014" mass="0.020" condim="4"
+        friction="1.5 0.01 0.002" priority="1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light directional="true" pos="0.2 -0.4 0.8" dir="-0.2 0.3 -1"
+      diffuse="0.85 0.85 0.85" specular="0.28 0.28 0.28"/>
+    <light directional="true" pos="-0.4 0.5 0.6" dir="0.4 -0.3 -1"
+      diffuse="0.24 0.26 0.30" castshadow="false"/>
+    <camera name="overhead" pos="0.195 0 0.84" xyaxes="0 1 0 -1 0 0" fovy="45"/>
+    <geom name="floor" type="plane" pos="0 0 -0.036" size="0 0 0.06"
+      material="sort_floor"/>
+    <geom name="table" type="box" pos="0.16 0 -0.014" size="0.34 0.30 0.014"
+      material="sort_table" friction="0.9 0.01 0.001"/>
+
+    <body name="red_bin" pos="0.215 0.18 0" childclass="sort_bin">
+      <geom name="red_bin_floor" pos="0 0 0.002" size="0.050 0.045 0.002" material="red_bin_mat"/>
+      <geom pos="-0.048 0 0.015" size="0.002 0.045 0.011" material="red_bin_mat"/>
+      <geom pos="0.048 0 0.015" size="0.002 0.045 0.011" material="red_bin_mat"/>
+      <geom pos="0 -0.043 0.015" size="0.046 0.002 0.011" material="red_bin_mat"/>
+      <geom pos="0 0.043 0.015" size="0.046 0.002 0.011" material="red_bin_mat"/>
+    </body>
+    <body name="blue_bin" pos="0.215 -0.18 0" childclass="sort_bin">
+      <geom name="blue_bin_floor" pos="0 0 0.002" size="0.050 0.045 0.002" material="blue_bin_mat"/>
+      <geom pos="-0.048 0 0.015" size="0.002 0.045 0.011" material="blue_bin_mat"/>
+      <geom pos="0.048 0 0.015" size="0.002 0.045 0.011" material="blue_bin_mat"/>
+      <geom pos="0 -0.043 0.015" size="0.046 0.002 0.011" material="blue_bin_mat"/>
+      <geom pos="0 0.043 0.015" size="0.046 0.002 0.011" material="blue_bin_mat"/>
+    </body>
+
+    <body name="red_1" pos="0.25 -0.05 0.014">
+      <freejoint/>
+      <geom name="red_1" class="sort_block" material="red_block_mat"/>
+    </body>
+    <body name="blue_1" pos="0.25 0.05 0.014">
+      <freejoint/>
+      <geom name="blue_1" class="sort_block" material="blue_block_mat"/>
+    </body>
+    <body name="red_2" pos="0.32 0.065 0.014">
+      <freejoint/>
+      <geom name="red_2" class="sort_block" material="red_block_mat"/>
+    </body>
+    <body name="blue_2" pos="0.32 -0.065 0.014">
+      <freejoint/>
+      <geom name="blue_2" class="sort_block" material="blue_block_mat"/>
+    </body>
+  </worldbody>
+</mujoco>

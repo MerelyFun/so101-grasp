@@ -1,0 +1,9 @@
+-r requirements-sim.txt
+lerobot[pi,peft,dataset,smolvla]==0.7.0
+protobuf
+peft==0.22.0
+accelerate==1.16.0
+transformers==5.22.2
+av==15.1.0
+safetensors==0.8.0
+tokenizers==0.23.3

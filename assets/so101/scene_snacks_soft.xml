@@ -1,0 +1,5 @@
+<mujoco model="SO-101 Soft Snack Table">
+  <include file="scene_snacks.xml"/>
+  <include file="snack_soft_bread.xml"/>
+  <include file="snack_soft_jelly_pouch.xml"/>
+</mujoco>

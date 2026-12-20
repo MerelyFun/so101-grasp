@@ -1,0 +1,136 @@
+<mujoco model="SO-101 Snack Table">
+  <include file="so101.xml"/>
+  <include file="snack_fruits.xml"/>
+  <include file="snack_carton.xml"/>
+  <include file="snack_bowl.xml"/>
+  <include file="snack_loose_chips.xml"/>
+  <include file="snack_soft_bag.xml"/>
+
+  <!-- Smaller steps keep the thin loose chips from clipping through contacts. -->
+  <option timestep="0.002"/>
+  <statistic center="0.20 0.025 0.09" extent="0.36"/>
+  <visual>
+    <headlight ambient="0.32 0.33 0.34" diffuse="0.25 0.25 0.25" specular="0.08 0.08 0.08"/>
+    <rgba haze="0.19 0.23 0.27 1"/>
+    <global azimuth="132" elevation="-37" offwidth="1280" offheight="900"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.33 0.41 0.48" rgb2="0.11 0.15 0.20"
+      width="128" height="768"/>
+    <material name="snack_floor" rgba="0.20 0.25 0.29 1" specular="0"/>
+    <material name="snack_counter" rgba="0.47 0.54 0.57 1" specular="0.10" shininess="0.15"/>
+    <material name="snack_tray_base" rgba="0.72 0.79 0.68 1" specular="0.12"/>
+    <material name="snack_tray_rim" rgba="0.60 0.70 0.55 1" specular="0.20" shininess="0.30"/>
+  </asset>
+
+  <default>
+    <default class="chip_seam">
+      <equality solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light directional="true" pos="0.3 -0.35 0.7" dir="-0.35 0.17 -1"
+      diffuse="0.63 0.61 0.57" specular="0.24 0.23 0.20"/>
+    <light directional="true" pos="0.25 0.45 0.60" dir="-0.05 -0.55 -1"
+      diffuse="0.21 0.23 0.25" castshadow="false"/>
+    <camera name="overhead" pos="0.158 0.015 0.75" xyaxes="0 1 0 -1 0 0" fovy="38"/>
+    <body name="snack_camera_target" pos="0.192 0.030 0.075"/>
+    <camera name="snack_overview" mode="targetbody" target="snack_camera_target" pos="0.58 -0.43 0.51" fovy="45"/>
+    <body name="chip_bowl_camera_target" pos="0.140 0.196 0.016"/>
+    <camera name="bowl_closeup" mode="targetbody" target="chip_bowl_camera_target"
+      pos="0.242 0.078 0.186" fovy="34"/>
+    <body name="bag_test_camera_target" pos="0.205 -0.104 0.028"/>
+    <camera name="bag_closeup" mode="targetbody" target="bag_test_camera_target"
+      pos="0.368 -0.271 0.156" fovy="37"/>
+    <body name="chip_test_camera_target" pos="0.268 -0.025 0.016"/>
+    <camera name="chip_closeup" mode="targetbody" target="chip_test_camera_target"
+      pos="0.350 -0.109 0.212" fovy="32"/>
+
+    <geom name="snack_floor" type="plane" pos="0 0 -0.035" size="0 0 0.06"
+      material="snack_floor"/>
+    <geom name="snack_table" type="box" pos="0.155 0 -0.016" size="0.325 0.29 0.016"
+      material="snack_counter" friction="0.9 0.01 0.001"/>
+
+    <body name="snack_tray" pos="0.318 0.217 0">
+      <geom name="snack_tray_base" type="box" pos="0 0 0.002" size="0.067 0.042 0.002"
+        material="snack_tray_base" friction="0.9 0.01 0.001"/>
+      <geom type="box" pos="-0.065 0 0.008" size="0.002 0.042 0.004" material="snack_tray_rim"/>
+      <geom type="box" pos="0.065 0 0.008" size="0.002 0.042 0.004" material="snack_tray_rim"/>
+      <geom type="box" pos="0 -0.040 0.008" size="0.063 0.002 0.004" material="snack_tray_rim"/>
+      <geom type="box" pos="0 0.040 0.008" size="0.063 0.002 0.004" material="snack_tray_rim"/>
+    </body>
+
+    <!-- Staggered release heights let the chips settle into a loose pile under gravity. -->
+    <body name="loose_chip_01_left" pos="0.129 0.179 0.017" euler="0.14 -0.12 0.51">
+      <freejoint/>
+      <geom class="loose_chip_a_left"/>
+    </body>
+    <body name="loose_chip_01_right" pos="0.129 0.179 0.017" euler="0.14 -0.12 0.51">
+      <freejoint/>
+      <geom class="loose_chip_a_right"/>
+    </body>
+    <body name="loose_chip_02_left" pos="0.158 0.191 0.022" euler="-0.18 0.09 2.04">
+      <freejoint/>
+      <geom class="loose_chip_b_left"/>
+    </body>
+    <body name="loose_chip_02_right" pos="0.158 0.191 0.022" euler="-0.18 0.09 2.04">
+      <freejoint/>
+      <geom class="loose_chip_b_right"/>
+    </body>
+    <body name="loose_chip_03_left" pos="0.136 0.216 0.029" euler="0.23 0.15 -1.12">
+      <freejoint/>
+      <geom class="loose_chip_c_left"/>
+    </body>
+    <body name="loose_chip_03_right" pos="0.136 0.216 0.029" euler="0.23 0.15 -1.12">
+      <freejoint/>
+      <geom class="loose_chip_c_right"/>
+    </body>
+    <body name="loose_chip_04_left" pos="0.127 0.201 0.039" euler="0.24 0.31 -2.48">
+      <freejoint/>
+      <geom class="loose_chip_a_left"/>
+    </body>
+    <body name="loose_chip_04_right" pos="0.127 0.201 0.039" euler="0.24 0.31 -2.48">
+      <freejoint/>
+      <geom class="loose_chip_a_right"/>
+    </body>
+    <body name="loose_chip_05_left" pos="0.151 0.215 0.046" euler="-0.36 0.18 0.26">
+      <freejoint/>
+      <geom class="loose_chip_b_left"/>
+    </body>
+    <body name="loose_chip_05_right" pos="0.151 0.215 0.046" euler="-0.36 0.18 0.26">
+      <freejoint/>
+      <geom class="loose_chip_b_right"/>
+    </body>
+    <body name="loose_chip_06_left" pos="0.145 0.187 0.055" euler="-0.22 0.42 2.51">
+      <freejoint/>
+      <geom class="loose_chip_c_left"/>
+    </body>
+    <body name="loose_chip_06_right" pos="0.145 0.187 0.055" euler="-0.22 0.42 2.51">
+      <freejoint/>
+      <geom class="loose_chip_c_right"/>
+    </body>
+
+    <!-- A chip on the open tabletop gives the gripper room to reach both ends. -->
+    <body name="loose_chip_trial_left" pos="0.268 -0.025 0.007" euler="0 0 1.46">
+      <freejoint/>
+      <geom class="loose_chip_a_left"/>
+    </body>
+    <body name="loose_chip_trial_right" pos="0.268 -0.025 0.007" euler="0 0 1.46">
+      <freejoint/>
+      <geom class="loose_chip_a_right"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <weld name="chip_bond_01" class="chip_seam" body1="loose_chip_01_left" body2="loose_chip_01_right" torquescale="0.016"/>
+    <weld name="chip_bond_02" class="chip_seam" body1="loose_chip_02_left" body2="loose_chip_02_right" torquescale="0.016"/>
+    <weld name="chip_bond_03" class="chip_seam" body1="loose_chip_03_left" body2="loose_chip_03_right" torquescale="0.016"/>
+    <weld name="chip_bond_04" class="chip_seam" body1="loose_chip_04_left" body2="loose_chip_04_right" torquescale="0.016"/>
+    <weld name="chip_bond_05" class="chip_seam" body1="loose_chip_05_left" body2="loose_chip_05_right" torquescale="0.016"/>
+    <weld name="chip_bond_06" class="chip_seam" body1="loose_chip_06_left" body2="loose_chip_06_right" torquescale="0.016"/>
+    <weld name="chip_bond_trial" class="chip_seam" body1="loose_chip_trial_left" body2="loose_chip_trial_right" torquescale="0.016"/>
+  </equality>
+</mujoco>

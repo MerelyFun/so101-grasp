@@ -1,0 +1,39 @@
+# Local environments and machine-specific launchers
+.venv/
+.cache/
+.ruff_cache/
+.wsl/
+__pycache__/
+*.py[cod]
+*.log
+MUJOCO_LOG.TXT
+assets/so101-*/
+# Export selected datasets and checkpoints with tools/build_handoff.py.
+/handoff/
+/outputs/
+/models/
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.zip
+.env
+.env.*
+
+# Track demo reports and videos only.
+/outputs/**
+!/outputs/
+!/outputs/handoff-apple-v4/
+!/outputs/handoff-apple-v4/apple_36202.mp4
+!/outputs/handoff-apple-v4/snack_report.json
+!/outputs/so101-pi05-snacks-v4/
+!/outputs/so101-pi05-snacks-v4/comparison.json
+!/outputs/so101-pi05-snacks-v4/fixed/
+!/outputs/so101-pi05-snacks-v4/fixed/snack_report.json
+!/outputs/so101-pi05-snacks-v4/fresh/
+!/outputs/so101-pi05-snacks-v4/fresh/snack_report.json
+!/outputs/so101-smolvla-demo/
+!/outputs/so101-smolvla-demo/both_10000.mp4
+!/outputs/so101-smolvla-demo/eval_info.json
+!/outputs/so101-smolvla-eval/
+!/outputs/so101-smolvla-eval/eval_info.json

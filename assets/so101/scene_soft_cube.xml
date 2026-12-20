@@ -1,0 +1,40 @@
+<mujoco model="SO-101 Soft Cube Grasp">
+  <include file="so101.xml"/>
+
+  <option timestep="0.0001"/>
+  <statistic center="0.18 0 0.12" extent="0.44"/>
+  <visual>
+    <headlight ambient="0.32 0.34 0.38" diffuse="0.42 0.44 0.47" specular="0.09 0.09 0.09"/>
+    <global azimuth="138" elevation="-23" offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.24 0.30 0.39" rgb2="0.09 0.12 0.16"
+      width="128" height="768"/>
+    <material name="soft_demo_floor" rgba="0.13 0.17 0.21 1" reflectance="0" specular="0"/>
+    <material name="soft_demo_table" rgba="0.28 0.34 0.39 1" specular="0.10" shininess="0.15"/>
+  </asset>
+
+  <worldbody>
+    <light directional="true" pos="0.34 -0.35 0.75" dir="-0.22 0.30 -1"
+      diffuse="0.74 0.72 0.67" specular="0.24 0.22 0.19"/>
+    <light directional="true" pos="-0.30 0.40 0.58" dir="0.35 -0.35 -1"
+      diffuse="0.26 0.33 0.42" castshadow="false"/>
+    <body name="demo_camera_target" pos="0.18 0 0.125"/>
+    <camera name="demo" mode="targetbody" target="demo_camera_target" pos="0.61 -0.52 0.37" fovy="32"/>
+    <body name="detail_camera_target" pos="0.245 0 0.06"/>
+    <camera name="detail" mode="targetbody" target="detail_camera_target" pos="0.47 -0.075 0.145" fovy="34"/>
+
+    <geom name="floor" type="plane" pos="0 0 -0.032" size="0 0 0.06" material="soft_demo_floor"/>
+    <geom name="table" type="box" pos="0.15 0 -0.014" size="0.32 0.25 0.014"
+      material="soft_demo_table" friction="0.9 0.01 0.001"/>
+
+    <!-- The 34 mm vertex grid has a 1 mm collision radius around its surface. -->
+    <flexcomp name="soft_cube" type="grid" dim="3" count="3 3 3" spacing="0.017 0.017 0.017"
+      pos="0.245 0 0.019" radius="0.001" mass="0.018" rgba="0.98 0.19 0.37 1">
+      <contact condim="3" friction="1.6 0.008 0.001" selfcollide="none"/>
+      <elasticity young="3000" poisson="0.25" damping="0.0001"/>
+    </flexcomp>
+  </worldbody>
+</mujoco>

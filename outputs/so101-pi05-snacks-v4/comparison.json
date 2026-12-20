@@ -1,0 +1,4318 @@
+{
+  "complete": true,
+  "verified": true,
+  "missing_required_reports": [],
+  "missing_optional_reports": [],
+  "invalid_required_reports": [],
+  "invalid_input_reports": {},
+  "superseded_reports": {
+    "paired_retry": "outputs/so101-pi05-snacks-v4/paired_retry/snack_report.json"
+  },
+  "method": {
+    "attempt_caps": "Null denotes an untested cap. Cap 1 uses the first recorded rollout result. For a later cap that truncates actual retries, use the result after that rollout and mark the stop as attempt_limit. Otherwise use the final physical result.",
+    "failures": "Stop reasons count only failures under the physical grading criterion. A visually detected tray edge can also occur in a physically successful trial.",
+    "natural_retry": "The target is unplaced, stable and in the source region after the first attempt, the camera flags no other fruit at the tray, the arm was able to park and no fault was injected. The selection is checked against original repeated trials.",
+    "pair_matching": "Compare both fruit positions before the first rollout and each stage's image digest, predicted and applied command, and observed joint state with exact equality.",
+    "full_cohort_matching": "Compare each rollout's first approach image digest, starting joint state and both fruit positions. Invalid rows are excluded from comparison denominators, successes and failure counts."
+  },
+  "runs": {
+    "historical_fixed": {
+      "source": "outputs/so101-pi05-snacks-v3/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": null,
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36200,
+          "object": "banana"
+        },
+        {
+          "seed": 36201,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36202,
+          "object": "apple"
+        },
+        {
+          "seed": 36202,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "apple"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "apple"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36205,
+          "object": "apple"
+        },
+        {
+          "seed": 36205,
+          "object": "banana"
+        },
+        {
+          "seed": 36206,
+          "object": "apple"
+        },
+        {
+          "seed": 36206,
+          "object": "banana"
+        },
+        {
+          "seed": 36207,
+          "object": "apple"
+        },
+        {
+          "seed": 36207,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 16,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 3,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 4,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 3
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36206,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              },
+              {
+                "seed": 36202,
+                "object": "banana"
+              },
+              {
+                "seed": 36205,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 16,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 3,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 4,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 3
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36206,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              },
+              {
+                "seed": 36202,
+                "object": "banana"
+              },
+              {
+                "seed": 36205,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 16,
+        "successes": 8,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": []
+    },
+    "historical_fresh": {
+      "source": "outputs/so101-pi05-snacks-v3/fresh/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": null,
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 36600,
+          "object": "apple"
+        },
+        {
+          "seed": 36600,
+          "object": "banana"
+        },
+        {
+          "seed": 36601,
+          "object": "apple"
+        },
+        {
+          "seed": 36601,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 4,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 2,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 2,
+            "outside_pickup_region": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36600,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 4,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 2,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 2,
+            "outside_pickup_region": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36600,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 4,
+        "successes": 1,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": []
+    },
+    "fresh_v3": {
+      "source": "outputs/so101-pi05-snacks-v4/fresh_v3/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": null,
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "apple"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "apple"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "apple"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "apple"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 2,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 7,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 1,
+          "recovered_cases": [
+            {
+              "seed": 38004,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 12,
+        "successes": 2,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": []
+    },
+    "paired_retry": {
+      "source": "outputs/so101-pi05-snacks-v4/paired_retry_verified/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": "models/so101_pi05_snacks_v4/visual_adapter.npz",
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": true
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36600,
+          "object": "banana"
+        },
+        {
+          "seed": 36601,
+          "object": "apple"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 6,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              },
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 6,
+          "successes": 6,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 2,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 4,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 6,
+          "recovered_cases": [
+            {
+              "seed": 36200,
+              "object": "apple"
+            },
+            {
+              "seed": 36201,
+              "object": "banana"
+            },
+            {
+              "seed": 36203,
+              "object": "banana"
+            },
+            {
+              "seed": 36204,
+              "object": "banana"
+            },
+            {
+              "seed": 36600,
+              "object": "banana"
+            },
+            {
+              "seed": 36601,
+              "object": "apple"
+            }
+          ]
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 6,
+        "successes": 6,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": [],
+      "comparison_status": "valid"
+    },
+    "fixed": {
+      "source": "outputs/so101-pi05-snacks-v4/fixed/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": "models/so101_pi05_snacks_v4/visual_adapter.npz",
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 3,
+      "case_keys": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36200,
+          "object": "banana"
+        },
+        {
+          "seed": 36201,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36202,
+          "object": "apple"
+        },
+        {
+          "seed": 36202,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "apple"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "apple"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36205,
+          "object": "apple"
+        },
+        {
+          "seed": 36205,
+          "object": "banana"
+        },
+        {
+          "seed": 36206,
+          "object": "apple"
+        },
+        {
+          "seed": 36206,
+          "object": "banana"
+        },
+        {
+          "seed": 36207,
+          "object": "apple"
+        },
+        {
+          "seed": 36207,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        }
+      },
+      "reported_final": {
+        "trials": 16,
+        "successes": 16,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": [],
+      "comparison_status": "valid"
+    },
+    "fresh": {
+      "source": "outputs/so101-pi05-snacks-v4/fresh/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": "models/so101_pi05_snacks_v4/visual_adapter.npz",
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 3,
+      "case_keys": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "apple"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "apple"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "apple"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "apple"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 10,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 5,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 12,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 2,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": {
+          "trials": 12,
+          "successes": 12,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 2,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            }
+          ]
+        }
+      },
+      "reported_final": {
+        "trials": 12,
+        "successes": 12,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": [],
+      "comparison_status": "valid"
+    },
+    "fresh_paired_retry": {
+      "source": "outputs/so101-pi05-snacks-v4/fresh_paired_retry/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": "models/so101_pi05_snacks_v4/visual_adapter.npz",
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": true
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 8,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 8,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 2,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 8,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38000,
+              "object": "banana"
+            },
+            {
+              "seed": 38001,
+              "object": "banana"
+            },
+            {
+              "seed": 38002,
+              "object": "apple"
+            },
+            {
+              "seed": 38002,
+              "object": "banana"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            },
+            {
+              "seed": 38004,
+              "object": "banana"
+            },
+            {
+              "seed": 38005,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 8,
+        "successes": 8,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": [],
+      "comparison_status": "valid"
+    },
+    "early_retry": {
+      "source": "outputs/so101-pi05-snacks-v4/early_retry/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v3/adapter.safetensors",
+        "visual_adapter": "models/so101_pi05_snacks_v4/visual_adapter.npz",
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": true,
+        "adapt_on_retry_only": true
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36200,
+          "object": "banana"
+        },
+        {
+          "seed": 36201,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 4,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 2,
+            "target_at_tray_edge": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 4,
+          "successes": 3,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 2,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 2,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "target_at_tray_edge": 1
+          },
+          "failed_stop_reason_cases": {
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 2,
+          "recovered_cases": [
+            {
+              "seed": 36200,
+              "object": "apple"
+            },
+            {
+              "seed": 36201,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 4,
+        "successes": 3,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 2,
+      "successful_videos": [
+        {
+          "seed": 36200,
+          "object": "apple",
+          "attempts_executed": 2,
+          "recovered_on_retry": true,
+          "path": "outputs/so101-pi05-snacks-v4/early_retry/apple_36200.mp4",
+          "available": true
+        }
+      ]
+    },
+    "native_fresh": {
+      "source": "outputs/so101-pi05-snacks-v4/native_fresh/snack_report.json",
+      "config": {
+        "adapter": "models/so101_pi05_snacks_v4_native/adapter.safetensors",
+        "visual_adapter": null,
+        "controller": "stage_feedback_with_image_retry",
+        "camera": "overhead",
+        "image_size": 224,
+        "inference_steps": 2,
+        "fixed_noise_seed": 684,
+        "hold_grip": false,
+        "check_lift": false,
+        "adapt_on_retry_only": false
+      },
+      "recorded_max_attempts": 2,
+      "case_keys": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "apple"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "apple"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "apple"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "apple"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6,
+            "outside_pickup_region": 3,
+            "target_at_tray_edge": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "apple"
+              },
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6,
+            "outside_pickup_region": 3,
+            "target_at_tray_edge": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "apple"
+              },
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      },
+      "reported_final": {
+        "trials": 12,
+        "successes": 1,
+        "wrong_object_placements": 0
+      },
+      "early_empty_detected_attempts": 0,
+      "successful_videos": [],
+      "comparison_status": "valid"
+    }
+  },
+  "baseline_audits": {
+    "historical_fixed": {
+      "status": "valid",
+      "missing_cases": [],
+      "extra_cases": [],
+      "recorded_max_attempts": 2,
+      "no_injected_misses": true
+    },
+    "historical_fresh": {
+      "status": "valid",
+      "missing_cases": [],
+      "extra_cases": [],
+      "recorded_max_attempts": 2,
+      "no_injected_misses": true
+    },
+    "fresh_v3": {
+      "status": "valid",
+      "missing_cases": [],
+      "extra_cases": [],
+      "recorded_max_attempts": 2,
+      "no_injected_misses": true
+    }
+  },
+  "same_layout_comparisons": {
+    "fixed": {
+      "baseline_report": "historical_fixed",
+      "new_report": "fixed",
+      "status": "valid",
+      "same_cases": true,
+      "missing_cases": [],
+      "extra_cases": [],
+      "valid_cases": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36200,
+          "object": "banana"
+        },
+        {
+          "seed": 36201,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36202,
+          "object": "apple"
+        },
+        {
+          "seed": 36202,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "apple"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "apple"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36205,
+          "object": "apple"
+        },
+        {
+          "seed": 36205,
+          "object": "banana"
+        },
+        {
+          "seed": 36206,
+          "object": "apple"
+        },
+        {
+          "seed": 36206,
+          "object": "banana"
+        },
+        {
+          "seed": 36207,
+          "object": "apple"
+        },
+        {
+          "seed": 36207,
+          "object": "banana"
+        }
+      ],
+      "invalid_opening_cases": [],
+      "first_observation_checks": [
+        {
+          "seed": 36200,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7dc6ec90a8db6277",
+            "7dc6ec90a8db6277"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36200,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7dc6ec90a8db6277",
+            "7dc6ec90a8db6277"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36201,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "967ed970a556b2b5",
+            "967ed970a556b2b5"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36201,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "967ed970a556b2b5",
+            "967ed970a556b2b5"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36202,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "08e04a911eece09b",
+            "08e04a911eece09b"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36202,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "08e04a911eece09b",
+            "08e04a911eece09b"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36203,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0d66376d051cad14",
+            "0d66376d051cad14"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36203,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0d66376d051cad14",
+            "0d66376d051cad14"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36204,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "2f4eb670077499c5",
+            "2f4eb670077499c5"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36204,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "2f4eb670077499c5",
+            "2f4eb670077499c5"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36205,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "25aba7a8b07b11da",
+            "25aba7a8b07b11da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36205,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "25aba7a8b07b11da",
+            "25aba7a8b07b11da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36206,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "48c0c47293b36e8f",
+            "48c0c47293b36e8f"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36206,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "48c0c47293b36e8f",
+            "48c0c47293b36e8f"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36207,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5850f9edbbb1641a",
+            "5850f9edbbb1641a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 36207,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5850f9edbbb1641a",
+            "5850f9edbbb1641a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        }
+      ],
+      "matching_first_images": 16,
+      "baseline_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 16,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 3,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 4,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 3
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36206,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              },
+              {
+                "seed": 36202,
+                "object": "banana"
+              },
+              {
+                "seed": 36205,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 16,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 3,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 4,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 3
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 36206,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 36200,
+                "object": "banana"
+              },
+              {
+                "seed": 36202,
+                "object": "banana"
+              },
+              {
+                "seed": 36205,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      },
+      "new_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": {
+          "trials": 16,
+          "successes": 16,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 8,
+              "successes": 8,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        }
+      }
+    },
+    "fresh": {
+      "baseline_report": "fresh_v3",
+      "new_report": "fresh",
+      "status": "valid",
+      "same_cases": true,
+      "missing_cases": [],
+      "extra_cases": [],
+      "valid_cases": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "apple"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "apple"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "apple"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "apple"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "invalid_opening_cases": [],
+      "first_observation_checks": [
+        {
+          "seed": 38000,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0b61b8488b70fd45",
+            "0b61b8488b70fd45"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38000,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0b61b8488b70fd45",
+            "0b61b8488b70fd45"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38001,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "a7ff0ef27a77af1a",
+            "a7ff0ef27a77af1a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38001,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "a7ff0ef27a77af1a",
+            "a7ff0ef27a77af1a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38002,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7e03d29ab264d25a",
+            "7e03d29ab264d25a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38002,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7e03d29ab264d25a",
+            "7e03d29ab264d25a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38003,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "ed8f2b8bb061c4dd",
+            "ed8f2b8bb061c4dd"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38003,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "ed8f2b8bb061c4dd",
+            "ed8f2b8bb061c4dd"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38004,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "3b07a1a5fdb1c0da",
+            "3b07a1a5fdb1c0da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38004,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "3b07a1a5fdb1c0da",
+            "3b07a1a5fdb1c0da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38005,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5ace23e0e69fa2d6",
+            "5ace23e0e69fa2d6"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38005,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5ace23e0e69fa2d6",
+            "5ace23e0e69fa2d6"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        }
+      ],
+      "matching_first_images": 12,
+      "baseline_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 2,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 7,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 1,
+          "recovered_cases": [
+            {
+              "seed": 38004,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "new_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 10,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 5,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 5,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 12,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 2,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": {
+          "trials": 12,
+          "successes": 12,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 2,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            }
+          ]
+        }
+      }
+    },
+    "native_fresh": {
+      "baseline_report": "fresh_v3",
+      "new_report": "native_fresh",
+      "status": "valid",
+      "same_cases": true,
+      "missing_cases": [],
+      "extra_cases": [],
+      "valid_cases": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "apple"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "apple"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "apple"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "apple"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "invalid_opening_cases": [],
+      "first_observation_checks": [
+        {
+          "seed": 38000,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0b61b8488b70fd45",
+            "0b61b8488b70fd45"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38000,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "0b61b8488b70fd45",
+            "0b61b8488b70fd45"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38001,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "a7ff0ef27a77af1a",
+            "a7ff0ef27a77af1a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38001,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "a7ff0ef27a77af1a",
+            "a7ff0ef27a77af1a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38002,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7e03d29ab264d25a",
+            "7e03d29ab264d25a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38002,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "7e03d29ab264d25a",
+            "7e03d29ab264d25a"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38003,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "ed8f2b8bb061c4dd",
+            "ed8f2b8bb061c4dd"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38003,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "ed8f2b8bb061c4dd",
+            "ed8f2b8bb061c4dd"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38004,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "3b07a1a5fdb1c0da",
+            "3b07a1a5fdb1c0da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38004,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "3b07a1a5fdb1c0da",
+            "3b07a1a5fdb1c0da"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38005,
+          "object": "apple",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5ace23e0e69fa2d6",
+            "5ace23e0e69fa2d6"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        },
+        {
+          "seed": 38005,
+          "object": "banana",
+          "status": "valid",
+          "first_image_exact": true,
+          "first_image_digests": [
+            "5ace23e0e69fa2d6",
+            "5ace23e0e69fa2d6"
+          ],
+          "initial_joint_max_difference_rad": 0.0,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          }
+        }
+      ],
+      "matching_first_images": 12,
+      "baseline_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 2,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 7,
+            "outside_pickup_region": 1,
+            "target_at_tray_edge": 1,
+            "target_uncertain": 1
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              }
+            ],
+            "target_uncertain": [
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 1,
+          "recovered_cases": [
+            {
+              "seed": 38004,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "new_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6,
+            "outside_pickup_region": 3,
+            "target_at_tray_edge": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "apple"
+              },
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 12,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6,
+            "outside_pickup_region": 3,
+            "target_at_tray_edge": 2
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ],
+            "outside_pickup_region": [
+              {
+                "seed": 38003,
+                "object": "apple"
+              },
+              {
+                "seed": 38004,
+                "object": "apple"
+              },
+              {
+                "seed": 38005,
+                "object": "apple"
+              }
+            ],
+            "target_at_tray_edge": [
+              {
+                "seed": 38001,
+                "object": "apple"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      }
+    }
+  },
+  "paired_retry_audits": {
+    "historical": {
+      "baseline_reports": [
+        "historical_fixed",
+        "historical_fresh"
+      ],
+      "new_report": "paired_retry",
+      "status": "valid",
+      "expected_natural_retry_case_count": 6,
+      "no_injected_misses": true,
+      "original_natural_retryable_cases": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36600,
+          "object": "banana"
+        },
+        {
+          "seed": 36601,
+          "object": "apple"
+        }
+      ],
+      "actual_original_retry_cases": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36600,
+          "object": "banana"
+        },
+        {
+          "seed": 36601,
+          "object": "apple"
+        }
+      ],
+      "original_eligibility_matches_actual_retries": true,
+      "covers_all_original_natural_retries": true,
+      "missing_cases": [],
+      "extra_cases": [],
+      "invalid_first_attempt_cases": [],
+      "valid_cases": [
+        {
+          "seed": 36200,
+          "object": "apple"
+        },
+        {
+          "seed": 36201,
+          "object": "banana"
+        },
+        {
+          "seed": 36203,
+          "object": "banana"
+        },
+        {
+          "seed": 36204,
+          "object": "banana"
+        },
+        {
+          "seed": 36600,
+          "object": "banana"
+        },
+        {
+          "seed": 36601,
+          "object": "apple"
+        }
+      ],
+      "first_attempt_checks": [
+        {
+          "seed": 36200,
+          "object": "apple",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 36201,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 36203,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 36204,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 36600,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 36601,
+          "object": "apple",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        }
+      ],
+      "matching_first_attempts": 6,
+      "first_attempt_stages_compared": 54,
+      "all_first_attempts_match": true,
+      "baseline_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 6,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              },
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 6,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              },
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "3": null
+      },
+      "new_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 6,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 6
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 36200,
+                "object": "apple"
+              },
+              {
+                "seed": 36201,
+                "object": "banana"
+              },
+              {
+                "seed": 36203,
+                "object": "banana"
+              },
+              {
+                "seed": 36204,
+                "object": "banana"
+              },
+              {
+                "seed": 36600,
+                "object": "banana"
+              },
+              {
+                "seed": 36601,
+                "object": "apple"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 6,
+          "successes": 6,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 2,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 4,
+              "successes": 4,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 6,
+          "recovered_cases": [
+            {
+              "seed": 36200,
+              "object": "apple"
+            },
+            {
+              "seed": 36201,
+              "object": "banana"
+            },
+            {
+              "seed": 36203,
+              "object": "banana"
+            },
+            {
+              "seed": 36204,
+              "object": "banana"
+            },
+            {
+              "seed": 36600,
+              "object": "banana"
+            },
+            {
+              "seed": 36601,
+              "object": "apple"
+            }
+          ]
+        },
+        "3": null
+      },
+      "baseline_recorded_max_attempts": 2,
+      "new_recorded_max_attempts": 2,
+      "new_successful_videos": [
+        {
+          "seed": 36203,
+          "object": "banana",
+          "attempts_executed": 2,
+          "recovered_on_retry": true,
+          "path": "outputs/so101-pi05-snacks-v4/paired_retry/banana_36203.mp4",
+          "available": true,
+          "source": "prior_matching_recording",
+          "matches_verified_replay": true
+        }
+      ]
+    },
+    "fresh": {
+      "baseline_reports": [
+        "fresh_v3"
+      ],
+      "new_report": "fresh_paired_retry",
+      "status": "valid",
+      "expected_natural_retry_case_count": 8,
+      "no_injected_misses": true,
+      "original_natural_retryable_cases": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "actual_original_retry_cases": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "original_eligibility_matches_actual_retries": true,
+      "covers_all_original_natural_retries": true,
+      "missing_cases": [],
+      "extra_cases": [],
+      "invalid_first_attempt_cases": [],
+      "valid_cases": [
+        {
+          "seed": 38000,
+          "object": "apple"
+        },
+        {
+          "seed": 38000,
+          "object": "banana"
+        },
+        {
+          "seed": 38001,
+          "object": "banana"
+        },
+        {
+          "seed": 38002,
+          "object": "apple"
+        },
+        {
+          "seed": 38002,
+          "object": "banana"
+        },
+        {
+          "seed": 38003,
+          "object": "banana"
+        },
+        {
+          "seed": 38004,
+          "object": "banana"
+        },
+        {
+          "seed": 38005,
+          "object": "banana"
+        }
+      ],
+      "first_attempt_checks": [
+        {
+          "seed": 38000,
+          "object": "apple",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38000,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38001,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38002,
+          "object": "apple",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38002,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38003,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38004,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        },
+        {
+          "seed": 38005,
+          "object": "banana",
+          "status": "valid",
+          "stage_sequence_exact": true,
+          "stage_count_compared": 9,
+          "stage_fields_exact": {
+            "observed_image_digest": true,
+            "predicted_joint_target_rad": true,
+            "applied_joint_target_rad": true,
+            "observed_joint_state_rad": true
+          },
+          "stage_fields_mismatches": {
+            "observed_image_digest": [],
+            "predicted_joint_target_rad": [],
+            "applied_joint_target_rad": [],
+            "observed_joint_state_rad": []
+          },
+          "maximum_stage_difference_rad": {
+            "predicted_joint_target_rad": 0.0,
+            "applied_joint_target_rad": 0.0,
+            "observed_joint_state_rad": 0.0
+          },
+          "initial_centers_exact": true,
+          "initial_center_max_coordinate_difference_m": {
+            "apple": 0.0,
+            "banana": 0.0
+          },
+          "first_outcome_exact": true,
+          "first_attempt_exact": true
+        }
+      ],
+      "matching_first_attempts": 8,
+      "first_attempt_stages_compared": 72,
+      "all_first_attempts_match": true,
+      "baseline_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 8,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 8,
+          "successes": 1,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 1,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 7
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 1,
+          "recovered_cases": [
+            {
+              "seed": 38004,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "new_matched_cases_by_attempt_budget": {
+        "1": {
+          "trials": 8,
+          "successes": 0,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 0,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 0,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {
+            "attempt_limit": 8
+          },
+          "failed_stop_reason_cases": {
+            "attempt_limit": [
+              {
+                "seed": 38000,
+                "object": "apple"
+              },
+              {
+                "seed": 38000,
+                "object": "banana"
+              },
+              {
+                "seed": 38001,
+                "object": "banana"
+              },
+              {
+                "seed": 38002,
+                "object": "apple"
+              },
+              {
+                "seed": 38002,
+                "object": "banana"
+              },
+              {
+                "seed": 38003,
+                "object": "banana"
+              },
+              {
+                "seed": 38004,
+                "object": "banana"
+              },
+              {
+                "seed": 38005,
+                "object": "banana"
+              }
+            ]
+          },
+          "recovered_on_retry": 0,
+          "recovered_cases": []
+        },
+        "2": {
+          "trials": 8,
+          "successes": 8,
+          "wrong_object_placements": 0,
+          "by_fruit": {
+            "apple": {
+              "trials": 2,
+              "successes": 2,
+              "wrong_object_placements": 0
+            },
+            "banana": {
+              "trials": 6,
+              "successes": 6,
+              "wrong_object_placements": 0
+            }
+          },
+          "failed_stop_reason_counts": {},
+          "failed_stop_reason_cases": {},
+          "recovered_on_retry": 8,
+          "recovered_cases": [
+            {
+              "seed": 38000,
+              "object": "apple"
+            },
+            {
+              "seed": 38000,
+              "object": "banana"
+            },
+            {
+              "seed": 38001,
+              "object": "banana"
+            },
+            {
+              "seed": 38002,
+              "object": "apple"
+            },
+            {
+              "seed": 38002,
+              "object": "banana"
+            },
+            {
+              "seed": 38003,
+              "object": "banana"
+            },
+            {
+              "seed": 38004,
+              "object": "banana"
+            },
+            {
+              "seed": 38005,
+              "object": "banana"
+            }
+          ]
+        },
+        "3": null
+      },
+      "baseline_recorded_max_attempts": 2,
+      "new_recorded_max_attempts": 2,
+      "new_successful_videos": []
+    }
+  }
+}
+

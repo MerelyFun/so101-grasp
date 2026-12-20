@@ -1,0 +1,17 @@
+<mujocoinclude>
+  <asset>
+    <texture name="carton_print" type="2d" file="assets/snacks/carton_print.png"/>
+    <material name="carton_cardboard" texture="carton_print" specular="0.12" shininess="0.12"/>
+    <mesh name="carton_shell" file="snacks/carton.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="snack_carton" pos="0.326 0.067 0.0135" euler="0 0 1.39">
+      <freejoint/>
+      <geom name="carton_collision" type="box" size="0.036 0.0195 0.013" mass="0.038"
+        friction="1.0 0.012 0.001" condim="4" group="3" rgba="0 0 0 0"/>
+      <geom name="carton_printed_shell" type="mesh" mesh="carton_shell" material="carton_cardboard"
+        mass="0" contype="0" conaffinity="0" group="2"/>
+    </body>
+  </worldbody>
+</mujocoinclude>

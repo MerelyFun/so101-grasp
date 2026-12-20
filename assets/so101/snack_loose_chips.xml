@@ -1,0 +1,39 @@
+<mujocoinclude>
+  <asset>
+    <texture name="loose_chip_print" type="2d" file="assets/snacks/loose_chip_print.png"/>
+    <material name="loose_chip_surface" texture="loose_chip_print" specular="0.13" shininess="0.25"/>
+    <mesh name="loose_chip_a_left_mesh" file="snacks/breakable_chip_a_left.obj" inertia="exact" maxhullvert="64"/>
+    <mesh name="loose_chip_a_right_mesh" file="snacks/breakable_chip_a_right.obj" inertia="exact" maxhullvert="64"/>
+    <mesh name="loose_chip_b_left_mesh" file="snacks/breakable_chip_b_left.obj" inertia="exact" maxhullvert="64"/>
+    <mesh name="loose_chip_b_right_mesh" file="snacks/breakable_chip_b_right.obj" inertia="exact" maxhullvert="64"/>
+    <mesh name="loose_chip_c_left_mesh" file="snacks/breakable_chip_c_left.obj" inertia="exact" maxhullvert="64"/>
+    <mesh name="loose_chip_c_right_mesh" file="snacks/breakable_chip_c_right.obj" inertia="exact" maxhullvert="64"/>
+  </asset>
+
+  <default>
+    <default class="loose_chip">
+      <!-- The curved silhouette is visual geometry and its convex hull handles contact. -->
+      <geom type="mesh" material="loose_chip_surface" group="2" priority="1" condim="4"
+        friction="0.73 0.003 0.0005" solref="0.013 1" solimp="0.94 0.99 0.001"/>
+      <!-- Separate convex hulls keep both fragments collidable after the bond opens. -->
+      <default class="loose_chip_a_left">
+        <geom mesh="loose_chip_a_left_mesh" mass="0.0010"/>
+      </default>
+      <default class="loose_chip_a_right">
+        <geom mesh="loose_chip_a_right_mesh" mass="0.0011"/>
+      </default>
+      <default class="loose_chip_b_left">
+        <geom mesh="loose_chip_b_left_mesh" mass="0.0009"/>
+      </default>
+      <default class="loose_chip_b_right">
+        <geom mesh="loose_chip_b_right_mesh" mass="0.0009"/>
+      </default>
+      <default class="loose_chip_c_left">
+        <geom mesh="loose_chip_c_left_mesh" mass="0.0010"/>
+      </default>
+      <default class="loose_chip_c_right">
+        <geom mesh="loose_chip_c_right_mesh" mass="0.0010"/>
+      </default>
+    </default>
+  </default>
+</mujocoinclude>

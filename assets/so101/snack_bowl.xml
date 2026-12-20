@@ -1,0 +1,29 @@
+<mujocoinclude>
+  <asset>
+    <texture name="bowl_glaze" type="2d" file="assets/snacks/bowl_glaze.png"/>
+    <material name="bowl_ceramic" texture="bowl_glaze" specular="0.34" shininess="0.46"/>
+    <mesh name="bowl_shell" file="snacks/bowl_shell.obj" smoothnormal="true"/>
+    <mesh name="bowl_wall_lower" file="snacks/bowl_wall_lower.obj"/>
+    <mesh name="bowl_wall_upper" file="snacks/bowl_wall_upper.obj"/>
+  </asset>
+
+  <default>
+    <default class="snack_bowl_contact">
+      <geom group="3" rgba="0 0 0 0" condim="4" friction="0.74 0.008 0.0006"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="snack_bowl" pos="0.140 0.196 0">
+      <geom name="bowl_ceramic_shell" type="mesh" mesh="bowl_shell" material="bowl_ceramic"
+        group="2" contype="0" conaffinity="0" mass="0"/>
+      <geom name="bowl_floor" type="cylinder" class="snack_bowl_contact"
+        pos="0 0 0.003" size="0.0324 0.003"/>
+      <!-- Two convex wedges approximate the curved wall in each 15-degree sector. -->
+      <replicate count="24" euler="0 0 0.2617993878" sep="_">
+        <geom name="bowl_lower" type="mesh" mesh="bowl_wall_lower" class="snack_bowl_contact"/>
+        <geom name="bowl_upper" type="mesh" mesh="bowl_wall_upper" class="snack_bowl_contact"/>
+      </replicate>
+    </body>
+  </worldbody>
+</mujocoinclude>
