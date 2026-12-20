@@ -17,9 +17,9 @@
 |---|---|
 | 运行两套辅助分拣 | 下载下文项目包，按第 2 节安装。方块用 SmolVLA，苹果或香蕉用 π0.5 V4 |
 | 接真实 SO-101 | 先用 `bash tools/so101.sh devices` 枚举设备，再看[真机接入清单](docs/HANDOFF.md#真机接入顺序)。尚无可驱动真机抓放的命令 |
-| 继续 π0.5 八物品联合训练 | 额外下载 [SO101-training.zip](https://github.com/MerelyFun/so101-grasp/releases/download/v1.1.0/SO101-training.zip)（约 142 MB），含 47 条示范和第 640 步断点。按[训练手册](docs/TRAINING.md)导入、续训或从官方底模重新微调。上轮最终开发集持续抓起 0/32，本轮未评测 |
+| 继续 π0.5 八物品联合训练 | 额外下载 [SO101-training.zip](https://github.com/MerelyFun/so101-grasp/releases/download/v1.1.1/SO101-training.zip)（约 142 MB），含 47 条示范和第 640 步断点。按[训练手册](docs/TRAINING.md)导入、续训或从官方底模重新微调。上轮最终开发集持续抓起 0/32，本轮未评测 |
 
-两套 π0.5 共用一次下载的官方底模，各自的微调参数和控制方法不同。想继续研发的请用 v1.1.0 项目包。只跑演示可跳过训练包。
+两套 π0.5 共用一次下载的官方底模，各自的微调参数和控制方法不同。想继续研发的请用 v1.1.1 项目包。只跑演示可跳过训练包。
 
 ## 1. 拿到模型文件
 
@@ -142,3 +142,5 @@ bash tools/so101.sh pi-fruit --task both --seed 38000 --trials 6 --attempts 3 --
 ```
 
 [开发手册](docs/HANDOFF.md)包含底模下载来源、网络故障处理、仿真操作、真机接入前的检查。
+
+参与开发或使用编程代理维护项目时，请先读[开发与验收规范](AGENTS.md)。

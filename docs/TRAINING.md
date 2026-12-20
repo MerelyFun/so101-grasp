@@ -10,8 +10,8 @@
 
 ## 接着训练，推荐走这条
 
-1. 按 [README](../README.md) 安装 GPU 环境，用 v1.1.0 的 `SO101-project.zip` 解压到新目录，不要覆盖旧实验。只训练无需下载 SmolVLA。
-2. 从[同一发布页](https://github.com/MerelyFun/so101-grasp/releases/tag/v1.1.0)下载 **SO101-training.zip**（约 142 MB）放到项目根目录，与 README.md 并列。保持压缩状态。解压约 582 MB，另留训练输出和视频空间。
+1. 按 [README](../README.md) 安装 GPU 环境，用 v1.1.1 的 `SO101-project.zip` 解压到新目录，不要覆盖旧实验。只训练无需下载 SmolVLA。
+2. 从[同一发布页](https://github.com/MerelyFun/so101-grasp/releases/tag/v1.1.1)下载 **SO101-training.zip**（约 142 MB）放到项目根目录，与 README.md 并列。保持压缩状态。解压约 582 MB，另留训练输出和视频空间。
 3. 用 Ubuntu 终端在项目根目录逐行运行。已准备过 π0.5 的可跳过第一条。
 
 ```bash
