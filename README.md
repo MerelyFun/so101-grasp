@@ -11,6 +11,16 @@
 
 所有成绩都来自仿真。两套演示的成功率包含控制程序的辅助。目前没有真机驱动，也没有在 RTX 5090 上测试。**请先在电脑上运行，不要将仿真动作直接发送给真机。**
 
+## 先选你要做的事
+
+| 目标 | 下载与入口 |
+|---|---|
+| 运行两套辅助分拣 | 下载下文项目包，按第 2 节安装。方块用 SmolVLA，苹果或香蕉用 π0.5 V4 |
+| 接真实 SO-101 | 先用 `bash tools/so101.sh devices` 枚举设备，再看[真机接入清单](docs/HANDOFF.md#真机接入顺序)。尚无可驱动真机抓放的命令 |
+| 继续 π0.5 八物品联合训练 | 额外下载 [SO101-training.zip](https://github.com/MerelyFun/so101-grasp/releases/download/v1.1.0/SO101-training.zip)（约 142 MB），含 47 条示范和第 640 步断点。按[训练手册](docs/TRAINING.md)导入、续训或从官方底模重新微调。上轮最终开发集持续抓起 0/32，本轮未评测 |
+
+两套 π0.5 共用一次下载的官方底模，各自的微调参数和控制方法不同。想继续研发的请用 v1.1.0 项目包。只跑演示可跳过训练包。
+
 ## 1. 拿到模型文件
 
 无需登录 GitHub，直接打开[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)，下载 **`SO101-project.zip` 和 `SHA256SUMS.txt`** 到同一文件夹。Windows 示例用 `C:\SO101`，Ubuntu 用 `~/Downloads`。GitHub 自动生成的 `Source code` 和普通的 `git clone` 都缺少本项目训练的模型参数。已有完整 ZIP 可跳过下载，没有校验文件时跳过下面的 `sha256sum` 一行。
@@ -79,6 +89,15 @@ python -c "import torch; print(torch.cuda.get_device_name(0)); print(torch.ones(
 应看到 `No broken requirements found`、显卡名称及含 `2.` 和 `cuda:0` 的计算结果。原机使用 RTX 4070 Laptop 8 GB、torch 2.15.0+cu132、torchvision 0.29.2。安装示例用 CUDA 13.2 源提供的 torchvision 0.29.1。两项演示已用原机环境和缓存底模复跑，未在全新 5090 环境验证安装。每次重新打开 Ubuntu，先运行 `cd ~/so101 && source .venv/bin/activate`。
 
 ### 选 A 或 B，先跑一局
+
+下列快捷命令和后面的完整命令二选一。首次为所选模型运行 prepare，后续只需运行对应的 blocks 或 fruit。用 `bash tools/so101.sh help` 查看入口。
+
+```bash
+bash tools/so101.sh prepare smol
+bash tools/so101.sh blocks both    # 可换成 red 或 blue
+bash tools/so101.sh prepare pi05
+bash tools/so101.sh fruit apple    # 可换成 banana
+```
 
 **A · SmolVLA 方块分拣**　首次联网下载约 2.94 GB。先运行下面两行，模拟器会执行 “Sort the red and blue cubes into their matching bins.”
 
