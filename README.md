@@ -13,7 +13,7 @@
 
 ## 1. 拿到模型文件
 
-登录获得仓库访问权限的 GitHub 账号，打开[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)，下载 **`SO101-project.zip` 和 `SHA256SUMS.txt`** 到同一文件夹。Windows 示例用 `C:\SO101`，Ubuntu 用 `~/Downloads`。如果看到 404，请确认账号已接受仓库邀请。GitHub 自动生成的 `Source code` 和普通的 `git clone` 都缺少本项目训练的模型参数。已有完整 ZIP 可跳过下载，没有校验文件时跳过下面的 `sha256sum` 一行。
+无需登录 GitHub，直接打开[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)，下载 **`SO101-project.zip` 和 `SHA256SUMS.txt`** 到同一文件夹。Windows 示例用 `C:\SO101`，Ubuntu 用 `~/Downloads`。GitHub 自动生成的 `Source code` 和普通的 `git clone` 都缺少本项目训练的模型参数。已有完整 ZIP 可跳过下载，没有校验文件时跳过下面的 `sha256sum` 一行。
 
 **解压后可直接看录像。运行模型需要先安装依赖并下载所选底模，无需重新训练。** 底模是官方已经训练好的通用网络。约 359 MB 的项目包里保留了我们针对 SO-101 训练的参数、仿真程序和录像。首次准备完成后，两套演示都能在本机离线运行。
 
