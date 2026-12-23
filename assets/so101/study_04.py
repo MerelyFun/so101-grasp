@@ -20,7 +20,7 @@ def screen(policy,pre,post,folder,*,callback=None):
     print("Screen",folder,result["passes"],flush=True)
     return result
 
-def evaluate(policy,pre,post,model,step,folder,conditions,*,callback=None):
+def evaluate(policy,pre,post,model,step,folder,conditions,*,callback=None,scene_seed=50001):
     from study_physics_04 import score_extra
     path=model/f"step-{step}.safetensors"
     params=active(policy)
@@ -44,5 +44,5 @@ def evaluate(policy,pre,post,model,step,folder,conditions,*,callback=None):
         if dest.exists():
             from time import time_ns
             dest.rename(dest.with_name(dest.name+f"-partial-{time_ns()}"))
-        run(policy,pre,post,dest,swap=swap,noise_seed=seed,scorer=score_extra)
+        run(policy,pre,post,dest,seed=scene_seed,swap=swap,noise_seed=seed,scorer=score_extra)
         if callback: callback()

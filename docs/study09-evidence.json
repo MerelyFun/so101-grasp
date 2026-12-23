@@ -1,0 +1,1997 @@
+{
+  "development": {
+    "scene_seed": 50001,
+    "noise_seeds": [
+      101,
+      102
+    ],
+    "checkpoints": {
+      "08/2048": {
+        "sha256": "377ee9a9b1c6768c605dcafd3a4da3240f57e64730da26744a4e3bfed8159c51",
+        "first10_of_70": 31,
+        "totals": {
+          "target_contact": 10,
+          "target_pinched": 0,
+          "strict_grasp": 0,
+          "strict_placement": 0,
+          "wrong_contact": 13,
+          "wrong_grasp": 1,
+          "damage": 0,
+          "warning": 0
+        },
+        "scores": [
+          {
+            "name": "soft_bread",
+            "task": "Pick up the bread and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "chips_bag",
+            "task": "Pick up the bag of chips and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "banana",
+            "task": "Pick up the banana and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "apple",
+            "task": "Pick up the apple and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "snack_carton",
+            "task": "Pick up the oat cracker box and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "jelly_pouch",
+            "task": "Pick up the jelly pouch and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "bowl_chip",
+            "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 1,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "table_chip",
+            "task": "Pick up the potato chip from the table and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 4,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          }
+        ]
+      },
+      "09/256": {
+        "sha256": "39f37c9ef883c4e00d2392e8c63dbb1b1e060d84ae545cbf5a1746079a6dfce3",
+        "first10_of_70": 22,
+        "totals": {
+          "target_contact": 7,
+          "target_pinched": 1,
+          "strict_grasp": 0,
+          "strict_placement": 0,
+          "wrong_contact": 4,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        },
+        "scores": [
+          {
+            "name": "banana",
+            "task": "Pick up the banana and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "soft_bread",
+            "task": "Pick up the bread and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "chips_bag",
+            "task": "Pick up the bag of chips and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 1,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "table_chip",
+            "task": "Pick up the potato chip from the table and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "bowl_chip",
+            "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "apple",
+            "task": "Pick up the apple and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "jelly_pouch",
+            "task": "Pick up the jelly pouch and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "snack_carton",
+            "task": "Pick up the oat cracker box and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          }
+        ]
+      },
+      "09/512": {
+        "sha256": "79d9737e6b08fad0e085575001ba0dc9a5e624ce865fafeedcbeaed05d4ad68a",
+        "first10_of_70": 19,
+        "totals": {
+          "target_contact": 5,
+          "target_pinched": 0,
+          "strict_grasp": 0,
+          "strict_placement": 0,
+          "wrong_contact": 6,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        },
+        "scores": [
+          {
+            "name": "banana",
+            "task": "Pick up the banana and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "snack_carton",
+            "task": "Pick up the oat cracker box and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "soft_bread",
+            "task": "Pick up the bread and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "jelly_pouch",
+            "task": "Pick up the jelly pouch and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "bowl_chip",
+            "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "table_chip",
+            "task": "Pick up the potato chip from the table and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "apple",
+            "task": "Pick up the apple and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "chips_bag",
+            "task": "Pick up the bag of chips and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 3,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          }
+        ]
+      },
+      "09/1024": {
+        "sha256": "237b4434573ac4a1c939d35c7d6777bb82c6342c4f2d7356a3cfa7b52b2f6750",
+        "first10_of_70": 49,
+        "totals": {
+          "target_contact": 14,
+          "target_pinched": 4,
+          "strict_grasp": 3,
+          "strict_placement": 0,
+          "wrong_contact": 19,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        },
+        "scores": [
+          {
+            "name": "chips_bag",
+            "task": "Pick up the bag of chips and place it in the green tray.",
+            "count": 4,
+            "target_contact": 4,
+            "target_pinched": 3,
+            "target_lifted": 3,
+            "strict_grasp": 3,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 2,
+            "swapped_grasps": 1
+          },
+          {
+            "name": "apple",
+            "task": "Pick up the apple and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "jelly_pouch",
+            "task": "Pick up the jelly pouch and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 1,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "soft_bread",
+            "task": "Pick up the bread and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "banana",
+            "task": "Pick up the banana and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 3,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "snack_carton",
+            "task": "Pick up the oat cracker box and place it in the green tray.",
+            "count": 4,
+            "target_contact": 1,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 4,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "table_chip",
+            "task": "Pick up the potato chip from the table and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 4,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "bowl_chip",
+            "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 4,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          }
+        ]
+      },
+      "09/2048": {
+        "sha256": "c3964dd6a1bb6db435c434ce63e6154c7037167a1469d086f2fa7ff3fbf2be0d",
+        "first10_of_70": 63,
+        "totals": {
+          "target_contact": 19,
+          "target_pinched": 6,
+          "strict_grasp": 2,
+          "strict_placement": 0,
+          "wrong_contact": 3,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        },
+        "scores": [
+          {
+            "name": "chips_bag",
+            "task": "Pick up the bag of chips and place it in the green tray.",
+            "count": 4,
+            "target_contact": 4,
+            "target_pinched": 2,
+            "target_lifted": 2,
+            "strict_grasp": 2,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 1,
+            "swapped_grasps": 1
+          },
+          {
+            "name": "apple",
+            "task": "Pick up the apple and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "banana",
+            "task": "Pick up the banana and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 1,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "snack_carton",
+            "task": "Pick up the oat cracker box and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "soft_bread",
+            "task": "Pick up the bread and place it in the green tray.",
+            "count": 4,
+            "target_contact": 3,
+            "target_pinched": 1,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "jelly_pouch",
+            "task": "Pick up the jelly pouch and place it in the green tray.",
+            "count": 4,
+            "target_contact": 4,
+            "target_pinched": 2,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 0,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "bowl_chip",
+            "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+            "count": 4,
+            "target_contact": 0,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 1,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          },
+          {
+            "name": "table_chip",
+            "task": "Pick up the potato chip from the table and place it in the green tray.",
+            "count": 4,
+            "target_contact": 2,
+            "target_pinched": 0,
+            "target_lifted": 0,
+            "strict_grasp": 0,
+            "success": 0,
+            "strict_placement": 0,
+            "wrong_contact": 2,
+            "wrong_grasp": 0,
+            "damage": 0,
+            "warning": 0,
+            "original_grasps": 0,
+            "swapped_grasps": 0
+          }
+        ]
+      }
+    }
+  },
+  "independent": {
+    "checkpoint": "09/1024",
+    "task": "Pick up the bag of chips and place it in the green tray.",
+    "verified": {
+      "totals": {
+        "target_contact": 17,
+        "target_pinched": 7,
+        "target_lifted": 2,
+        "strict_grasp": 2,
+        "success": 0,
+        "strict_placement": 0,
+        "wrong_contact": 3,
+        "wrong_grasp": 0,
+        "damage": 0,
+        "warning": 0
+      },
+      "count": 20,
+      "by_layout": {
+        "original": {
+          "count": 10,
+          "target_contact": 8,
+          "target_pinched": 3,
+          "target_lifted": 1,
+          "strict_grasp": 1,
+          "success": 0,
+          "strict_placement": 0,
+          "wrong_contact": 1,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        },
+        "swap": {
+          "count": 10,
+          "target_contact": 9,
+          "target_pinched": 4,
+          "target_lifted": 1,
+          "strict_grasp": 1,
+          "success": 0,
+          "strict_placement": 0,
+          "wrong_contact": 2,
+          "wrong_grasp": 0,
+          "damage": 0,
+          "warning": 0
+        }
+      },
+      "grasp_rate": 0.1,
+      "passed": false
+    },
+    "zero_based": true,
+    "hz": 20,
+    "forecast_frame": 40,
+    "decisions": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "diagnostic_closure_rad": 0.35,
+    "limits": "Kinematic offsets relative to a single demonstration, not distances to the deformed bag. Only stored physics summaries are checked. They do not identify the release or slip time.",
+    "demo": {
+      "sha256": "82076af8cd2ce68cc1efc3e3d6ddabf4af92122443da3ed6b7618dba1e0c7e92",
+      "close_frame": 39,
+      "fully_closed_frame": 41,
+      "opening_frame": 107,
+      "fully_open_again": 114,
+      "jaw40_rad": 0.25566405057907104,
+      "episodes_by_object": {
+        "apple": 20,
+        "banana": 20,
+        "chips_bag": 1,
+        "jelly_pouch": 1,
+        "snack_carton": 1,
+        "soft_bread": 2,
+        "table_chip": 1,
+        "bowl_chip": 1
+      }
+    },
+    "summary": {
+      "count": 20,
+      "totals": {
+        "target_contact": 17,
+        "target_pinched": 7,
+        "target_lifted": 2,
+        "strict_grasp": 2,
+        "success": 0,
+        "strict_placement": 0,
+        "wrong_contact": 3,
+        "wrong_grasp": 0,
+        "damage": 0,
+        "warning": 0
+      },
+      "state40_median_error_mm": 63.89623804850676,
+      "state40_median_offset_mm": [
+        -22.08634343962086,
+        58.17008255576016,
+        -6.623531303919919
+      ],
+      "positive_y": 20,
+      "forecast40_median_error_mm": [
+        23.339280819415166,
+        50.89907036929252,
+        60.56211289332019,
+        76.17566873064304,
+        82.14312476772164
+      ],
+      "forecast40_errors_worse_at_execution": 19,
+      "forecast40_median_jaw_rad": [
+        0.2771977335214615,
+        0.2909670025110245,
+        0.517408698797226,
+        0.9719268083572388,
+        1.0098279118537903
+      ],
+      "forecast40_close_counts": [
+        16,
+        11,
+        7,
+        1,
+        0
+      ],
+      "closes": 10,
+      "median_first_close": 58.5,
+      "crosses_midpoint": 11,
+      "reopens": 1,
+      "clipped_trials": 18,
+      "clipped": 2953,
+      "clipped_through_40": 1,
+      "clipped_by_joint": [
+        0,
+        988,
+        1964,
+        1,
+        0,
+        0
+      ]
+    },
+    "trials": [
+      {
+        "seed": 81000,
+        "swap": false,
+        "noise": 4295048296,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": true,
+          "strict_grasp": true,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 111.65293177245839,
+          "held_seconds": 3.778,
+          "lifted": true,
+          "tray_contact": true,
+          "final_floor": true,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -25.84155653021682,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.5054734349250793,
+          0.20183062553405762,
+          0.35531553626060486,
+          0.856523871421814,
+          0.9716508984565735
+        ],
+        "forecast40_error_mm": [
+          32.36461679006241,
+          35.27670111914503,
+          31.136387485286257,
+          21.385166586749648,
+          37.649219725283416
+        ],
+        "state40_error_mm": 11.242746236850182,
+        "state40_offset_mm": [
+          -3.847109175477385,
+          7.060498174759758,
+          -7.858018800078096
+        ],
+        "first_close": 52,
+        "post_close_max_rad": 0.3390294313430786,
+        "clipped": 0,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81001,
+        "swap": true,
+        "noise": 4295048297,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 8.841049287535984,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -335.1111371081201,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.12236803025007248,
+          0.06236179918050766,
+          1.053545594215393,
+          0.9877012372016907,
+          1.1105196475982666
+        ],
+        "forecast40_error_mm": [
+          21.8283494845539,
+          50.881983790203925,
+          85.66876655755517,
+          79.48716859114745,
+          83.70190076430949
+        ],
+        "state40_error_mm": 61.73143669605954,
+        "state40_offset_mm": [
+          -26.323070696624143,
+          55.491921804349865,
+          -6.205871423100307
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 175,
+        "clipped_through_40": 1
+      },
+      {
+        "seed": 81002,
+        "swap": false,
+        "noise": 4295048298,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 0.0012345091379671602,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.17108213606843,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.1155783161520958,
+          0.12615907192230225,
+          0.6370499134063721,
+          1.0602329969406128,
+          1.0027755498886108
+        ],
+        "forecast40_error_mm": [
+          3.3515163008391813,
+          59.152218339281,
+          63.34448741679336,
+          88.38838912457922,
+          95.61284152878687
+        ],
+        "state40_error_mm": 80.32834844679014,
+        "state40_offset_mm": [
+          -24.027395066794895,
+          76.33344062392702,
+          -6.966612735504988
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 218,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81003,
+        "swap": true,
+        "noise": 4295048299,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 6.968209615428251,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -297.36776827092854,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.47159427404403687,
+          0.031038768589496613,
+          0.10575716942548752,
+          0.5442972779273987,
+          1.1480467319488525
+        ],
+        "forecast40_error_mm": [
+          22.433280911074995,
+          36.448602775130794,
+          64.08888709375606,
+          83.72700339299939,
+          92.87385363904302
+        ],
+        "state40_error_mm": 66.06103940095397,
+        "state40_offset_mm": [
+          -8.15914919751043,
+          65.23640364680085,
+          -6.457619556680797
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 308,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81004,
+        "swap": false,
+        "noise": 4295048300,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 8.196085707631434,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -364.4698238440273,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.24318072199821472,
+          0.17486423254013062,
+          0.4222545623779297,
+          0.7378853559494019,
+          0.951208770275116
+        ],
+        "forecast40_error_mm": [
+          24.245280727755336,
+          30.270673200308117,
+          19.09450458607445,
+          27.61213152759433,
+          37.260537372560684
+        ],
+        "state40_error_mm": 27.911012354706788,
+        "state40_offset_mm": [
+          -27.17949487966618,
+          5.225419335845018,
+          3.604810884827655
+        ],
+        "first_close": 107,
+        "post_close_max_rad": 0.6587525010108948,
+        "clipped": 104,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81005,
+        "swap": true,
+        "noise": 4295048301,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 45.57377698093017,
+          "held_seconds": 0.046,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -378.4141408482299,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.11974459141492844,
+          0.1884753704071045,
+          0.12281949073076248,
+          0.9866299033164978,
+          1.029499888420105
+        ],
+        "forecast40_error_mm": [
+          33.0514932126095,
+          31.05532269601938,
+          28.109418417833997,
+          39.17955495508031,
+          65.86454044350626
+        ],
+        "state40_error_mm": 36.180228899166956,
+        "state40_offset_mm": [
+          -25.226942740155238,
+          24.910647762979693,
+          -7.215951164593601
+        ],
+        "first_close": 76,
+        "post_close_max_rad": 0.2672511339187622,
+        "clipped": 243,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81006,
+        "swap": false,
+        "noise": 4295048302,
+        "score": {
+          "target_contact": false,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": false,
+          "pinched": false,
+          "peak_mm": 0.0012345091379636908,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.1701992813685,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.2596900165081024,
+          0.02026420831680298,
+          0.06195754557847977,
+          0.07777250558137894,
+          0.5085567235946655
+        ],
+        "forecast40_error_mm": [
+          52.65072091140342,
+          76.70241921823218,
+          84.41723495024478,
+          98.44633532908111,
+          97.73213913177888
+        ],
+        "state40_error_mm": 98.44877787634829,
+        "state40_offset_mm": [
+          18.999236512239293,
+          96.58808283453811,
+          -1.3903710465061625
+        ],
+        "first_close": 38,
+        "post_close_max_rad": 0.5085567235946655,
+        "clipped": 53,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81007,
+        "swap": true,
+        "noise": 4295048303,
+        "score": {
+          "target_contact": false,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": true,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": false,
+          "pinched": false,
+          "peak_mm": 0.0012345091379671602,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.17019928136267,
+        "other_contacts": [
+          "jelly_pouch"
+        ],
+        "forecast40_jaw_rad": [
+          0.2962370216846466,
+          0.6346650123596191,
+          0.5599341988563538,
+          1.0083658695220947,
+          1.0481364727020264
+        ],
+        "forecast40_error_mm": [
+          20.961485918367497,
+          129.56492660550012,
+          137.29053837766133,
+          148.1000192660462,
+          153.4165277417298
+        ],
+        "state40_error_mm": 146.38168335406834,
+        "state40_offset_mm": [
+          -21.959271706069586,
+          144.56587104418804,
+          -6.789443051159042
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 119,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81008,
+        "swap": false,
+        "noise": 4295048304,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 3.2086295769204134,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -317.63304264156363,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.2831176519393921,
+          0.43322837352752686,
+          0.47488319873809814,
+          0.968257486820221,
+          1.0459283590316772
+        ],
+        "forecast40_error_mm": [
+          27.05436901887133,
+          68.5279975772409,
+          33.613588240368145,
+          38.13365527663725,
+          65.75190482857109
+        ],
+        "state40_error_mm": 38.241570966525245,
+        "state40_offset_mm": [
+          -9.986408699529562,
+          36.155726370339934,
+          -7.446666496282242
+        ],
+        "first_close": 56,
+        "post_close_max_rad": 0.22473126649856567,
+        "clipped": 51,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81009,
+        "swap": true,
+        "noise": 4295048305,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": true,
+          "strict_grasp": true,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": true,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 68.98925908797338,
+          "held_seconds": 1.36,
+          "lifted": true,
+          "tray_contact": true,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -34.36086053957295,
+        "other_contacts": [
+          "snack_carton"
+        ],
+        "forecast40_jaw_rad": [
+          0.40746840834617615,
+          0.4185117483139038,
+          0.21330204606056213,
+          0.5032386779785156,
+          0.7198318839073181
+        ],
+        "forecast40_error_mm": [
+          51.475814989856495,
+          37.965260137552725,
+          28.65528443181042,
+          31.985709301207976,
+          16.162722569500456
+        ],
+        "state40_error_mm": 29.30069261757002,
+        "state40_offset_mm": [
+          7.842034882315318,
+          2.1598615095200415,
+          28.149033287727057
+        ],
+        "first_close": 56,
+        "post_close_max_rad": 0.34914281964302063,
+        "clipped": 0,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81010,
+        "swap": false,
+        "noise": 4295048306,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 4.140769099027537,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -292.82159316272555,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.3231610655784607,
+          0.16413557529449463,
+          0.12070176750421524,
+          0.8979493379592896,
+          1.0635160207748413
+        ],
+        "forecast40_error_mm": [
+          50.04865786768255,
+          47.102775196306325,
+          58.43757533104109,
+          97.50524662599796,
+          85.23662286243368
+        ],
+        "state40_error_mm": 52.06712161574827,
+        "state40_offset_mm": [
+          -17.365269045446468,
+          48.52132363514488,
+          -7.423862675313337
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 235,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81011,
+        "swap": true,
+        "noise": 4295048307,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 10.366493743910535,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -323.9438422132867,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.4014608860015869,
+          0.32391443848609924,
+          0.5684286952018738,
+          0.8341857194900513,
+          1.0096280574798584
+        ],
+        "forecast40_error_mm": [
+          24.496583887416836,
+          26.226324743561918,
+          30.353792429748886,
+          56.60886736008747,
+          76.4807415951193
+        ],
+        "state40_error_mm": 47.83420813094223,
+        "state40_offset_mm": [
+          -33.11190201619715,
+          33.682663812458046,
+          -7.562510884685583
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 251,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81012,
+        "swap": false,
+        "noise": 4295048308,
+        "score": {
+          "target_contact": false,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": true,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": false,
+          "pinched": false,
+          "peak_mm": 0.0012345091379671602,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.17019928136943,
+        "other_contacts": [
+          "jelly_pouch"
+        ],
+        "forecast40_jaw_rad": [
+          0.21606150269508362,
+          0.6424767374992371,
+          0.8733198046684265,
+          0.9755961298942566,
+          1.0665215253829956
+        ],
+        "forecast40_error_mm": [
+          27.303188541180262,
+          132.89538041543216,
+          134.88688981558346,
+          144.67747105746244,
+          139.9511685907066
+        ],
+        "state40_error_mm": 138.7556663798327,
+        "state40_offset_mm": [
+          -22.213415173172137,
+          136.9650623994122,
+          -0.5204044396803784
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 57,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81013,
+        "swap": true,
+        "noise": 4295048309,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 19.238439818606444,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -355.03881916461125,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.2712778151035309,
+          0.2580195665359497,
+          0.1821780800819397,
+          0.8910994529724121,
+          0.9660722613334656
+        ],
+        "forecast40_error_mm": [
+          14.308165626197013,
+          16.01302604505933,
+          17.22822195552216,
+          37.86069264296001,
+          45.992825828846165
+        ],
+        "state40_error_mm": 33.824507163960845,
+        "state40_offset_mm": [
+          -23.177730018433294,
+          23.654213170760826,
+          -6.882464336969694
+        ],
+        "first_close": 59,
+        "post_close_max_rad": 0.37100932002067566,
+        "clipped": 291,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81014,
+        "swap": false,
+        "noise": 4295048310,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 0.7485430015625096,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -332.4878207449769,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.26759469509124756,
+          0.19957131147384644,
+          1.0360311269760132,
+          1.0582106113433838,
+          1.023535132408142
+        ],
+        "forecast40_error_mm": [
+          37.75312340420903,
+          59.84745045869731,
+          76.42125278178177,
+          74.58273869996594,
+          80.5843487711338
+        ],
+        "state40_error_mm": 75.12177723022157,
+        "state40_offset_mm": [
+          -1.078458322920909,
+          74.31832161828567,
+          10.904375897492324
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 179,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81015,
+        "swap": true,
+        "noise": 4295048311,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 6.203976403693499,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -335.186212998515,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.31375136971473694,
+          0.42055201530456543,
+          1.122550129890442,
+          1.0353710651397705,
+          1.0538545846939087
+        ],
+        "forecast40_error_mm": [
+          14.25076938182046,
+          43.617307811104084,
+          62.68665045559929,
+          77.76859876132013,
+          78.97189241092155
+        ],
+        "state40_error_mm": 68.85123480895145,
+        "state40_offset_mm": [
+          -31.354039953656212,
+          60.84824330717046,
+          -7.409993234361465
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 182,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81016,
+        "swap": false,
+        "noise": 4295048312,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 8.725982680599824,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -330.945114269732,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.3148271441459656,
+          0.4368544816970825,
+          1.0312411785125732,
+          0.9986621737480164,
+          0.9723460078239441
+        ],
+        "forecast40_error_mm": [
+          21.28770856313616,
+          50.91615694838111,
+          48.13376335042312,
+          66.88253694418215,
+          87.90749404391208
+        ],
+        "state40_error_mm": 67.36474346112684,
+        "state40_offset_mm": [
+          -5.4798399646420535,
+          67.12407764296074,
+          -1.5291226658187007
+        ],
+        "first_close": 77,
+        "post_close_max_rad": 0.34915927052497864,
+        "clipped": 41,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81017,
+        "swap": true,
+        "noise": 4295048313,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 0.8037876161801852,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.498436885212,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.16650456190109253,
+          0.46535855531692505,
+          0.7589365243911743,
+          0.9973871111869812,
+          0.9464855790138245
+        ],
+        "forecast40_error_mm": [
+          11.910988357489481,
+          61.00850232133614,
+          95.66504650425003,
+          91.19663567483056,
+          86.63070284384605
+        ],
+        "state40_error_mm": 74.1300715885825,
+        "state40_offset_mm": [
+          -27.942539717205506,
+          68.32958806722313,
+          6.74902825926492
+        ],
+        "first_close": 167,
+        "post_close_max_rad": 0.24680277705192566,
+        "clipped": 156,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81018,
+        "swap": false,
+        "noise": 4295048314,
+        "score": {
+          "target_contact": true,
+          "target_pinched": false,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": false,
+          "peak_mm": 0.5484462231944778,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -333.7610735472269,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.22145351767539978,
+          0.8088904023170471,
+          1.0110797882080078,
+          1.0177174806594849,
+          1.0100277662277222
+        ],
+        "forecast40_error_mm": [
+          12.153844805760807,
+          76.55224262829331,
+          71.09223606576424,
+          77.98496979656176,
+          75.54540797837151
+        ],
+        "state40_error_mm": 78.81676036007946,
+        "state40_offset_mm": [
+          -3.414368311423374,
+          67.42555806980651,
+          40.67207791184622
+        ],
+        "first_close": null,
+        "post_close_max_rad": null,
+        "clipped": 232,
+        "clipped_through_40": 0
+      },
+      {
+        "seed": 81019,
+        "swap": true,
+        "noise": 4295048315,
+        "score": {
+          "target_contact": true,
+          "target_pinched": true,
+          "target_lifted": false,
+          "strict_grasp": false,
+          "success": false,
+          "strict_placement": false,
+          "wrong_contact": false,
+          "wrong_grasp": false,
+          "damage": false,
+          "warning": false
+        },
+        "item": {
+          "contact": true,
+          "pinched": true,
+          "peak_mm": 1.0011392991393937,
+          "held_seconds": 0.0,
+          "lifted": false,
+          "tray_contact": false,
+          "final_floor": false,
+          "final_in_tray": false,
+          "broken": null
+        },
+        "margin_mm": -324.8298510426638,
+        "other_contacts": [],
+        "forecast40_jaw_rad": [
+          0.3036225438117981,
+          0.479114830493927,
+          0.07177834957838058,
+          0.7087123394012451,
+          0.7975667715072632
+        ],
+        "forecast40_error_mm": [
+          15.470362513053221,
+          61.54877544625368,
+          43.64291384326005,
+          64.68598467156576,
+          84.3466277602036
+        ],
+        "state40_error_mm": 52.23361456791733,
+        "state40_offset_mm": [
+          -25.332992718470393,
+          45.12762420433482,
+          -7.077252604507311
+        ],
+        "first_close": 58,
+        "post_close_max_rad": 0.48749667406082153,
+        "clipped": 58,
+        "clipped_through_40": 0
+      }
+    ]
+  }
+}

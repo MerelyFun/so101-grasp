@@ -45,7 +45,9 @@ def train(args,cfg,policy,data):
         from study_resume_04 import save_state, restore_state
         check(args.mode in ("expert","dual") and (args.steps,args.micro)==(2048 if expanded else 512,4),"Unexpected configuration")
     out=args.model
-    out.mkdir(parents=True,exist_ok=args.resume)
+    probe=getattr(args,"probe",False)
+    if not probe:
+        out.mkdir(parents=True,exist_ok=args.resume)
     pre,post=make_pi05_pre_post_processors(cfg,stats)
     params=list(active(policy).values())
     preset=cfg.get_optimizer_preset()
@@ -80,11 +82,14 @@ def train(args,cfg,policy,data):
         recipe.update(plan_sha256=args.plan_sha,sampling="weighted")
         if expanded:
             recipe.update(sampling="balanced_without_replacement",expanded=True)
+            if "sampling" in plan:
+                recipe.update(sampling=plan["sampling"],baseline_sha256=plan["baseline_sha256"],
+                              development=plan["development"])
         if getattr(args,"parent",None):
             recipe.update(parent=args.parent,seed=args.train_seed,optimizer_reset=True)
     if args.resume:
         check(json.loads((out/"recipe.json").read_text())==recipe,"Changed recipe")
-    else:
+    elif not probe:
         save(out/"recipe.json",recipe)
     if not args.resume and args.mode!="expert" and not dual:
         policy.peft_config["default"].save_pretrained(out)
@@ -169,6 +174,10 @@ def train(args,cfg,policy,data):
                     print(group,len(gradients),"B gradient minimum",min(gradients),flush=True)
             before=params[-1].detach().clone()
         norm=torch.nn.utils.clip_grad_norm_(params,preset.grad_clip_norm,error_if_nonfinite=True)
+        if probe:
+            check(all(p.grad is not None and torch.isfinite(p.grad).all() for p in params),"Bad gradients")
+            print("CUDA probe OK:",len(params),"gradients, loss",total,"no updates",flush=True)
+            return stats
         lr=opt.param_groups[0]["lr"]
         opt.step()
         sched.step()

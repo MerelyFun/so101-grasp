@@ -2,6 +2,8 @@
 
 [返回首页](../README.md) · [已安装环境，直接跑一局](#运行演示)
 
+只训练八物品 π0.5 可直接按[第 10 轮命令](STUDY10.md)克隆仓库。下文的项目包用于复现两项辅助演示。
+
 从[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)下载 `SO101-project.zip` 和 `SHA256SUMS.txt`。Windows 用户把两个文件放进新建的 `C:\SO101` 文件夹，Ubuntu 用户放在 `~/Downloads`。暂时不要解压。只跑演示无需训练包。
 
 下面按 Windows 11 + NVIDIA 显卡编写，建议预留 50 GB 空间。无需连接机械臂。原生 Ubuntu 24.04 用户装好 NVIDIA 驱动后直接从第 2 步开始。
@@ -56,7 +58,7 @@ python -c "import torch; print(torch.cuda.get_device_name(0)); print(torch.ones(
 
 应看到 `No broken requirements found`、显卡名称及含 `2.` 和 `cuda:0` 的计算结果。原机使用 RTX 4070 Laptop 8 GB、torch 2.15.0+cu132、torchvision 0.29.2。安装示例用 CUDA 13.2 源提供的 torchvision 0.29.1。两项演示已用原机环境和缓存底模复跑，未在全新 5090 环境验证安装。每次重新打开 Ubuntu，先运行 `cd ~/so101 && source .venv/bin/activate`。
 
-要接着训练八物品策略，完成第 3 步后直接进入[训练手册](TRAINING.md)。无需安装 SmolVLA 权重。
+要训练八物品策略，完成第 3 步后进入[第 10 轮计划](STUDY10.md)或[历史训练手册](TRAINING.md)。无需安装 SmolVLA 权重。
 
 ## 运行演示
 

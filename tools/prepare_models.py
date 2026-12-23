@@ -71,7 +71,9 @@ def pi05(download_only=False):
     install(tok/"tokenizer.model",download,"8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6")
     if not download_only:
         install(tok/"tokenizer.json",convert,"b6582269707de71b7c478645a62438356a8be0081b9974f3acb2141e071f67a8")
-    check(tok/"tokenizer_config.json","a9586f75121aedb041219078158fa41f7e734223aa88009817576c5b9ff7bf1b")
+    install(tok/"tokenizer_config.json",
+            lambda f: f.write((ROOT/"tools/pi05-tokenizer-config.json").read_bytes()),
+            "a9586f75121aedb041219078158fa41f7e734223aa88009817576c5b9ff7bf1b")
     fetch("lerobot/pi05_base",PI,base,"config.json","367869712a2847c27e95c431ecb03f17bec4eee01a63995e2fb2d91940752b53")
     fetch("lerobot/pi05_base",PI,base,"model.safetensors","0eb11ca9587678c1d2ef8cf32807c29f8ce53a2bfdfc1aa4a4c96f16fca59b0f")
     print("PI05 source files verified" if download_only else "Verified PI05 and tokenizer")

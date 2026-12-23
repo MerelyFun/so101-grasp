@@ -6,13 +6,15 @@ from study_goal_eval import _strict, _totals
 from snacks_joint import ENGLISH, prompt, save, digest
 
 
-def rank(folder):
+def rank(folder, *, scene_seed=50001, noise_seeds=(101,102)):
+    if len(noise_seeds)!=2 or len(set(noise_seeds))!=2:
+        raise ValueError("Expected two distinct development noise seeds")
     screen=json.loads((folder/"screen.json").read_text())
     source=json.loads((folder/"source.json").read_text())
     if digest(Path(source["file"]))!=source["sha256"]:
         raise ValueError("Checkpoint no longer matches evaluation")
     cases={}
-    for seed in (101,102):
+    for seed in noise_seeds:
         for swap in (False,True):
             tag=f"noise-{seed}-{'swap' if swap else 'original'}"
             path=folder/tag/"report.json"
@@ -23,7 +25,7 @@ def rank(folder):
             assert [r["target"] for r in report["trials"]]==list(ENGLISH)
             for r in report["trials"]:
                 name=r["target"]
-                assert r["swap"]==swap and r["seed"]==50001 and r["frames"]==250
+                assert r["swap"]==swap and r["seed"]==scene_seed and r["frames"]==250
                 assert r["task"]==prompt(name) and r["encoder_inputs"]==[r["task"]]*25
                 assert len(r["physics"]["items"])==13
                 cases.setdefault(name,[]).append(dict(r,**_strict(name,r)))
