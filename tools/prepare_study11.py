@@ -84,7 +84,7 @@ def download(path):
         with urllib.request.urlopen(request, timeout=120) as src, path.open("xb") as dst:
             shutil.copyfileobj(src, dst)
     except (OSError, http.client.HTTPException) as exc:
-        raise ValueError(f"下载失败。若 v1.3.0 尚未上线，请使用一体包，或将 {ARCHIVE} 放到项目根目录后重试。\n{URL}\n{exc}") from exc
+        raise ValueError(f"下载失败。请使用一体包，或从 v1.3.0 手动下载 {ARCHIVE} 放到项目根目录后重试。\n{URL}\n{exc}") from exc
 
 
 def stage(root, archive, temp):

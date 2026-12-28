@@ -1,0 +1,1918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>LeRobot 训练控制台 · π0.5 与 VLA-JEPA</title>
+<style>
+:root {
+  --ink:#111527;--text:#32384e;--muted:#626a80;--line:#d8dfeb;--border:#c0c9da;
+  --violet:#4d31ec;--pale:#f0edff;--teal:#0fa9ae;--green:#09835c;--amber:#a9540c;
+  font:clamp(14px,min(1.12vw,1.68vh),18px)/1.45 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  color:var(--ink);background:#f2f5fb;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ol,dl,dd,fieldset,pre{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,label.preset{cursor:pointer}
+button,a,input,select,label.preset{transition:background-color .15s,border-color .15s,box-shadow .15s}
+button{border:1px solid var(--border);background:white;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:.5rem 1rem;
+ border-radius:.48rem;line-height:1.3;font-weight:500;white-space:nowrap}
+button:hover:not(:disabled){background:#f7f7ff;border-color:#9b90ec}
+button:disabled{opacity:.52;cursor:not-allowed}
+button.primary{color:#fff;border-color:var(--violet);background:var(--violet);box-shadow:0 2px 4px #3615b11a}
+button.primary:hover:not(:disabled){background:#3820c7}
+button.link{border:0;background:none;padding:.25rem;color:var(--violet);gap:.34rem}
+button.link:hover:not(:disabled){background:#f2efff}
+button.square{padding:.45rem .6rem}
+:focus-visible{outline:3px solid #8e83fa;outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.defs{position:absolute;width:0;height:0}
+.row,header,.brand,.tools,.intro,h1,h2,h3,.actions,.trackhead,.stage,.stats,.tabbar,.legend,.local,.presetsTitle,.preset,.legend span,.details,.tabs,.online,.status,.checkline,.smallrow{
+ display:flex;align-items:center
+}
+.row,header,.intro,.trackhead,.tabbar,.local,.details,.checkline,.smallrow{justify-content:space-between;gap:.7rem}
+header{background:#fff;min-height:3.4rem;padding:.52rem max(1.65rem,calc((100% - 91rem)/2 + .55rem));border-bottom:1px solid var(--line);box-shadow:0 2px 9px #25356008}
+.brand{gap:.9rem;white-space:nowrap;font-size:1.19rem}
+.brand b{font-size:1.58rem;line-height:1.1;letter-spacing:-.015em}
+.brand svg{color:var(--violet);width:2.4em;height:1.8em}
+.brand span{border-left:1px solid #a4aab8;padding-left:1.22rem;margin-left:.42rem;line-height:1.2}
+.tools{gap:1.2rem}
+.tools button{min-height:2.18rem;padding-block:.32rem}
+.online,.status{color:var(--muted);font-size:.96rem;gap:.54rem}
+.online:before,.status:before{content:"";width:.65em;height:.65em;border-radius:50%;background:#adb5c5;flex:none}
+.good:before{background:#16bf72}
+.red:before{background:#e77a20}
+.work:before{background:var(--violet);box-shadow:0 0 0 .22rem #eeeaff}
+main{max-width:93.5rem;margin:auto;padding:0 1.35rem 1.15rem}
+.intro{padding:1.47rem .9rem 1.36rem}
+h1{font-size:2.23rem;letter-spacing:-.02em;line-height:1.32;gap:1.2rem}
+h1 small{font-size:.95rem;border:1px solid #baaaff;background:var(--pale);letter-spacing:0;padding:.21rem .6rem;border-radius:.44rem;color:#4e34c1;font-weight:500}
+.intro p{margin-top:.35rem;color:var(--muted);font-size:1rem}
+.actions{gap:1.1rem}
+.actions button{height:2.9rem;min-width:10.3rem;font-size:1.12rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.12rem}
+.left{display:flex;flex-direction:column;gap:.82rem;min-width:0}
+.panel{background:#fff;border:1px solid #d2dbe9;border-radius:.95rem;min-width:0;padding:1.05rem 1.4rem;box-shadow:0 1px 2px #2b446404}
+h2,h3{font-size:1.34rem;gap:.67rem;line-height:1.3}
+h3{font-size:1.14rem}
+h2 svg,h3 svg{width:1.26em;height:1.26em}
+.status{margin-left:.86rem;font-weight:400}
+.subtle,.saved{color:var(--muted);font-size:.95rem}
+.trackhead{align-items:baseline;margin: .62rem 0 .57rem}
+.trackhead b{font-size:2.42rem;letter-spacing:-.02em;line-height:1.2}
+.trackhead span{font-size:1.16rem;color:var(--muted);margin-left:.48rem}
+.trackhead strong{font-size:1.53rem;font-weight:600}
+.meter{height:.69rem;border-radius:1rem;overflow:hidden;background:#e3e7f1}
+.meter i{display:block;height:100%;border-radius:inherit;background:var(--violet);width:0;transition:width .4s}
+.stage{list-style:none;padding:1.4rem 0 .94rem;counter-reset:stage}
+.stage li{text-align:center;width:20%;position:relative;counter-increment:stage;color:var(--text);font-size:.94rem}
+.stage li:before{content:counter(stage);display:block;border-radius:50%;width:1.7rem;height:1.7rem;border:1px solid #a3aec4;line-height:1.65rem;margin:0 auto .34rem;color:#505c75}
+.stage li+li:after{content:"";position:absolute;left:calc(-50% + 1.22rem);right:calc(50% + 1.22rem);height:1px;background:#a5aec1;top:.87rem}
+.stage li.now{font-weight:600;color:var(--violet)}
+.stage li.now:before,.stage li.past:before{background:var(--violet);color:white;border-color:var(--violet)}
+.stage li.past:before{background:#e8f7f0;color:var(--green);border-color:#b4decb;content:"✓"}
+.stats{border-top:1px solid var(--line);padding-top:.86rem;color:var(--text)}
+.stats div{flex:1;padding:0 .48rem;min-width:0}
+.stats div+div{border-left:1px solid var(--line);padding-left:2.2rem}
+.stats dt{font-size:.93rem}
+.stats dd{font-size:1.16rem;line-height:1.32;font-weight:600;color:var(--ink)}
+.plot{display:flex;flex-direction:column;padding-block:0 .7rem;flex:1}
+.tabbar{border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{gap:1.56rem}
+.tabs button{border:0;border-radius:0;padding:.85rem .43rem .66rem;border-bottom:3px solid transparent;font-size:1.1rem;color:var(--text)}
+.tabs button[aria-selected=true]{border-color:var(--violet);color:var(--violet);font-weight:600}
+.legend{font-size:.87rem;color:var(--text);gap:1.2rem}
+.legend span:before{content:"";width:1.55rem;height:3px;background:#8956ff;border-radius:4px;margin-right:.55rem}
+.legend span+span:before{background:var(--teal)}
+figure,.logbox{min-height:15.71rem;flex:1;position:relative;margin-top:.53rem}
+canvas{width:100%;height:100%;position:absolute;inset:0}
+.empty{position:absolute;top:47%;left:51%;transform:translate(-50%,-50%);text-align:center;color:var(--muted);font-size:.95rem;padding:.45rem .72rem;
+ background:#fffffff2;white-space:nowrap;border-radius:1.4rem;pointer-events:none}
+.empty svg{display:block;height:6.3rem;width:8.2rem;margin:0 auto .42rem;color:#7580d4;stroke-width:3}
+#tip{pointer-events:none;position:absolute;padding:.5rem .7rem;border-radius:.45rem;color:white;background:#222840ef;font-size:.85rem;white-space:pre-line}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.9rem;color:#324058;font: .88rem/1.6 Consolas,"Microsoft YaHei UI",monospace;overflow:auto;background:#f7f9fc;border-radius:.45rem}
+.logbox pre{position:absolute;inset:0}
+.machine{padding:.8rem 1.22rem .96rem}
+.machine .smallrow{border-bottom:1px solid var(--line);padding:0 0 .54rem}
+.local{margin-top:.71rem;font-size:.87rem;line-height:1.4}
+.local>div{min-width:0}
+.local>div+div,.local>.link{border-left:1px solid var(--line);padding-left:1.05rem;border-radius:0}
+.local .link{flex:none;font-size:.94rem}
+.local strong{white-space:nowrap;display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.memory{min-width:10.2rem!important;flex:0 1 12.6rem;white-space:nowrap}
+.memory .meter{margin-top:.39rem;height:.61rem}
+#memBar{background:#f9c852}
+#memBar.ready{background:#2fc99a}
+#requirement{color:var(--amber);display:flex;align-items:center;gap:.42rem;font-weight:500;font-size:.89rem}
+#requirement.ok{color:var(--green)}
+#requirement svg{width:1.3rem}
+.config{padding:1.16rem 1.36rem}
+fieldset{min-width:0;padding:0;border:0}
+.presetsTitle{justify-content:space-between;margin:1.7rem 0 .78rem}
+.preset{position:relative;border:1px solid var(--border);border-radius:.68rem;padding:.76rem 1.37rem;gap:1.36rem;margin-inline:-.44rem;min-height:4.68rem}
+.preset+.preset{margin-top:.76rem}
+.preset:has(:checked){background:var(--pale);border-color:var(--violet);box-shadow:inset 0 0 0 .4px var(--violet)}
+.preset:hover{border-color:#8170ec}
+.preset svg{width:2.84rem;height:2.4rem;color:#24283b;stroke-width:1.55}
+.preset b{font-size:1.13rem}
+.preset small{vertical-align:.17rem;border-radius:.27rem;color:#404760;border:1px solid var(--border);font-size:.79rem;background:#f3f6fc99;padding:.02rem .39rem;margin-left:.54rem;white-space:nowrap}
+.preset p{font-size:.94rem;color:var(--muted);margin-top:.12rem}
+.preset input{margin:0 0 0 auto;appearance:none;flex:none;border-radius:50%;height:1.34rem;width:1.34rem;border:1px solid #66708a;background:#fff;cursor:pointer}
+.preset input:checked{background:var(--violet);box-shadow:inset 0 0 0 .24rem white;border-color:var(--violet)}
+.preset:has(:disabled),fieldset input:disabled{cursor:default}
+.params{border-block:1px solid var(--line);margin:1.44rem -.08rem 0;padding:1.02rem .12rem 1.47rem}
+.params h3{font-size:1.19rem;gap:.31rem}
+.params h3 button.link{color:var(--muted);font-size:.89rem;padding:.25rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.27rem 1.6rem;margin-top:1.07rem}
+.grid label,.dropdown{display:flex;flex-direction:column;font-size:.94rem;gap:.46rem;font-weight:500;color:var(--text);min-width:0}
+.grid label:last-child{grid-column:1 / -1}
+input[type=number],select{border:1px solid #b9c3d5;padding:0 .85rem;width:100%;background:#fff;color:var(--ink);font-size:1.1rem;font-weight:400;border-radius:.4rem;height:2.62rem}
+input:disabled,select:disabled{background:#f8f9fc;color:#596077}
+input[aria-invalid=true]{border-color:#c34837;background:#fff8f6}
+.details{margin-top:1.27rem;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.details b{color:var(--ink);font-weight:500;margin-left:.4rem}
+.details span+span{border-left:1px solid var(--line);padding-left:1rem;line-height:1}
+.details button{margin-left:auto;padding-right:0}
+.details svg,.local button svg{width:1em;height:1em}
+.note{margin:.8rem 0 0;border-radius:.48rem;background:#f3f5fb;color:#454e67;padding:.58rem .82rem;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+.note.warn{background:#fff5e4;color:#944b0a}
+.note.error{background:#fff0ec;color:#a33b26}
+.note.ok{background:#eaf8f2;color:#087556}
+#message{margin:0 0 1rem}
+#launchPanel{margin-top:1.15rem;border-color:#ccc4fa}
+#launchPanel h2{color:#3723ad;font-size:1.2rem}
+.launchSteps{color:var(--text);line-height:1.65;overflow-wrap:anywhere}
+.launchSteps ol{padding-left:1.55rem}
+.launchSteps li{padding-left:.3rem;margin-top:.65rem}
+.launchSteps li::marker{color:var(--violet);font-weight:700}
+.launchSteps code{background:#f0f2fa;color:var(--ink);border-radius:.3rem;padding:.12rem .34rem;font:600 .96em/1.5 Consolas,monospace;user-select:all}
+.launchSteps details{margin-top:.3rem;color:var(--muted);font-size:.94em}
+.launchSteps summary{cursor:pointer;color:var(--violet);width:fit-content}
+.launchSteps+.note{margin-top:.88rem}
+.modalBody .launchSteps{padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+#history{margin-top:.86rem}
+button:focus-visible{position:relative;z-index:1}
+dialog{width:min(36rem,94vw);border:1px solid var(--line);border-radius:1.05rem;background:white;color:inherit;box-shadow:0 16px 65px #1c245638;padding:0;max-height:92dvh}
+dialog::backdrop{background:#18234560;backdrop-filter:blur(2px)}
+.modalHead,.modalFoot{padding:1.05rem 1.38rem;position:sticky;z-index:1;background:#fff;top:0;border-bottom:1px solid var(--line)}
+.modalHead h2{font-size:1.26rem}
+.modalHead .square{border:none}
+.modalFoot{bottom:0;border-top:1px solid var(--line);border-bottom:none;display:flex;gap:.68rem;justify-content:flex-end;flex-wrap:wrap}
+.modalFoot:empty{display:none}
+.modalBody{padding:1.17rem 1.42rem 1.3rem;color:var(--text);font-size:.95rem;overflow-wrap:anywhere}
+.modalBody p+p,.modalBody p+h3,.modalBody dl+h3,.modalBody .dropdown{margin-top:1rem}
+.modalBody h3{font-size:1.04rem;margin-bottom:.36rem;color:var(--ink)}
+.modalBody p{line-height:1.72}
+.modalBody .subtle{font-size:.89rem}
+.checkline{padding:.58rem 0;border-bottom:1px solid #e9ecf4;align-items:baseline}
+.checkline dt{font-weight:500;flex-shrink:0}
+.checkline dd{text-align:right;max-width:69%;min-width:0}
+.checkline.warn dd{color:var(--amber)}
+.checkline.error dd{color:#b34128}
+.checkline.ok dd{color:var(--green)}
+dialog[data-view="environment"]{width:min(40rem,94vw)}
+.envGuide{display:flex;align-items:flex-start;gap:.65rem;margin:0;padding:.85rem 1rem;background:#f1efff;color:#4231a7}
+.envGuide>svg{margin-top:.1rem;width:1.32rem;height:1.32rem}
+.envGuide strong{display:block;font-size:1.03rem;color:inherit}
+.envGuide .link{padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;margin-top:.36rem}
+#envNext{margin-top:.18rem;line-height:1.56}
+.envDevice{margin:1.05rem 0}
+.envDevice strong{color:var(--ink);font-size:1.02rem}
+.envDevice .row{justify-content:flex-start;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.27rem;color:var(--muted)}
+.envDevice b{color:var(--ink);font-weight:600}
+.envDevice b.low{color:var(--amber)}
+.envActions{border-block:1px solid var(--line)}
+.envAction{display:grid;grid-template-columns:9.2rem 1fr auto;align-items:center;gap:.85rem;padding:.82rem 0;line-height:1.56}
+.envAction+.envAction{border-top:1px solid #e9ecf4}
+.envAction .target{width:100%;min-height:2.7rem;padding:.55rem .3rem;gap:.42rem}
+.envAction .target:disabled{cursor:not-allowed;opacity:1;background:#f2f4f9;border-color:#d7deeb;box-shadow:none;color:#69738b;pointer-events:none}
+.envAction>span:has(:disabled){cursor:not-allowed}
+.envAction .link{color:var(--muted);min-height:2rem;min-width:2rem}
+.envAction .link:hover,.envAction .link:focus-visible{color:var(--violet)}
+.envAction small{display:block;font-size:.9rem;font-weight:500;color:var(--amber)}
+.envAction small.pass{color:var(--green)}
+.envAction small.running{color:var(--violet)}
+.envDesc{font-size:.92rem;text-wrap:pretty}
+.envSafety{font-size:.89rem;color:var(--muted);margin:.66rem 0 .28rem}
+.envDetails summary{display:flex;gap:.5rem;align-items:center;cursor:pointer;list-style:none;padding:.8rem 0 .12rem;color:var(--ink);font-weight:600}
+.envDetails summary::-webkit-details-marker{display:none}
+.envDetails summary svg{width:1rem;height:1rem;color:var(--muted)}
+.envDetails[open] summary svg{transform:rotate(90deg)}
+.envDetails[open] summary{padding-bottom:.58rem}
+#envCount{margin-left:auto;font-size:.9rem;font-weight:500;color:var(--green)}
+#envCount.warn{color:var(--amber)}
+.envDetails .checkline dt{flex-shrink:1}
+.envDetails .checkline dd{min-width:35%}
+.envDetails .subtle{margin-bottom:.28rem}
+@media(max-width:540px){
+ .envAction{grid-template-columns:8.2rem 1fr auto;padding:.8rem 0;gap:.56rem}
+ .envAction .target{font-size:.93rem;min-height:2.95rem}
+ .envAction .link{padding:0;min-width:1.7rem}
+ .envGuide{padding:.74rem;gap:.47rem}
+ .envGuide strong{font-size:1rem}
+ .envDevice .row{font-size:.9rem}
+}
+@media(max-width:370px){
+ .envAction{grid-template-columns:1fr auto;gap:.45rem 1rem}
+ .envAction .envDesc{grid-area:2 / 1 / 3 / 3}
+ .envAction .target{min-height:2.55rem}
+}
+.fix{font-size:.88rem;line-height:1.6;color:var(--muted);padding:.36rem 0 .46rem}
+.floater{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);padding:.62rem 1rem;border-radius:.6rem;background:#1a2240;color:#fff;max-width:95vw;z-index:8}
+a{color:var(--violet)}
+@media(min-width:1050px) and (max-height:850px){
+ .intro{padding-block:1.04rem}.panel{padding-block:.92rem}.plot{padding-block:0 .6rem}.machine{padding-block:.67rem}
+ .stage{padding-block:1.1rem .8rem}.presetsTitle{margin-top:1.2rem}.grid{gap:1rem 1.25rem}.params{margin-top:1.34rem;padding-bottom:1.26rem}
+ figure,.logbox{min-height:14.7rem}.details{margin-top:1.05rem}
+}
+@media(max-width:1180px){
+ .local{flex-wrap:wrap}.memory{flex-basis:auto}.local>div+div,.local>.link{padding-left:.55rem}.preset{gap:.9rem;padding-inline:1rem}
+ .details{font-size:.89rem}.details span+span{padding-left:.7rem}
+ .memory{min-width:9.4rem!important}.panel{padding-inline:1.14rem}.stats div+div{padding-left:1.28rem}
+}
+@media(max-width:1020px){
+ .layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.83rem}
+ .preset{padding-inline:.85rem;gap:.84rem}.preset b{font-size:1rem}.grid{gap:1rem}
+ .local{justify-content:flex-start;column-gap:1.12rem}.local>.link{margin-left:auto}
+ .legend{gap:.7rem}.tabs{gap:1rem}.legend span:before{width:1rem}
+ .actions button{min-width:8rem}.actions{gap:.7rem}.intro{padding-inline:.25rem}
+ .details{font-size:.86rem;gap:.43rem}.details b{margin-left:.2rem}
+ .tools{gap:.8rem}
+}
+@media(min-width:1051px) and (max-height:796px) {
+ .intro{padding-block:.8rem}.intro p{margin-top:.1rem}
+ .progress,.config{padding-block:.75rem}.stage{padding-block:.84rem .6rem}
+ .stats{padding-top:.67rem}.trackhead{margin-block:.43rem}.left{gap:.71rem}
+ .plot{padding-bottom:.45rem}figure,.logbox{min-height:12.32rem}
+ .empty{top:41%}.empty svg{height:5.3rem}.machine{padding-block:.6rem}.local{margin-top:.56rem}
+ .params{padding-block:.76rem 1rem}.grid{margin-top:.87rem;row-gap:.8rem}
+ .preset{min-height:4.35rem;padding-block:.58rem}.presetsTitle,.params,.details{margin-top:.94rem}
+ main{padding-bottom:.38rem}
+}
+@media(max-width:830px){
+ main{max-width:48rem;padding:0 .95rem 1.4rem}
+ .layout{grid-template-columns:1fr}
+ .intro{flex-wrap:wrap;gap:1.15rem;padding:1.35rem .12rem}
+ .actions{flex:1;min-width:fit-content}
+ .actions button{flex:1;font-size:1.02rem;min-width:0}
+ .brand{font-size:1rem;gap:.5rem}.brand b{font-size:1.27rem}.brand span{padding-left:.7rem;margin-left:.2rem}
+ .tools{gap:.55rem}.tools button{padding:.42rem}.online{font-size:.87rem}
+ header{padding:.62rem 1.1rem}
+ h1{font-size:1.86rem;gap:.8rem}h2{font-size:1.21rem}
+ .intro p{font-size:.9rem}.grid{gap:1.15rem}
+ .left{display:contents}.progress{order:1}.machine{order:2}.config{order:3}.plot{order:4}
+ .machine{position:relative}
+ .local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.62rem 1rem;font-size:.96rem}
+ .local>div+div,.local>.link{border:0;padding:0}.memory{grid-column:1 / -1;width:100%}
+ #requirement{grid-column:1 / -1}.local>.link{position:absolute;right:1.1rem;top:.66rem;padding:.25rem 0}
+ .local strong{margin-top:.14rem}.memory{grid-column:1 / -1}
+ .preset{padding-inline:1.1rem;gap:1.3rem}.preset b{font-size:1.06rem}
+ .details{font-size:.94rem;gap:.6rem}.presetsTitle{margin-top:1.25rem}
+ .params{margin-top:1.2rem}.config .grid label,.dropdown{font-size:1rem}
+}
+@media(max-width:365px){
+ .intro p{font-size:.83rem;word-spacing:-.16rem}
+ .preset{padding-inline:.62rem;gap:.66rem}.preset svg{width:2.12rem}.preset b{font-size:.96rem}
+ .preset small{margin-left:.29rem;padding-inline:.25rem}.details{gap:.35rem;justify-content:flex-start}
+ .brand b{font-size:1.12rem}.tools{gap:.38rem}.stage li{font-size:.8rem}
+ .tabs button{font-size:.9rem}.legend{font-size:.72rem}.legend span:before{width:.64rem}
+ .modalFoot{padding-inline:.6rem;gap:.35rem}.modalFoot button{padding:.54rem .48rem;font-size:.91rem}
+}
+@media(max-width:560px){
+ .brand span,.tools .helpLabel{display:none}.brand svg{width:2.05rem;height:1.55rem}.tools{gap:.72rem}
+ .intro{display:block}.actions{margin-top:1.15rem}.intro p{font-size:.87rem}
+ h1{font-size:1.67rem}h1 small{font-size:.86rem;padding:.18rem .5rem}
+ .panel{padding-inline:.98rem}.status{margin-left:.19rem;font-size:.86rem}.saved{font-size:.89rem}
+ .stage{padding-block:1.15rem .86rem}.stage li{font-size:.86rem}.stats dt{font-size:.84rem}.stats div+div{padding-left:.84rem}
+ .stats dd{font-size:1.03rem}.stats div{padding:0 .18rem}.trackhead b{font-size:2rem}
+ .tabs{gap:.44rem}.tabs button{font-size:1rem;padding-inline:.12rem}.legend{font-size:.75rem;gap:.4rem}.legend span:before{width:.85rem;margin-right:.26rem}
+ .tabbar{gap:.3rem}.empty svg{width:6rem;height:4.9rem}.empty{font-size:.87rem}.preset{margin-inline:0}
+ .details{font-size:.86rem}.grid{gap:.95rem .9rem}.params input{font-size:1.09rem}
+ .modalBody{padding:.95rem 1.02rem}.modalFoot,.modalHead{padding:.85rem 1rem}
+ .modalFoot button{padding:.6rem .85rem}.checkline dd{max-width:65%}
+}
+/* Both selectors are independent. A hardware change never resets the optimizer. */
+.switch{display:flex;align-items:stretch;background:#f2f4fa;border:1px solid #e0e5ef;border-radius:.64rem;padding:.21rem;gap:.23rem}
+.switch button{background:transparent;flex:1;border:1px solid transparent;border-radius:.45rem;padding:.39rem .68rem;color:#535d76;font-weight:500;font-size:.96rem;gap:.38rem}
+.switch button[aria-pressed=true]{color:var(--violet);background:#fff;border-color:#d6d9f0;box-shadow:0 1px 3px #263c7114;font-weight:600}
+.models button{padding-inline:1.34rem;min-width:7.35rem;font-size:1rem}
+.models button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:white}
+.models button[aria-pressed=true]:hover{background:#4227dc}
+.switch button:disabled{opacity:.82}
+.switch button span{font-size:.78rem;color:var(--violet);background:#e9e5ff;border-radius:.26rem;padding:.06rem .28rem}
+.paramsHead{display:flex;align-items:center;justify-content:space-between}
+#custom{font-size:.86rem;color:var(--muted)}
+.schemes{margin:.62rem 0 .47rem}
+#planInfo{font-size:.89rem;line-height:1.55;color:#555e76;min-height:1.5em}
+.grid input,.grid select{font-size:1.04rem;height:2.45rem}
+.grid .term{display:flex;align-items:center;gap:.29rem}
+.term .info{display:inline-flex;align-items:center;color:#737e99;cursor:help;border:0;background:transparent;padding:0 .13rem;min-height:1.24rem;font-size:.88rem}
+.term .info:hover,.term .info:focus-visible{color:var(--violet)}
+.hovertip{position:fixed;z-index:50;width:max-content;max-width:min(21rem,calc(100vw - 1.6rem));font-size:.92rem;line-height:1.6;background:#20253c;color:#fff;padding:.64rem .83rem;border-radius:.52rem;pointer-events:none;box-shadow:0 .35rem 1.2rem #19204724;overflow-wrap:anywhere}
+dialog .hovertip{max-width:min(21rem,calc(94vw - 2.6rem))}
+.stats dt[data-help],.saved[data-help],.stage li[data-help],.details span[data-help],.legend span[data-help]{cursor:help}
+#options .presetsTitle{margin-block:1.1rem .65rem}
+#options .preset{min-height:4.15rem;padding-block:.54rem}
+#options .params{margin-top:1rem;padding-block:.82rem 1.07rem}
+#options .grid{margin-top:.8rem;gap:.82rem 1.18rem}
+#options .grid label{gap:.28rem}
+.details{margin-top:.88rem}
+#comparison{margin-top:.52rem;font-size:.91rem;color:#414b64}
+#requirement{overflow-wrap:anywhere}
+@media(min-width:831px) and (min-height:851px){
+ main{padding-bottom:.65rem}
+ .intro{padding-block:1.08rem}
+ #options .grid{row-gap:.7rem}
+ .config{padding-block:1rem}
+ .preset+.preset{margin-top:.62rem}
+}
+@media(min-width:831px) and (max-height:850px){
+ #options .presetsTitle{margin-block:.75rem .5rem}
+ #options .params{margin-top:.8rem;padding-block:.57rem .72rem}
+ #options .grid{margin-top:.61rem;row-gap:.6rem}
+ #options .preset{min-height:3.7rem;padding-block:.4rem}
+ #options .preset+.preset{margin-top:.52rem}
+ .schemes{margin:.45rem 0 .32rem}.details{margin-top:.6rem}
+ .grid input,.grid select{height:2.3rem}
+}
+@media(min-width:831px) and (max-height:796px){
+ #options .grid label{gap:.14rem}#options .grid{row-gap:.45rem;margin-top:.43rem}
+ .schemes button{padding-block:.26rem}#options .preset{min-height:3.44rem;padding-block:.31rem}
+ #options .presetsTitle{margin-block:.52rem .4rem}
+ .paramsHead h3{font-size:1.09rem}.paramsHead h3 button.link{padding-block:0}
+ .intro{padding-block:.52rem}
+ #options .params{margin-top:.5rem;padding-block:.5rem}
+ .grid input,.grid select{height:2.19rem}
+ .details{margin-top:.38rem}
+}
+@media(max-width:1020px){
+ .models button{min-width:5rem;padding-inline:.85rem}
+ .schemes button{font-size:.9rem;padding-inline:.21rem}
+ .intro h1{font-size:1.78rem;gap:.65rem}
+}
+@media(max-width:830px){
+ header{flex-wrap:wrap;row-gap:.56rem}.models{order:3;width:100%}
+ .models button{min-height:2.3rem}
+ #options .grid{gap:.85rem}.schemes button{min-height:2.34rem;font-size:.97rem}
+ #options .grid label{font-size:.95rem}
+ .term .info{min-width:1.65rem;min-height:1.6rem;font-size:1rem}
+ .grid input,.grid select{height:2.72rem;padding-inline:.57rem}
+ .intro{padding-block:1.05rem}
+ #planInfo{font-size:.93rem}
+}
+@media(max-width:560px){
+ .intro h1{font-size:clamp(1.24rem,5.8vw,1.74rem);gap:.47rem;flex-wrap:wrap}
+ .schemes button{padding-inline:.22rem;gap:.15rem;font-size:.89rem}
+ .stage li{font-size:.8rem}.intro p{font-size:.84rem}
+ #options .grid{column-gap:.58rem}.grid .term{gap:0}
+ .term .info{min-width:1.4rem}
+ #options .grid label{font-size:.89rem}
+}
+@media(max-width:365px){
+ .schemes button{font-size:.82rem}.intro p{font-size:.76rem}
+ #options .grid label{font-size:.82rem}.grid .term .info{min-width:1.1rem;padding:0}
+ .schemes button span{font-size:.7rem;padding-inline:.14rem}
+ .stage li{font-size:.76rem}
+}
+/* Results browse independently of the active training configuration. */
+#artifacts{margin-top:1.12rem;padding:1.25rem 1.45rem;scroll-margin:1rem;overflow-wrap:anywhere}
+.artifactBar,.artifactTools,.assetMeta,.assetActions,.playerTools,.assetTitle{display:flex;align-items:center;gap:.75rem}
+.artifactBar,.playerTools,.assetTitle{justify-content:space-between;flex-wrap:wrap}
+.artifactBar{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.artifactBar h2 svg,.assetEmpty>svg{color:var(--violet)}
+.artifactBar select{height:2.42rem;width:auto;max-width:25rem;font-size:.98rem}
+.artifactTools{min-width:0;flex-wrap:wrap}
+.artifactTools button{height:2.42rem}
+.artifactGrid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:1.65rem;margin-top:1.14rem}
+.artifactGrid>div,.artifactGrid>section{min-width:0}
+.assetTitle{gap:.45rem;min-height:2.15rem}
+.assetTitle h3 span{font-size:.92rem;font-weight:500;color:var(--muted)}
+.assetTitle button,.assetActions button,.assetLink{font-size:.95rem}
+.assetLink{display:inline-flex;align-items:center;gap:.32rem;text-decoration:none;font-weight:500;white-space:nowrap;padding:.35rem .22rem}
+.assetLink:hover{text-decoration:underline;text-underline-offset:.22rem}
+.assetLink svg{height:1.15em}
+.assetLink.mainLink{background:var(--violet);color:#fff;padding:.48rem .8rem;text-decoration:none;border-radius:.45rem}
+.assetLink.mainLink:hover{background:#3820c7}
+.assetEmpty{display:flex;align-items:center;gap:1.2rem;padding:1.55rem .48rem .65rem}
+.assetEmpty>svg{width:3.3rem;height:3.3rem;stroke-width:1.35}
+.assetEmpty p{margin-top:.28rem}
+.assetEmpty button{margin-left:auto;color:var(--violet);border-color:#c7c0f3}
+.artifactGrid .subtle,.artifactInfo{font-size:.9rem;line-height:1.6;color:var(--muted)}
+.assetMeta{flex-wrap:wrap;gap:.23rem .65rem;margin-bottom:.16rem}
+.assetMeta b{font-size:.99rem;font-weight:600}
+.assetMeta small{font-size:.81rem;font-weight:500;line-height:1.3;color:#5942bd;background:var(--pale);padding:.13rem .43rem;border-radius:.26rem}
+.assetRow{display:flex;align-items:center;justify-content:space-between;padding:.62rem 0;gap:.42rem;border-bottom:1px solid #e8edf5}
+.assetRow>div:first-child{min-width:0}
+.assetRow:last-child{border:0}
+.assetRow .subtle{font-size:.86rem}
+.assetActions{gap:.58rem;justify-content:flex-end;flex-shrink:0}
+.assetActions button.link{padding:.45rem .23rem}
+.assetGroup{border-bottom:1px solid var(--line)}
+.assetGroup summary{cursor:pointer;font-size:.96rem;padding:.72rem .06rem;color:var(--text)}
+.assetGroup summary:hover{color:var(--violet)}
+.assetGroup .assetRow{padding-left:.65rem}
+#fileList{margin:.52rem 0 .8rem;border-block:1px solid var(--line)}
+#simReports .assetRow{align-items:center}
+#simReports .assetMeta b{font-weight:500}
+#simReports .statLine{font-size:.96rem;color:var(--text)}
+.assetHint{font-size:.9rem;color:var(--muted);margin:.57rem 0 .12rem;line-height:1.6}
+.playerTools{gap:.51rem;flex-wrap:nowrap}
+.playerTools select,#clipGroup{font-size:.95rem;width:100%;min-width:0;height:2.45rem}
+.playerTools button{height:2.45rem}
+#clipPrev svg{transform:rotate(180deg)}
+#clipGroup{margin:.51rem 0}
+#movie{width:100%;display:block;aspect-ratio:1.53;object-fit:contain;margin:.8rem 0 .38rem;background:#151a2b;border-radius:.62rem;max-height:58vh}
+#movie:fullscreen{max-height:none}
+#watch{min-width:0;scroll-margin:.85rem}
+#noVideo{padding:1.12rem;border-radius:.67rem;margin-top:.64rem;background:#f6f8fc}
+dialog[data-view="artifactReport"],dialog[data-view="compare"]{width:min(53rem,94vw)}
+.tableFrame{overflow:auto;margin:.7rem 0 1rem}
+.metrics{border-collapse:collapse;width:100%;line-height:1.43;font-size:.94rem;color:var(--text)}
+.metrics th,.metrics td{padding:.65rem .58rem;text-align:right;border-block:1px solid var(--line);white-space:nowrap}
+.metrics th{font-weight:500;color:var(--muted);background:#f5f7fc}
+.metrics tr>:first-child{text-align:left}
+.metrics tr:hover{background:#f8f9ff}
+.metrics tfoot{font-weight:600}
+.metrics .link{font-size:.9rem}
+.rawData{cursor:pointer;margin-top:.85rem}
+.rawData summary{font-weight:500;color:var(--violet)}
+.rawData pre{margin-top:.6rem;max-height:40vh;cursor:text}
+@media(max-width:1020px){
+ .artifactGrid{gap:1.05rem}.tools{gap:.52rem}
+ .assetActions{gap:.35rem}.artifactBar select{max-width:20rem}
+ .assetRow .subtle{font-size:.82rem}
+}
+@media(max-width:830px){
+ #artifacts{padding:1rem;margin-top:.83rem}
+ .artifactGrid{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .artifactTools{width:100%;gap:.5rem}
+ .artifactBar select{max-width:none;flex:1;min-width:0}
+ .assetEmpty{flex-wrap:wrap;gap:.73rem;padding:.95rem 0 .15rem}
+ .assetEmpty button{margin-left:0}
+ .assetEmpty>svg{display:none}
+ .brand span{display:none}
+ #jumpResults{gap:.3rem}
+}
+@media(max-width:560px){
+ .tools{gap:.36rem}.tools button{padding-inline:.38rem}
+ #jumpResults svg{display:none}
+ #compareRuns{padding:.42rem .6rem}
+ .assetRow{flex-wrap:wrap}
+ .assetRow .subtle{font-size:.86rem}
+ .assetActions{margin-left:auto}
+ .assetRow .assetLink.mainLink{padding:.5rem .62rem}
+ .assetTitle h3{font-size:1.08rem}
+ .artifactTools button,.artifactBar select,.playerTools button,.playerTools select,#clipGroup{height:2.8rem}
+}
+@media(max-width:375px){
+ .brand svg,#jumpResults .longLabel{display:none}
+ .artifactTools{flex-wrap:wrap}.artifactBar select{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arm" viewBox="0 0 52 38">
+   <g stroke-width="2.45"><path d="M3 35v-4a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v4zM7 27l8-17m0 17 5-13m1-7 4-1m-4 8 5-1M36 8l10 8m-13-2 8 7m1-4-1 6 9 2v-5l-3-3z"/>
+   <circle cx="18" cy="10" r="3.5"/><circle cx="30.5" cy="8" r="6"/></g>
+ </symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8m0-5v5h-5m5 5a9 9 0 0 1-15.4 5.4L3 16m0 5v-5h5"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.25C13 12 12 12.5 12 14m0 3h.01"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/></symbol>
+ <symbol id="passed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></symbol>
+ <symbol id="scope" viewBox="0 0 24 24"><path d="M6 3H4a1 1 0 0 0-1 1v5a6 6 0 0 0 12 0V4a1 1 0 0 0-1-1h-2M6 2v2m6-2v2M9 15v1a5.5 5.5 0 0 0 11 0v-1"/><circle cx="20" cy="12.5" r="2.5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.75a1 1 0 0 1 1.55-.82l12.4 7.24a1 1 0 0 1 0 1.66l-12.4 7.24A1 1 0 0 1 6 19.25z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M2 21V12h6v9zm6 0V7h6v14zm6 0V2h6v19z"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 6h3m6 0h11M2 18h9m6 0h5"/><circle cx="8" cy="6" r="3"/><circle cx="14" cy="18" r="3"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2v2m4 0V2m4 0v2M8 20v2m4 0v-2m4 0v2M2 8h2m0 4H2m0 4h2M20 8h2m0 4h-2m0 4h2"/></symbol>
+ <symbol id="laptop" viewBox="0 0 36 30"><rect x="5" y="4" width="26" height="17" rx="1.6"/><path d="M3 21h30v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm13 1.6h4"/></symbol>
+ <symbol id="board" viewBox="0 0 38 30"><path d="M1 5h3v21M2 12h2m-2 6h2M7 6h27a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7m3-12h8m-8 3h6m-6 3h3m-2 6v2h12v-2"/><circle cx="27" cy="15" r="6"/><path d="M27 15q-3-3 0-6m0 6q3 3 0 6m0-6q3-3 6 0m-6 0q-3 3-6 0"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.6"/></symbol>
+ <symbol id="warn" viewBox="0 0 24 24"><path d="M10.3 4.6 2 19a1.7 1.7 0 0 0 1.6 2.2h16.8A1.7 1.7 0 0 0 22 19L13.7 4.6a2 2 0 0 0-3.4 0zM12 10v4m0 3.3h.01"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l2.6 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm1-7h18"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+</svg>
+<header>
+ <div class="brand"><svg aria-hidden="true"><use href="#arm"/></svg><b>LeRobot</b><span>训练控制台</span></div>
+ <div class="switch models" role="group" aria-label="训练模型">
+  <button id="pi05" aria-pressed="true" data-help="π0.5 使用双相机示范，训练语言层和动作专家的 LoRA，完成后做新旧模型配对评测。">π0.5</button>
+  <button id="jepa" aria-pressed="false" data-help="VLA-JEPA 使用已缓存的视觉和语言特征，分两阶段微调动作专家。冻结 Qwen，关闭世界模型分支。">VLA-JEPA</button>
+ </div>
+ <div class="tools">
+  <span id="connection" class="online" role="status">正在连接</span>
+  <button id="jumpResults" aria-label="训练成果"><svg><use href="#folder"/></svg><span><span class="longLabel">训练</span>成果</span></button>
+  <button class="square" id="reload" aria-label="刷新状态" title="刷新状态"><svg><use href="#refresh"/></svg></button>
+  <button id="guide" aria-label="启动与使用说明" data-help="查看 Windows 和 Ubuntu 的启动方法、首次训练步骤与暂停方式。"><svg><use href="#help"/></svg><span class="helpLabel">启动与使用说明</span></button>
+ </div>
+</header>
+<main>
+ <section id="launchPanel" class="panel" aria-labelledby="launchHeading">
+  <h2 id="launchHeading">如何启动训练面板</h2>
+  <div class="launchSteps">
+   <ol>
+    <li><strong>打开项目目录。</strong>完整解压 <a href="https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/SO101-PI05-Study11.zip" target="_blank" rel="noopener noreferrer">π0.5 训练包</a>，进入 <code>SO101-PI05</code>。使用 GitHub 源码时，打开包含「训练面板.cmd」和 <code>tools</code> 的目录。只看两种模型的评测和录像无需显卡。训练 VLA-JEPA 需要另备本地双模型包。</li>
+    <li><strong>按你的系统选择一种启动方式。</strong>
+     <div><b>Windows</b>　安装好 WSL2 和 Ubuntu 24.04 后，双击同目录的 <strong>训练面板.cmd</strong>。如果看不到后缀，选类型为「Windows 命令脚本」的同名文件。</div>
+     <div><b>Ubuntu 24.04</b>　在该目录打开终端，用普通用户运行 <code>bash tools/panel.sh</code>。</div>
+     <details><summary>Windows 还没装 WSL2？</summary>用管理员身份打开 PowerShell，运行 <code>wsl --install -d Ubuntu-24.04</code>。按提示重启，打开 Ubuntu 24.04 创建用户名和密码，再回到解压目录双击「训练面板.cmd」。</details>
+    </li>
+    <li><strong>保留启动窗口。</strong>若浏览器没有自动打开，在这台电脑上打开窗口里显示的网址，默认是 <a href="http://127.0.0.1:8711/" target="_blank" rel="noopener">http://127.0.0.1:8711/</a>。看到「本机已连接」就启动成功了。</li>
+   </ol>
+  </div>
+  <div class="note"><strong>第一次训练</strong>　到已连接的页面选择模型和本机显卡，保留「默认」方案。建议先点「环境检查」做「GPU 首批自检」，再回到主面板点「开始训练」并确认。打开面板不会自动训练。</div>
+ </section>
+ <div class="intro">
+   <div><h1><span id="projectName">π0.5 八物品抓取</span><small id="edition">第 11 轮</small></h1>
+   <p id="subtitle">SO-101  ·  MuJoCo 仿真  ·  110 条示范  ·  2,090 个窗口</p></div>
+  <div class="actions">
+   <button id="environment" data-help="核对选中模型所需的训练数据、权重、显存、依赖和磁盘，还可以单独运行检查。"><svg><use href="#scope"/></svg>环境检查</button>
+   <button id="start" class="primary" disabled><svg><use id="startIcon" href="#play"/></svg><span id="startText">开始训练</span></button>
+  </div>
+ </div>
+ <div id="message" class="note warn" role="alert" hidden></div>
+ <div class="layout">
+  <div class="left">
+   <section class="panel progress">
+    <div class="row">
+     <h2><svg><use href="#bars"/></svg>训练进度 <span class="status" id="phase">未开始</span></h2>
+     <span class="saved" id="saved" data-help="完整断点含优化器和随机状态。已计算的步数可能领先于已保存步数，恢复时会重新核验断点。">已保存 —</span>
+    </div>
+    <div class="trackhead"><div><b id="step">0</b><span id="goal">/ 2,048 步</span></div><strong id="percent">0%</strong></div>
+    <div id="meter" class="meter" role="progressbar" aria-label="训练步数" aria-valuemin="0" aria-valuemax="2048" aria-valuenow="0"><i id="stepBar"></i></div>
+    <ol class="stage" id="stages"><li>环境准备</li><li>首批自检</li><li>训练</li><li>配对评测</li><li>完成</li></ol>
+    <dl class="stats">
+     <div><dt id="lossHelp" data-help="当前步的训练误差。请关注同一模型同一阶段的变化，不能据此判定抓取成功率。">当前损失</dt><dd id="loss">—</dd></div>
+     <div><dt data-help="最近最多 32 步的平均耗时，包括训练过程中实际发生的等待。">每步耗时</dt><dd id="speed">—</dd></div>
+     <div><dt data-help="至少完成 3 步后按近期速度估算。阶段切换会影响速度，评测时间另计。">预计剩余</dt><dd id="eta">—</dd></div>
+    </dl>
+    <div id="hint" class="note" role="status" hidden></div>
+    <div id="comparison" hidden></div>
+   </section>
+   <section class="panel plot">
+    <div class="tabbar">
+     <div class="tabs" role="tablist" aria-label="训练监控">
+      <button role="tab" id="graphTab" aria-selected="true" aria-controls="graph">损失曲线</button>
+      <button role="tab" id="logTab" aria-selected="false" aria-controls="logView">运行日志</button>
+     </div>
+     <div class="legend" id="legend"><span>单步</span><span data-help="每个点显示最近最多 32 步的平均损失。训练目标改变时会重新计算。">32 步均值</span></div>
+     <button class="link" id="copy" hidden>复制日志</button>
+    </div>
+    <figure id="graph" role="tabpanel" aria-labelledby="graphTab">
+     <canvas id="curve" role="img" aria-label="尚无损失记录"></canvas>
+     <div class="empty" id="empty">
+      <svg viewBox="0 0 146 112" stroke="#7580d4" stroke-width="3" aria-hidden="true">
+       <path d="M36 85 53 36l34-21 27 21" stroke="#7580d4" stroke-width="23"/>
+       <path d="M36 85 53 36l34-21 27 21" stroke="#e8ebff" stroke-width="17"/>
+       <path d="M115 37v6m-6 13-5-8 10-7 12 7-4 8"/>
+       <path d="M14 88v-5q0-9 9-9h29q9 0 9 9v5" fill="#cbd2ff"/>
+       <rect x="5" y="90" width="66" height="11" rx="3" fill="#e4e8ff"/>
+       <circle cx="54" cy="35" r="11" fill="#fafaff"/><circle cx="54" cy="35" r="3" fill="#7580d4"/>
+       <circle cx="87" cy="15" r="3" fill="#7580d4"/>
+       <path d="m92 73 23-8 23 8v23l-23 9-23-9z" fill="#eaedff" stroke-linejoin="round"/>
+       <path d="m92 73 23 8 23-8m-23 8v24"/>
+      </svg>
+      训练开始后显示损失曲线
+     </div>
+     <div id="tip" hidden></div>
+    </figure>
+    <div id="logView" class="logbox" role="tabpanel" aria-labelledby="logTab" hidden><pre id="log" tabindex="0">暂无运行日志。</pre></div>
+   </section>
+   <section class="panel machine">
+    <div class="smallrow"><h3><svg><use href="#chip"/></svg>本机环境</h3></div>
+    <div class="local">
+     <div>CPU <strong id="cpu">—</strong></div>
+     <div>GPU <strong id="gpu">—</strong></div>
+     <div class="memory" data-help="空闲显存会随其他应用变化。达到预设门槛后，建议仍留出余量并做 GPU 首批自检。">可用显存&ensp;<span id="vram">—</span><div class="meter"><i id="memBar"></i></div></div>
+     <span id="requirement"><svg id="warnIcon"><use href="#warn"/></svg><span id="reqText">等待检测</span></span>
+     <button class="link" id="details">查看详情<svg><use href="#chev"/></svg></button>
+    </div>
+   </section>
+  </div>
+  <section class="panel config">
+   <div class="row"><h2><svg><use href="#sliders"/></svg>训练配置</h2><button id="reset" class="link" data-help="恢复当前模型在本机的推荐硬件、学习率和断点间隔，保留其他实验。">恢复默认</button></div>
+   <fieldset id="options" aria-label="训练配置">
+    <div class="presetsTitle"><h3>硬件预设</h3><button id="extraProfile" class="link" hidden></button></div>
+    <label class="preset" id="smallGpu">
+     <svg><use href="#laptop"/></svg>
+     <span><b>RTX 4070 Laptop</b><small>8 GB</small><p id="smallBatch">分层加载 · 微批 4 × 2</p></span>
+     <input type="radio" id="split4" name="profile" value="split4" aria-label="RTX 4070 Laptop 8 GB" checked>
+    </label>
+    <label class="preset" id="largeGpu">
+     <svg><use href="#board"/></svg>
+     <span><b>RTX 5090</b><small>32 GB</small><p id="largeBatch">整模驻留 · 微批 8 × 1</p></span>
+     <input type="radio" id="resident8" name="profile" value="resident8" aria-label="RTX 5090 32 GB">
+    </label>
+    <div class="note warn" id="presetNote" hidden></div>
+    <div class="params">
+     <div class="paramsHead"><h3>超参数方案 <button class="link" id="explain" data-help="查看每套方案的用途、参数取值范围和保存规则。" aria-label="参数含义与范围"><svg><use href="#info"/></svg></button></h3><span id="custom" hidden>已自定义</span></div>
+     <div class="switch schemes" role="group" aria-label="超参数方案">
+       <button id="defaultPlan" aria-pressed="true">默认 <span>推荐</span></button>
+       <button id="gentle" aria-pressed="false">保守微调</button>
+       <button id="higher" aria-pressed="false">提高学习率</button>
+     </div>
+     <p id="planInfo" aria-live="polite"></p>
+     <div class="grid">
+      <label><span class="term"><span id="lrText">峰值学习率</span></span><input type="number" id="lr" value="0.00025" min="0.000001" max="0.001" step="any" required></label>
+      <label><span class="term"><span id="decay_lrText">衰减学习率</span></span><input type="number" id="decay_lr" value="0.000025" min="0" max="0.001" step="any" required></label>
+      <label hidden><span class="term"><span id="refine_lrText">精调峰值学习率</span></span><input type="number" id="refine_lr" min="0.000001" max="0.001" step="any" required></label>
+      <label hidden><span class="term"><span id="refine_decay_lrText">精调末期学习率</span></span><input type="number" id="refine_decay_lr" min="0" max="0.001" step="any" required></label>
+      <label><span class="term"><span id="weight_decayText">权重衰减</span></span><input type="number" id="weight_decay" value="0.01" min="0" max="0.2" step="any" required></label>
+      <label><span class="term"><span id="grad_clipText">梯度裁剪</span></span><input type="number" id="grad_clip" value="1.0" min="0.1" max="5" step="0.1" required></label>
+      <label><span class="term"><span id="intervalText">断点保存间隔</span></span><select id="interval"></select></label>
+     </div>
+     <div id="invalid" class="note error" role="alert" hidden></div>
+    </div>
+   </fieldset>
+   <div class="details"><span id="budgetHelp">训练步数 <b id="steps">2,048</b></span><span id="batchHelp">有效批量 <b id="batch">8</b></span>
+    <button id="recipe" class="link">查看完整配方<svg><use href="#chev"/></svg></button>
+   </div>
+   <div class="note" id="experiment" hidden></div>
+   <label class="dropdown" id="history" hidden>切换实验<select id="runs"></select></label>
+  </section>
+ </div>
+ <section class="panel" id="artifacts" aria-labelledby="artifactsTitle" tabindex="-1">
+  <div class="artifactBar">
+   <h2 id="artifactsTitle"><svg aria-hidden="true"><use href="#folder"/></svg>训练成果</h2>
+   <div class="artifactTools">
+    <select id="resultRun" aria-label="浏览实验成果" disabled><option>当前实验</option></select>
+    <button id="compareRuns" disabled>实验对比</button>
+    <button class="square" id="refreshAssets" aria-label="刷新成果" title="刷新成果" disabled><svg><use href="#refresh"/></svg></button>
+   </div>
+  </div>
+  <p class="note" id="assetState" role="status">正在连接本机服务…</p>
+  <div class="assetEmpty" id="assetEmpty" hidden>
+   <svg aria-hidden="true"><use href="#folder"/></svg>
+   <div><h3>所选实验还没有训练成果</h3><p class="artifactInfo" id="emptyInfo"></p></div>
+   <button id="pastResults" hidden></button>
+  </div>
+  <div class="artifactGrid" id="assetGrid" hidden>
+   <div>
+    <div class="assetTitle"><h3>模型权重与断点 <span id="weightCount"></span></h3>
+     <button class="link" id="openFolder"><svg><use href="#folder"/></svg>打开模型目录</button></div>
+    <p id="modelPath" class="subtle"></p>
+    <div id="fileList"></div>
+    <div class="assetTitle"><h3>评测结果</h3><span class="subtle" id="scopeText"></span></div>
+    <div id="simReports"></div>
+    <p class="assetHint" id="reportHint"></p>
+   </div>
+   <section id="watch" aria-labelledby="watchTitle">
+    <div class="assetTitle"><h3 id="watchTitle">仿真录像 <span id="videoCount"></span></h3><span class="subtle" id="clipPosition"></span></div>
+    <div id="noVideo" class="subtle"></div>
+    <div id="player" hidden>
+     <select id="clipGroup" aria-label="录像分组"></select>
+     <div class="playerTools">
+      <button class="square" id="clipPrev" aria-label="上一段"><svg><use href="#chev"/></svg></button>
+      <select id="clipSelect" aria-label="选择录像"></select>
+      <button class="square" id="clipNext" aria-label="下一段"><svg><use href="#chev"/></svg></button>
+     </div>
+     <video id="movie" controls playsinline preload="metadata" aria-label="仿真录像"></video>
+     <div class="note warn" id="videoError" role="alert" hidden></div>
+     <div class="assetTitle"><span class="subtle" id="clipInfo"></span><div class="assetActions" id="clipLinks"></div></div>
+    </div>
+   </section>
+  </div>
+ </section>
+</main>
+<template id="envTemplate">
+ <div class="note envGuide" id="envGuide">
+  <svg aria-hidden="true"><use id="envIcon" href="#info"/></svg>
+  <div>
+   <div role="status" aria-atomic="true"><strong id="envTitle"></strong><div id="envNext"></div></div>
+   <button class="link" id="envLogs" hidden>查看运行日志</button>
+  </div>
+ </div>
+ <div class="envDevice">
+  <strong id="envGpu"></strong>
+  <div class="row"><span>空闲显存 <b id="envFree"></b></span><span id="envMinimum"></span></div>
+ </div>
+ <div class="envActions" role="group" aria-label="环境检查操作" aria-describedby="envSafety">
+  <div class="envAction">
+   <span><button class="target" id="envRefresh" aria-describedby="envRefreshText"><svg aria-hidden="true"><use href="#refresh"/></svg><span id="envRefreshLabel">刷新</span></button></span>
+   <div class="envDesc" id="envRefreshText">更新显存和文件状态，不会重复运行下面的检查。</div>
+   <button class="link" aria-label="刷新说明"><svg aria-hidden="true"><use href="#info"/></svg></button>
+  </div>
+  <div class="envAction">
+   <span><button class="target" id="envCpu" aria-describedby="envCpuText envCpuStatus">CPU 数据检查</button></span>
+   <div class="envDesc"><span id="envCpuText">离线核对数据、设置和已保存的进度，不占显存。</span><small id="envCpuStatus"></small></div>
+   <button class="link" aria-label="CPU 数据检查说明"><svg aria-hidden="true"><use href="#info"/></svg></button>
+  </div>
+  <div class="envAction">
+   <span><button class="target primary" id="envGpuTest" aria-describedby="envGpuText envGpuStatus">GPU 首批自检</button></span>
+   <div class="envDesc"><span id="envGpuText"></span><small id="envGpuStatus"></small></div>
+   <button class="link" aria-label="GPU 首批自检说明"><svg aria-hidden="true"><use href="#info"/></svg></button>
+  </div>
+ </div>
+ <div class="envSafety" id="envSafety">两项检查都可选，不会启动训练或修改模型权重。</div>
+ <details class="envDetails" id="envDetails">
+  <summary>环境明细<span id="envCount"></span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+  <div class="subtle" id="envSystem"></div>
+  <div id="envRows"></div>
+ </details>
+</template>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="row modalHead"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+ <div id="dialogBody" class="modalBody"></div>
+ <div id="dialogFoot" class="modalFoot"></div>
+</dialog>
+<div id="hoverHelp" class="hovertip" role="tooltip" hidden></div>
+<div id="toast" class="floater" role="status" hidden></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const set = (id,text) => { if ($(id).textContent !== String(text)) $(id).textContent = text; };
+const show = (id,on) => { $(id).hidden = !on; };
+const note = (id,text,style="") => {
+  $(id).className = "note "+style;
+  set(id,text || ""); show(id,!!text);
+};
+const fmt = n => Number(n).toLocaleString("en-US");
+const clock = seconds => seconds == null ? "—" :
+  [seconds/3600,seconds/60%60,seconds%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+const roundMiB = m => m == null ? "—" : (m/1024).toFixed(1);
+const piNames = {split4:"分层加载 · 微批 4 × 2",resident8:"整模驻留 · 微批 8 × 1",
+               resident4:"整模驻留 · 微批 4 × 2",auto:"按空闲显存自动选择"};
+const jepaNames = {split4:"分批 · 流匹配 12×2，精调 8×2", resident8:"整批 · 流匹配 24，精调 16"};
+const phases = {idle:"未开始",setup:"环境准备",probe:"首批自检",check:"CPU 检查",train:"训练中",
+                screen:"动作检查",eval:"配对评测",pausing:"正在暂停",paused:"已暂停",stopped:"已中断",failed:"已中断",done:"已完成"};
+const common={weight_decay:"权重衰减",grad_clip:"梯度裁剪"};
+const piFields={lr:"峰值学习率",decay_lr:"衰减学习率",...common};
+const jepaFields={lr:"流匹配峰值学习率",decay_lr:"流匹配末期学习率",refine_lr:"精调峰值学习率",refine_decay_lr:"精调末期学习率",...common};
+const preview={
+  pi05:{profile:"split4",lr:.00025,decay_lr:.000025,weight_decay:.01,grad_clip:1,interval:16},
+  jepa:{model:"jepa",profile:"split4",lr:.00005,decay_lr:.000003,refine_lr:.0000225,refine_decay_lr:.0000003,weight_decay:1e-8,grad_clip:1,interval:128}
+};
+const planNames={defaultPlan:"默认（推荐）",gentle:"保守微调",higher:"提高学习率"};
+const factors={defaultPlan:1,gentle:.5,higher:1.5};
+const planNotes={
+  defaultPlan:"沿用原配方，适合首次训练和基线对照。",
+  gentle:"学习率减半。适合更新幅度过大、损失震荡时做对照，收敛可能更慢。",
+  higher:"学习率提高 50%。适合损失长期停滞时做对照，可能增加波动。",
+  custom:"当前数值已自定义。修改优化器参数会单独保存实验。"
+};
+const fileMode = location.protocol === "file:";
+show("launchPanel",fileMode);
+if (!fileMode && location.hostname==="127.0.0.1") {
+  const panelLink=$("launchPanel").querySelector("a");
+  panelLink.href=panelLink.textContent=location.origin+"/";
+}
+let data, profile="split4", connected=false, waiting=false, invalid="", dirty=false;
+let requestID=0, pendingEdit, notifyTimer, view="", lastJob="", token="";
+let model="pi05",isJepa=false,total=2048,names=piNames,fields=piFields,defaults=preview;
+const drafts={};
+const modeOf=cfg=>cfg?.model==="jepa"?"jepa":"pi05";
+const decimal=n=>n===0?"0":n?.toLocaleString("en-US",{maximumSignificantDigits:14,useGrouping:false});
+const labelOf=()=>isJepa?"VLA-JEPA · 动作专家":"π0.5 · 第 11 轮";
+const descriptions={
+   lr:"预热后达到的最大学习率。数值越大，每次更新幅度通常越大，过高可能使损失震荡。",
+   decay_lr:"学习率从峰值逐渐降低到这个值。末期取值较低，有利于缩小更新幅度。",
+   refine_lr:"第 1,025 步起重置优化器，开始四步去噪精调。这是第二阶段预热后达到的最高学习率。",
+   refine_decay_lr:"第二阶段结束时的目标学习率，应不高于精调峰值。只影响精调阶段。",
+   weight_decay:"AdamW 每次更新时对权重施加的衰减系数。过大可能导致欠拟合，两种模型的默认值不同。",
+   grad_clip:"限制每次更新的梯度总范数，减少异常批次的影响。设置过小也会减慢学习。",
+   interval:"第 1 步和正常暂停时额外保存。间隔短可减少中断后重算的步数，写盘更频繁。"
+};
+function fieldHelp(key){
+  if (isJepa && key==="interval") return descriptions[key]+" JEPA 完整断点约 1.86 GB，默认每 128 步保存。";
+  if (isJepa && (key==="lr"||key==="decay_lr")) return "仅用于前 1,024 步流匹配。"+descriptions[key];
+  return descriptions[key];
+}
+// A single overlay is positioned against the actual viewport, including on narrow devices.
+const bubble=$("hoverHelp");
+let anchor, helpTimer, previousDescription;
+function hideHelp(){
+  clearTimeout(helpTimer);
+  if (anchor && !bubble.hidden) {
+    if (previousDescription) anchor.setAttribute("aria-describedby",previousDescription);
+    else anchor.removeAttribute("aria-describedby");
+  }
+  anchor=null;bubble.hidden=true;
+}
+function helpFor(el,delay=0){
+  hideHelp();
+  if (!el?.dataset.help || (dialog.open && !dialog.contains(el))) return;
+  anchor=el;
+  helpTimer=setTimeout(()=>{
+    if (anchor!==el || !el.isConnected || dialog.open!==dialog.contains(el)) return;
+    // Native modal dialogs are in the top layer. Their tooltip must be inside it too.
+    const parent=dialog.open?dialog:document.body;
+    if (bubble.parentNode!==parent) parent.append(bubble);
+    previousDescription=el.getAttribute("aria-describedby");
+    set("hoverHelp",el.dataset.help);bubble.hidden=false;
+    el.setAttribute("aria-describedby",[previousDescription,"hoverHelp"].filter(Boolean).join(" "));
+    positionHelp(el);
+  },delay);
+}
+function positionHelp(el){
+  const rect=(el.closest(".grid label")||el).getBoundingClientRect(),w=bubble.offsetWidth,h=bubble.offsetHeight;
+  const top=rect.top>h+16 ? rect.top-h-9 : Math.min(innerHeight-h-8,rect.bottom+9);
+  const bounds=dialog.open?dialog.getBoundingClientRect():{left:0,right:innerWidth};
+  bubble.style.left=Math.max(bounds.left+8,Math.min(rect.left+rect.width/2-w/2,bounds.right-w-8))+"px";
+  bubble.style.top=Math.max(8,top)+"px";
+}
+document.addEventListener("pointerover",e=>{
+  const el=e.target.closest("[data-help]");
+  if(e.pointerType!=="touch" && el && anchor!==el) helpFor(el,260);
+});
+document.addEventListener("pointerout",e=>{if(e.pointerType!=="touch" && anchor && !anchor.contains(e.relatedTarget)) hideHelp();});
+document.addEventListener("focusin",e=>{
+  const el=e.target.closest("[data-help]");
+  if(el && e.target.matches(":focus-visible")) helpFor(el,160);
+});
+document.addEventListener("focusout",hideHelp);
+document.addEventListener("pointerdown",hideHelp);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if (dialog.open && !bubble.hidden) e.preventDefault();
+    hideHelp();
+  }
+});
+// Focusing an off-screen control may finish scrolling just after the click.
+// Only dismiss an already drawn overlay, not the pending first explanation.
+window.addEventListener("scroll",()=>{if(!bubble.hidden) hideHelp();},true);
+window.addEventListener("resize",hideHelp);
+for(const key of [...Object.keys(jepaFields),"interval"]){
+  const term=$(key+"Text").parentElement;
+  term.parentElement.htmlFor=key;
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="info";
+  btn.innerHTML='<svg aria-hidden="true"><use href="#info"/></svg>';
+  btn.onclick=e=>{e.preventDefault();helpFor(btn);};
+  term.append(btn);
+}
+for(const [key,text] of Object.entries(planNotes)) if($(key)) $(key).dataset.help=text;
+function planValues(key){
+  const base=defaults[model], result={};
+  for(const k of Object.keys(fields)){
+    result[k]=k.endsWith("lr") ? Number((base[k]*factors[key]).toPrecision(12)) : base[k];
+  }
+  return result;
+}
+function planKey(cfg){
+  return Object.keys(factors).find(k=>Object.entries(planValues(k)).every(([id,n])=>cfg[id]===n))||"custom";
+}
+function showPlan(cfg){
+  const key=planKey(cfg);
+  for(const id of Object.keys(factors)) $(id).setAttribute("aria-pressed",id===key);
+  show("custom",key==="custom");
+  set("planInfo",planNotes[key]);
+}
+function setModel(next){
+  isJepa=next==="jepa";model=next;total=isJepa?2304:2048;
+  names=isJepa?jepaNames:piNames;fields=isJepa?jepaFields:piFields;
+  $("pi05").setAttribute("aria-pressed",!isJepa);$("jepa").setAttribute("aria-pressed",isJepa);
+  set("projectName",isJepa?"VLA-JEPA 八物品抓取":"π0.5 八物品抓取");
+  set("edition",isJepa?"动作专家":"第 11 轮");
+  set("subtitle",isJepa?"SO-101  ·  冻结特征  ·  47 条示范  ·  939 个窗口":"SO-101  ·  MuJoCo 仿真  ·  110 条示范  ·  2,090 个窗口");
+  set("goal","/ "+fmt(total)+" 步");set("steps",fmt(total));set("batch",isJepa?"24 / 16":"8");
+  $("meter").setAttribute("aria-valuemax",total);
+  const stages=[["环境准备","核对硬件、依赖、训练输入和已有断点。"],["首批自检","训练前核对梯度和动作预测，自检本身不更新权重。"],
+    ...(isJepa?[["流匹配","前 1,024 步用流匹配损失训练动作专家，每次更新使用 24 个窗口。"],["动作精调","后 1,280 步对四步去噪结果做精调，每次更新使用 16 个窗口。损失与第一阶段分开看。"]]:
+      [["训练","从第 08 轮权重开始，联合微调语言层、动作专家和投影层的 LoRA。"],["配对评测","π0.5 第 11 轮和第 09 轮各跑 32 局开发仿真，比较持续抓起和完整放稳。"]]),
+    ["完成",isJepa?"保存动作专家与训练集拟合诊断，抓取成功率需要单独评测。":"报告和录像写完后查看配对结果。"]];
+  [...$("stages").children].forEach((el,i)=>{el.textContent=stages[i][0];el.dataset.help=stages[i][1];});
+  set("smallBatch",names.split4);set("largeBatch",names.resident8);
+  $("smallGpu").dataset.help=isJepa?"每步分两次计算梯度。两个阶段分别每次 12 和 8 个窗口，至少需 5 GiB 空闲显存。":"将模型分层加载到显存，每次处理 4 个样本，累积两次再更新。至少需 6 GiB 空闲显存。";
+  $("largeGpu").dataset.help=isJepa?"每步整批处理 24 或 16 个窗口。只加载动作专家，至少需 6 GiB 空闲显存。":"让模型常驻显存，每次处理 8 个样本，至少需 26 GiB 空闲显存。此选项不会连接远程显卡。";
+  $("budgetHelp").dataset.help=isJepa?"固定 1,024 步流匹配和 1,280 步精调，两个阶段各有独立的学习率。":"固定 2,048 步，保证各方案训练预算一致。";
+  $("batchHelp").dataset.help=isJepa?"每次更新使用的总窗口数。流匹配阶段每条指令 3 个窗口，精调阶段每条 2 个。":"每次更新使用 8 个样本，八项英文任务各一个。";
+  $("interval").replaceChildren();
+  for(const n of (isJepa?[32,64,128,256]:[8,16,32,64])) $("interval").add(new Option("每 "+n+" 步",n));
+  for(const key of [...Object.keys(jepaFields),"interval"]){
+    const term=$(key+"Text").parentElement,btn=term.querySelector("button");
+    const title=key==="interval"?"断点保存间隔":fields[key];
+    $(key).parentElement.hidden=!title;
+    $(key).disabled=!title;
+    if(!title)continue;
+    set(key+"Text",title);$(key).setAttribute("aria-label",title);
+    btn.setAttribute("aria-label",title+"说明");
+    btn.dataset.help=term.dataset.help=$(key).dataset.help=fieldHelp(key);
+  }
+}
+function notify(text) {
+  clearTimeout(notifyTimer); set("toast",text); show("toast",true);
+  notifyTimer=setTimeout(()=>show("toast",false),3200);
+}
+function setConfig(cfg) {
+  if (modeOf(cfg)!==model) setModel(modeOf(cfg));
+  profile=cfg.profile;
+  for (const el of document.querySelectorAll("[name=profile]")) el.checked = el.value===profile;
+  for (const k of Object.keys(fields)) $(k).value = k==="grad_clip" && cfg[k]===1 ? "1.0" : decimal(cfg[k]);
+  $("interval").value=cfg.interval;
+  updateProfile(); readConfig();
+}
+function updateProfile() {
+  const other = !["split4","resident8"].includes(profile);
+  show("extraProfile",other);
+  set("extraProfile",profile==="auto" ? "自动选择" : "整模驻留 · 微批 4");
+}
+function readConfig() {
+  const cfg={profile,interval:Number($("interval").value)};
+  if(isJepa) cfg.model="jepa";
+  invalid="";
+  for (const [k,label] of Object.entries(fields)) {
+    const el=$(k), n=el.valueAsNumber;
+    cfg[k]=n;
+    let error="";
+    if (!Number.isFinite(n) || n<Number(el.min) || n>Number(el.max))
+      error=label+"应在 "+el.min+" 到 "+el.max+" 之间。";
+    else if (k==="decay_lr" && n>cfg.lr) error=label+"不能大于本阶段峰值学习率。";
+    else if (k==="refine_decay_lr" && n>cfg.refine_lr) error="精调末期学习率不能大于精调峰值学习率。";
+    el.setAttribute("aria-invalid",!!error);
+    if (!invalid) invalid=error;
+  }
+  note("invalid",invalid,"error");showPlan(cfg);
+  return cfg;
+}
+function same(a,b) {
+  return !!a && !!b && modeOf(a)===modeOf(b) && Object.keys(preview[modeOf(a)]).every(k=>a[k]===b[k]);
+}
+function edit() {
+  requestID++; dirty=true; clearTimeout(pendingEdit);
+  const cfg=readConfig();
+  if(!fileMode && data) {
+    assetOwner="";
+    clearAssets(invalid?"请先检查训练配置。":"正在匹配实验…");
+  }
+  if (data) renderControls();
+  if (!invalid && !fileMode) pendingEdit=setTimeout(()=>refresh(false,cfg),220);
+}
+function selectConfig(cfg) {setConfig(cfg);edit();}
+function switchModel(next){
+  if (next===model || waiting || data?.busy) return;
+  const prev=readConfig();
+  if (!invalid) drafts[model]=prev;
+  const cfg=drafts[next] || defaults[next];
+  hideHelp(); tab(false);
+  if(fileMode || !data){setConfig(cfg);draw();return;}
+  // Wait for the matching status so metrics and configuration never refer to different models.
+  clearTimeout(pendingEdit);dirty=true;renderControls();
+  refresh(false,cfg);
+}
+function online(ok) {
+  connected=ok;
+  if(!ok) {
+    assetOwner="";
+    clearAssets(fileMode?"预览页无法读取训练成果。请按页面顶部的步骤启动本机面板。":"等待本机服务重新连接。");
+    $("refreshAssets").disabled=$("resultRun").disabled=true;
+  }
+  $("connection").className="online "+(ok?"good":"red");
+  set("connection",ok?"本机已连接":fileMode?"离线预览":"连接已断开");
+  show("launchPanel",!ok && !data);
+  if (!ok && !data) set("launchHeading",fileMode?"当前是 HTML 预览，请先启动训练面板":"暂时连不上本机面板，请检查启动窗口");
+  note("message",!ok && data?"与本机服务断开，显示上次状态。请按右上角「启动与使用说明」从原目录重新打开面板。网页会自动重连，关闭网页不会停止训练。":"","warn");
+  renderControls();
+}
+async function api(path,body) {
+  const options={cache:"no-store",signal:AbortSignal.timeout(20000)};
+  if (body) Object.assign(options,{method:"POST",headers:{"Content-Type":"application/json","X-Panel-Token":token},body:JSON.stringify(body)});
+  const response=await fetch("/api/"+path,options);
+  const result=await response.json();
+  if (!response.ok) {
+    if (response.status===403) token="";
+    throw new Error(result.error || "本机服务请求失败");
+  }
+  if(path==="status") result.supportsResults=response.headers.get("X-Panel-Results")==="1";
+  return result;
+}
+async function refresh(force=false, asked=null) {
+  if (fileMode || waiting) return;
+  const id=++requestID;
+  try {
+    const selected=asked || (data && !invalid ? readConfig() : data?.config);
+    let result;
+    if (!token) {
+      result=await api("status");
+      if (id!==requestID) return;
+      token=result.token;
+      if (!result.busy) {
+        let cfg=selected;
+        if (!cfg) {
+          try {
+            const previous=JSON.parse(localStorage.getItem("so101:"+result.workspace));
+            for(const key of ["pi05","jepa"]){
+              const saved=JSON.parse(localStorage.getItem("so101:"+result.workspace+":"+key));
+              if (saved && modeOf(saved)===key && Object.hasOwn(key==="jepa"?jepaNames:piNames,saved.profile)) drafts[key]=saved;
+            }
+            if (previous && Object.hasOwn(piNames,previous.profile)) cfg=previous;
+          } catch {}
+        }
+        if (cfg && !same(cfg,result.config)) {
+          try {result=await api("status",{config:cfg});} catch { /* keep the validated server selection */ }
+        }
+      }
+    } else {
+      result=await api("status",{config:selected || {},refresh:force});
+    }
+    if (id!==requestID) return;
+    defaults=result.models || preview;
+    if (!data || result.busy || modeOf(result.config)!==model || (!invalid && !same(result.config,selected))) setConfig(result.config);
+    dirty=false; data=result;
+    if (!invalid && !data.busy) {
+      drafts[model]=data.config;
+      try {
+        const key="so101:"+data.workspace,text=JSON.stringify(data.config);
+        localStorage.setItem(key,text); localStorage.setItem(key+":"+model,text);
+      } catch {}
+    }
+    online(true); render();
+    if (force && !view) notify("本机状态已刷新");
+    if (view==="environment") environmentContent();
+    return true;
+  } catch(err) {
+    if (id!==requestID) return;
+    dirty=false;
+    online(false);
+    if (view==="environment") environmentContent();
+    else if (force) notify(err.message);
+  }
+}
+let pendingCheck="", checkError="";
+async function act(action,config,run) {
+  if (waiting || !connected || invalid || dirty) return;
+  const checking=action==="check" || action==="probe";
+  waiting=true; requestID++;
+  if (checking) {
+    pendingCheck=action; checkError="";
+    if (view==="confirm") popup("environment","环境检查 · "+(isJepa?"VLA-JEPA":"π0.5"));
+    environmentContent();
+    dialog.scrollTop=0;
+    $("close").focus({preventScroll:true});
+  } else dialog.close();
+  renderControls();
+  try {
+    data=await api("action",{action,confirm:action,config,run});
+    if (action!=="pause") tab(true);
+    setConfig(data.config); render();
+    if (!dialog.open) notify(({check:"已提交 CPU 检查",probe:"已提交首批自检",train:"已提交训练任务",pause:"已申请暂停，请等待保存"})[action]);
+  } catch (err) {
+    if (checking && dialog.open && view==="environment") checkError=err.message;
+    else notify(err.message);
+  } finally {
+    waiting=false;pendingCheck="";renderControls();
+    if (view==="environment") environmentContent();
+    refresh();
+  }
+}
+function nextLabel(s) {
+  if (s.phase==="done") return "查看结果";
+  if (s.live) return s.phase==="pausing" ? "等待保存" : "暂停训练";
+  if (data.busy) return s.phase==="check"?"检查中…":s.phase==="probe"?"自检中…":"任务进行中";
+  if (s.finished && !isJepa) return "继续评测";
+  return s.checkpoint ? "继续训练" : "开始训练";
+}
+function renderControls() {
+  const s=data?.state;
+  const locked=waiting || !!data?.busy;
+  for(const el of $("options").querySelectorAll("input,select,.schemes button")){
+    el.disabled=locked || !!el.closest("[hidden]");
+  }
+  for (const id of ["pi05","jepa"]) $(id).disabled=waiting || !!data?.busy || (!fileMode && !data);
+  $("reset").disabled=waiting || !!data?.busy;
+  $("runs").disabled=waiting || !!data?.busy;
+  $("start").disabled=!connected || waiting || !!invalid || dirty || s?.phase==="pausing" || (data?.busy && !s?.live);
+  if (!s) return;
+  $("startIcon").setAttribute("href",s.live?"#pause":s.phase==="done"?"#bars":"#play");
+  set("startText",waiting?"正在提交…":nextLabel(s));
+  $("start").dataset.help=s.phase==="done"?"查看当前实验的结果和保存位置。":s.live?"申请后会先完成当前操作并保存。":data.blocks[0]||"先核对模型与配置，在下一步确认后才会开始。";
+}
+function render() {
+  const {state:s,env:e,job,config:c}=data;
+  renderControls();
+  let hint=s.hint, kind="", phase=phases[s.phase]||"等待更新";
+  if (isJepa && s.phase==="screen") phase="拟合诊断";
+  if (isJepa && s.phase==="train") phase=s.step>1024?"动作精调":"流匹配";
+  if (job && job.code!==null && job.action!=="train") {
+    const check=job.action==="check"?"CPU 数据检查":"GPU 首批自检";
+    if (job.code===0) {hint=check+"通过，未更新模型参数。";kind="ok";}
+    else {hint=check+"未通过。请打开「运行日志」查看原因。";kind="error";}
+  } else if (job && job.code) {
+    hint="任务已停止，请在「运行日志」检查原因。"; kind="error";
+  }
+  if (s.live && s.phase==="train") {
+    hint="近 "+(s.mean_steps||32)+" 步均值 "+(s.mean?.toFixed(5)??"—")+"　当前学习率 "+(s.lr?.toExponential(3)??"—")+
+         "　显存峰值 "+roundMiB(s.peak_mib)+" GiB";
+  }
+  if (!isJepa && (s.phase==="eval" || (s.finished && s.phase!=="done")))
+    hint=(hint||"")+"　已保存 "+(s.evaluated||0)+" / 64 局";
+  if (!data.busy && ["stopped","failed"].includes(s.phase) && !kind) kind="warn";
+  if (s.phase==="done") kind="ok";
+  if (s.live && s.updated && Date.now()/1000-s.updated>90) hint+="　等待新记录，可查看运行日志。";
+  note("hint",hint,kind);
+  set("phase",phase);$("phase").className="status "+(s.phase==="done"?"good":s.live || job?.code===null?"work":s.phase==="stopped"?"red":"");
+  const n=s.step||0, pct=n/total*100;
+  set("step",fmt(n)); set("percent",!n || n===total?pct+"%":pct.toFixed(n===1 || n===total-1?2:1)+"%");
+  $("stepBar").style.width=pct+"%";$("meter").setAttribute("aria-valuenow",n);
+  set("saved",s.saved?"已保存 "+fmt(s.saved)+" 步":s.checkpoint?"断点待核对":"已保存 —");
+  set("loss",s.loss?.toFixed(5)??"—");set("speed",s.speed!=null?s.speed.toFixed(2)+" 秒":"—");
+  set("eta",s.eta!=null?clock(s.eta):s.phase==="train"?"估算中":"—");
+  const stage=isJepa && n>1024?3:2;
+  const marker=({setup:0,check:0,probe:1,train:stage,screen:stage,eval:3,done:5})[s.phase]??(s.finished?3:n?stage:-1);
+  [...$("stages").children].forEach((el,i)=>el.className=i<marker?"past":i===marker?"now":"");
+  const totals=s.done?.totals?.["11"] && s.done.totals["09"] ? s.done.totals : null;
+  show("comparison",!!totals || !!s.done?.fits);
+  if(s.done?.fits) set("comparison","训练集动作平均绝对误差　"+s.done.fits.map(n=>n?.toFixed(5)??"未记录").join(" → "));
+  if (totals) set("comparison",["11","09"].map(v=>"第 "+v+" 轮持续抓起 "+scoreText(totals[v].strict_grasp,32)+"，完整入盘 "+scoreText(totals[v].strict_placement,32)).join("　"));
+  const out=$("log"), follow=out.scrollHeight-out.clientHeight-out.scrollTop < 36;
+  const content=s.log || (data.busy?"正在等待进程输出…":"暂无运行日志。");
+  if (out.textContent!==content) {
+    out.textContent=content;
+    if (follow || job?.action!==lastJob) out.scrollTop=out.scrollHeight;
+  }
+  lastJob=job?.action;
+  set("cpu",e.cpu?.replace(/.*Intel.*? (i[3579]-)/,"Intel $1") || (e.ram_gib+" GiB 内存"));
+  set("gpu",e.gpu?.replace(/^NVIDIA (GeForce )?/,"").replace(/ GPU$/,"") || "未检测到");
+  $("gpu").title=e.gpu;$("cpu").title=e.cpu;
+  const enough=e.free_mib!=null && e.free_mib>=data.minGiB*1024;
+  set("vram",roundMiB(e.free_mib)+" / "+roundMiB(e.total_mib)+" GiB");
+  $("memBar").style.width=(e.total_mib?100*e.free_mib/e.total_mib:0)+"%";
+  $("memBar").className=enough || s.live ? "ready":"";
+  const req=s.live?"GPU 使用率 "+(e.util_pct==null?"—":e.util_pct+"%"):data.blocks[0]||"显存满足要求";
+  set("reqText",req);
+  const ok=!data.blocks.length || s.live;
+  $("requirement").className=ok?"ok":"";
+  show("warnIcon",!ok);
+  let presetMsg=s.conflict;
+  if (!presetMsg && !s.live && c.profile!=="split4" && c.profile!=="auto" && !enough)
+    presetMsg="当前预设至少需要 "+data.minGiB+" GiB 空闲显存。"+(e.total_mib!=null && e.total_mib<data.minGiB*1024?"本机显存容量不足，请切换预设。":"请先释放显存，或在完整配方中选择其他档位。");
+  if (!presetMsg && c.profile==="auto" && s.profile) presetMsg="实际档位　"+names[s.profile];
+  note("presetNote",presetMsg,"warn");
+  note("experiment",s.tag?"自定义实验 "+s.tag.slice(1)+" · "+(s.checkpoint?"已有断点，继续时核对原配方。":"单独保存，不覆盖默认实验。"):"");
+  show("history",data.runs.length>0);
+  const menu=$("runs");
+  const menuKey=model+JSON.stringify(data.runs.map(r=>[r.tag,r.config]))+s.tag;
+  if (menu.dataset.key!==menuKey) {
+    menu.dataset.key=menuKey; menu.replaceChildren();
+    menu.add(new Option(labelOf()+" · 默认实验",""));
+    for (const r of data.runs) if (r.tag) menu.add(new Option((planNames[planKey(r.config)]||"自定义")+" "+r.tag.slice(1)+" · 学习率 "+r.config.lr,r.tag));
+    if (s.tag && !data.runs.some(r=>r.tag===s.tag)) menu.add(new Option("当前配置 · 尚未训练",s.tag));
+    menu.value=s.tag;
+  }
+  syncAssets();
+  draw();
+}
+function tab(logs) {
+  show("graph",!logs);show("logView",logs);show("legend",!logs);show("copy",logs);
+  $("graphTab").setAttribute("aria-selected",!logs);$("logTab").setAttribute("aria-selected",logs);
+  if (logs) $("log").scrollTop=$("log").scrollHeight;else draw();
+}
+let plot;
+function draw() {
+  const canvas=$("curve"),w=canvas.clientWidth,h=canvas.clientHeight;
+  if (!w || !h) return;
+  const series=data?.state.series || [], has=series.length>0;
+  show("empty",!has);
+  const dpr=window.devicePixelRatio || 1, ctx=canvas.getContext("2d");
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+  const font=Math.min(15,parseFloat(getComputedStyle(document.documentElement).fontSize)*.89);
+  ctx.font=font+'px "Segoe UI","Microsoft YaHei UI",sans-serif';
+  const top=font, bottom=h-font*3.2, left=has?font*3.75:font*2.35,right=w-font*1.55;
+  const ymax=has?Math.max(.00001,Math.max(...series)*1.08):1;
+  const xmax=has?Math.min(total,Math.max(16,2**Math.ceil(Math.log2(series.length)))):total;
+  const x=i=>left+(right-left)*(i/xmax), y=v=>bottom-(bottom-top)*v/ymax;
+  ctx.lineWidth=1; ctx.strokeStyle="#d9deed";ctx.setLineDash([5,4]);ctx.fillStyle="#444d68";
+  ctx.textAlign="right";ctx.textBaseline="middle";ctx.beginPath();
+  for (let i=0;i<=5;i++) {
+    const v=ymax*i/5;ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));
+    ctx.fillText(v.toFixed(!has?1:ymax<.01?5:ymax<.1?4:3),left-7,y(v));
+  }
+  ctx.textAlign="center";ctx.textBaseline="top";
+  for (let i=0;i<=4;i++) {
+    const v=xmax*i/4;
+    ctx.moveTo(x(v),top);ctx.lineTo(x(v),bottom);ctx.fillText(v,x(v),bottom+font*.5);
+  }
+  ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.strokeStyle="#8d95ac";
+  ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
+  ctx.fillText("步数",(right+left)/2,h-font*1.25);
+  canvas.setAttribute("aria-label",has?"已记录 "+series.length+" 步，最近损失 "+series.at(-1):"尚无损失记录");
+  if (!has) {plot=null;show("tip",false);return;}
+  let sum=0,from=0;
+  const average=series.map((v,i)=>{
+    if(isJepa && i===1024){sum=0;from=i;}
+    sum+=v-(i-from>=32?series[i-32]:0);
+    return sum/Math.min(32,i-from+1);
+  });
+  if(isJepa && series.length>1024){
+    ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle="#7686a1";ctx.beginPath();
+    ctx.moveTo(x(1024),top);ctx.lineTo(x(1024),bottom);ctx.stroke();
+    ctx.textAlign="left";ctx.fillStyle="#536589";ctx.fillText("动作精调",x(1024)+6,top+3);ctx.restore();
+  }
+  plot={series,average,xmax,left,right,x,y};
+  for (const [values,color,width] of [[series,"#925effa0",1.25],[average,"#0ba2a4",2]]) {
+    ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;
+    values.forEach((v,i)=>{
+      if(!i || (isJepa && i===1024)) ctx.moveTo(x(i+1),y(v)); else ctx.lineTo(x(i+1),y(v));
+    });ctx.stroke();
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(values.length),y(values.at(-1)),2.5,0,2*Math.PI);ctx.fill();
+  }
+}
+$("curve").onpointermove=event=>{
+  if (!plot) return;
+  const {series,average,left,right,xmax,x}=plot;
+  const i=Math.round((event.offsetX-left)*xmax/(right-left))-1;
+  if (i<0 || i>=series.length) {show("tip",false);return;}
+  set("tip",(isJepa?(i<1024?"流匹配 · ":"动作精调 · "):"")+"第 "+(i+1)+" 步\n单步 "+series[i].toFixed(6)+"\n均值 "+average[i].toFixed(6));show("tip",true);
+  $("tip").style.left=Math.min(right-$("tip").offsetWidth,x(i+1)+10)+"px";
+  $("tip").style.top="4px";
+};
+$("curve").onpointerleave=()=>show("tip",false);
+new ResizeObserver(draw).observe($("graph"));
+
+// Use textContent for local logs, filenames and diagnostics.
+const dialog=$("dialog"), content=$("dialogBody"), foot=$("dialogFoot");
+function element(parent,tag,text,cls="") {
+  const node=document.createElement(tag);
+  if (text!=null) node.textContent=text;
+  node.className=cls; parent.append(node); return node;
+}
+function popup(id,title) {
+  hideHelp(); view=id;dialog.dataset.view=id;set("dialogTitle",title);content.replaceChildren();foot.replaceChildren();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
+}
+function para(text,cls) {return element(content,"p",text,cls);}
+function heading(text) {element(content,"h3",text);}
+function line(label,value,style="",parent=content) {
+  const dl=element(parent,"dl",null,"checkline "+style);
+  element(dl,"dt",label);element(dl,"dd",value);
+}
+function button(text,fn,primary=false,disabled=false) {
+  const el=element(foot,"button",text,primary?"primary":"");
+  el.onclick=fn;el.disabled=disabled;return el;
+}
+function closeButton(label="知道了") {button(label,()=>dialog.close());}
+
+// Result requests are independent of polling. Never reload a playing clip on a status tick.
+let assets=null, assetOwner="", assetStamp="", assetEpoch=0, choices=new Map();
+let jumpOnLoad=location.hash==="#artifacts";
+const fileSize=n=>{
+  const i=Math.min(3,Math.floor(Math.log(Math.max(1,n))/Math.log(1024)));
+  return (n/1024**i).toFixed(i?2:0)+" "+["B","KiB","MiB","GiB"][i];
+};
+const savedAt=n=>new Date(n*1000).toLocaleString("zh-CN",{hour12:false});
+const scoreText=(v,n)=>v==null || !n?"—":v+"/"+n;
+const fitText=v=>v==null?"—":v.toFixed(6);
+function fileLink(parent,file,label,main=false) {
+  const link=element(parent,"a",null,"assetLink"+(main?" mainLink":""));
+  link.href=file.url;link.download=file.name;
+  if(file.sha256){link.target="_blank";link.rel="noopener noreferrer";link.title="SHA-256 "+file.sha256;}
+  link.setAttribute("aria-label",label+" "+file.name);
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const use=document.createElementNS(svg.namespaceURI,"use");
+  use.setAttribute("href","#download");svg.setAttribute("aria-hidden","true");
+  svg.append(use);link.append(svg,label);
+}
+function textButton(parent,label,fn) {
+  const button=element(parent,"button",label,"link");button.onclick=fn;
+  return button;
+}
+function showAssets(current=false) {
+  if (current && data && $("resultRun").value!==data.state.tag) {
+    $("resultRun").value=data.state.tag;loadAssets(true);
+  }
+  $("artifacts").focus({preventScroll:true});
+  $("artifacts").scrollIntoView({block:"start"});
+}
+function stopClip(){
+  const movie=$("movie");
+  if(movie.hasAttribute("src")) {
+    movie.pause(); movie.removeAttribute("src"); movie.load();
+  }
+}
+function clearAssets(message){
+  assetEpoch++;assets=null;stopClip();
+  show("assetEmpty",false);show("assetGrid",false);
+  $("compareRuns").disabled=true;
+  if(invalid || dirty) $("resultRun").disabled=$("refreshAssets").disabled=true;
+  note("assetState",message);
+}
+function resultChoices(history) {
+  const selected=$("resultRun").value, tag=data.state.tag;
+  choices.clear();
+  const add=(id,config,caption)=>choices.set(id,{caption,body:{config,history:id==="history"}});
+  const name=isJepa?"VLA-JEPA · 02":"π0.5 · 第 11 轮";
+  const title=(id,cfg)=>!id?name+" · 默认":(planNames[planKey(cfg)]||"自定义")+" · "+id.slice(1);
+  add(tag,data.config,"当前 · "+title(tag,data.config));
+  if(tag) add("",defaults[model],title(""));
+  for(const run of data.runs)
+    if(!choices.has(run.tag)) add(run.tag,run.config,title(run.tag,run.config));
+  if(history) add("history",data.config,"历史 · "+(isJepa?"VLA-JEPA 01":"π0.5 第 09 轮"));
+  const menu=$("resultRun");
+  menu.replaceChildren();
+  for (const [id,choice] of choices) menu.add(new Option(choice.caption,id));
+  menu.value=choices.has(selected)?selected:tag;
+  menu.disabled=choices.size<2;
+}
+function syncAssets(){
+  const s=data.state;
+  if (invalid || dirty) return;
+  if(data.supportsResults===false && location.port==="8711"){
+    if(!$("assetState").querySelector("a")){
+      clearAssets("当前窗口运行的是旧版服务。请从同一项目重新打开「训练面板.cmd」，然后");
+      const link=element($("assetState"),"a","查看新版面板的训练成果");
+      link.href="http://127.0.0.1:8712/#artifacts";
+      $("refreshAssets").disabled=$("resultRun").disabled=true;
+    }
+    return;
+  }
+  const owner=[token,model,s.tag].join("/");
+  const changed=assetOwner!==owner;
+  if (changed) {
+    assetOwner=owner;resultChoices(false);$("resultRun").value=s.tag;
+  }
+  const stamp=[s.saved,s.finished,s.phase,s.evaluated,s.live?s.step:"",data.runs.map(r=>r.tag).join()].join("/");
+  if (changed || stamp!==assetStamp) {
+    assetStamp=stamp;
+    if (changed || $("resultRun").value===s.tag) loadAssets(changed);
+  }
+}
+async function loadAssets(reset=false,scroll=false){
+  const key=$("resultRun").value, choice=choices.get(key);
+  if(!choice || !connected || invalid || dirty) return;
+  if(reset) clearAssets("正在读取实验成果…");
+  const epoch=++assetEpoch;
+  $("refreshAssets").disabled=true;
+  try{
+    const result=await api("results",choice.body);
+    if(epoch!==assetEpoch) return;
+    assets=result;
+    resultChoices(result.hasHistory || result.history);
+    renderAssets();
+    if(scroll || jumpOnLoad) showAssets();
+    jumpOnLoad=false;
+  }catch(err){
+    if(epoch!==assetEpoch) return;
+    clearAssets("");
+    note("assetState","无法读取训练成果。"+err.message+" 请刷新成果，或重新打开新版训练面板服务。","warn");
+  }finally{
+    if(epoch===assetEpoch || !assets) $("refreshAssets").disabled=!connected || !!invalid || dirty;
+  }
+}
+function assetFile(parent,file,tag,main=false){
+  const row=element(parent,"div",null,"assetRow"), left=element(row,"div");
+  const meta=element(left,"div",null,"assetMeta");
+  element(meta,"b",file.name);
+  if(tag) element(meta,"small",tag);
+  element(left,"p",fileSize(file.size)+" · "+(file.sha256?"GitHub Release · 需联网":savedAt(file.mtime)),"subtle");
+  fileLink(row,file,main?"下载权重":"下载",main);
+}
+function renderFiles(r){
+  set("weightCount",(r.weights.length+(r.published?1:0))+" 份权重");
+  set("modelPath",r.published && !r.available?"已发布的末步权重，可单独下载。":r.model+"/");
+  show("openFolder",r.available);
+  const list=$("fileList"), wasOpen=list.querySelector("details")?.open;
+  list.replaceChildren();
+  if(r.published) assetFile(list,r.published,"末步权重",true);
+  if (r.weights.length){
+    const [first,...rest]=r.weights;
+    const label=w=>w.final?"末步权重":isJepa?"流匹配":"阶段权重";
+    assetFile(list,first,label(first),!r.published);
+    let parent=list;
+    if(rest.length>1){
+      parent=element(list,"details",null,"assetGroup");parent.open=!!wasOpen;
+      element(parent,"summary","其他阶段权重（"+rest.length+"）");
+    }
+    for(const file of rest) assetFile(parent,file,label(file));
+  } else if(!r.published) element(list,"p","尚无可下载的推理权重。","assetHint");
+  if(r.checkpoint) assetFile(list,r.checkpoint,"续训断点");
+  if(r.log) assetFile(list,r.log,"训练日志");
+}
+function renderAssets(){
+  const r=assets, clips=r.videos.length;
+  const empty=!r.weights.length && !r.checkpoint && !r.log && !r.reports.length && !clips;
+  const other=$("resultRun").value!==data.state.tag;
+  const warnings=[...r.issues];
+  if(other) warnings.unshift("正在浏览"+(r.history?"历史实验":"其他实验")+"，上方训练配置保持不变。");
+  note("assetState",warnings.join(" "),r.issues.length?"warn":"");
+  show("assetEmpty",empty);show("assetGrid",!empty);
+  $("compareRuns").disabled=choices.size<2;
+  if(empty){
+    stopClip();
+    set("emptyInfo",isJepa?"阶段结束后可下载动作专家权重、查看拟合误差。闭环报告和录像需另行评测。":"保存后即可下载权重和断点。配对评测每完成一组，便可在这里查看录像。");
+    show("pastResults",r.hasHistory && !r.history);
+    set("pastResults",isJepa?"查看 JEPA 01 历史成果":"查看第 09 轮历史成果");
+    return;
+  }
+  renderFiles(r);
+  set("scopeText",isJepa?"训练拟合与闭环分列":r.history?"原开发集与独立验收分列":"同场配对 · 每轮 32 局");
+  const reports=$("simReports");reports.replaceChildren();
+  for(const report of r.reports){
+    const row=element(reports,"div",null,"assetRow"), left=element(row,"div");
+    const head=element(left,"div",null,"assetMeta");
+    element(head,"b",report.title);
+    let value;
+    if (report.kind==="fit") value="训练集动作 MAE  "+fitText(report.mae);
+    else if(!report.complete) value="报告未完成，暂不计算成功率";
+    else value="持续抓起 "+scoreText(report.totals.strict_grasp,report.n)+"　完整入盘 "+scoreText(report.totals.strict_placement,report.n);
+    element(left,"p",value,"statLine");
+    const links=element(row,"div",null,"assetActions");
+    textButton(links,"看报告",()=>showReport(report));
+    if(r.videos.some(v=>v.group===report.title)) textButton(links,"看录像",()=>watchGroup(report.title));
+  }
+  const hint=isJepa?"MAE 只衡量训练集动作误差。"+(r.reports.some(a=>a.kind==="dev")?"":"当前没有闭环仿真成绩。"):
+    r.history?"开发集用于筛选。"+(r.reports.some(a=>a.kind==="cert")?"独立验收使用第 1,024 步权重，单独计分。":"本页显示已保存的开发评测。"):r.assessment || "配对评测完成后显示两轮结果。";
+  set("reportHint",hint);
+  set("videoCount",clips+" 段");
+  show("noVideo",!clips);show("player",!!clips);
+  if(!clips){
+    stopClip();set("clipPosition","");
+    set("noVideo",isJepa?"本实验暂无录像。动作专家训练只生成拟合报告，完成单独的闭环评测并保存录像后可在这里播放。":"暂无已保存的评测录像。每组 8 局的报告写完后，录像会显示在这里。");
+    return;
+  }
+  const group=$("clipGroup"), old=group.value;
+  const groups=[...new Set(r.videos.map(v=>v.group))];
+  group.replaceChildren(...groups.map(g=>new Option(g,g)));
+  group.value=groups.includes(old)?old:groups[0];
+  selectGroup($("movie").getAttribute("src"));
+}
+function selectGroup(preferred=null){
+  const menu=$("clipSelect");
+  const videos=assets.videos.filter(v=>v.group===$("clipGroup").value);
+  menu.replaceChildren(...videos.map(v=>new Option(v.label,v.file.url)));
+  if(videos.some(v=>v.file.url===preferred)) menu.value=preferred;
+  selectClip();
+}
+function selectClip(){
+  const menu=$("clipSelect");
+  const clip=assets.videos.find(v=>v.file.url===menu.value);
+  if(!clip) return;
+  $("clipPrev").disabled=menu.selectedIndex===0;
+  $("clipNext").disabled=menu.selectedIndex===menu.length-1;
+  set("clipPosition",(menu.selectedIndex+1)+" / "+menu.length);
+  const movie=$("movie");
+  if(movie.getAttribute("src")!==clip.file.url){
+    note("videoError","");movie.src=clip.file.url;
+    movie.setAttribute("aria-label",clip.group+" · "+clip.label);
+  }
+  set("clipInfo",clip.file.name+" · "+fileSize(clip.file.size));
+  const links=$("clipLinks");links.replaceChildren();
+  if(clip.report) textButton(links,"关联报告",()=>clipReport(clip));
+  fileLink(links,clip.file,"下载录像");
+}
+function watchGroup(group,url=null){
+  if(dialog.open) dialog.close();
+  $("clipGroup").value=group;selectGroup(url);
+  $("watch").scrollIntoView({block:"center"});
+  $("movie").focus({preventScroll:true});
+  $("movie").play().catch(()=>{ /* Native controls remain available if playback needs a second gesture. */ });
+}
+$("movie").onerror=()=>{
+  if($("movie").hasAttribute("src")) note("videoError","无法播放这段录像。请刷新成果或下载后用本机播放器打开。","warn");
+};
+$("clipSelect").onchange=selectClip;
+$("clipGroup").onchange=()=>selectGroup();
+for(const [id,change] of [["clipPrev",-1],["clipNext",1]]) $(id).onclick=()=>{
+  $("clipSelect").selectedIndex+=change;selectClip();
+};
+$("jumpResults").onclick=()=>showAssets();
+$("resultRun").onchange=()=>loadAssets(true,true);
+$("pastResults").onclick=()=>{$("resultRun").value="history";loadAssets(true,true);};
+$("refreshAssets").onclick=()=>loadAssets();
+$("openFolder").onclick=async()=>{
+  const choice=choices.get($("resultRun").value);
+  if(!choice || !connected) return;
+  try{await api("folder",{...choice.body,confirm:"folder"});}
+  catch(err){notify(err.message);}
+};
+
+function resultTable(labels) {
+  const frame=element(content,"div",null,"tableFrame");
+  const table=element(frame,"table",null,"metrics");
+  const head=table.createTHead().insertRow();
+  for (const label of labels) element(head,"th",label).scope="col";
+  const body=table.createTBody();
+  return (values,footer=false)=>{
+    const tr=(footer?table.createTFoot():body).insertRow();
+    for(const value of values) tr.insertCell().textContent=value??"—";
+    return tr;
+  };
+}
+function rawContent(file,expanded=false){
+  if(!file) return;
+  const region=element(content,"details",null,"rawData");
+  element(region,"summary","原始报告 · "+file.name+" · "+fileSize(file.size));
+  const block=element(region,"pre","正在读取报告…");
+  block.tabIndex=0;
+  region.ontoggle=async()=>{
+    if(!region.open) return;
+    region.ontoggle=null;
+    try{
+      if (file.size>4194304) throw new Error();
+      const response=await fetch(file.url,{cache:"no-store"});
+      if(!response.ok) throw new Error();
+      block.textContent=JSON.stringify(await response.json(),null,2);
+    }catch{block.textContent="无法预览该报告。请刷新成果或下载原文件。";}
+  };
+  region.open=expanded;
+  fileLink(foot,file,"下载报告");
+}
+function clipReport(clip){
+  $("movie").pause();
+  popup("artifactReport",clip.group+" · "+clip.label);
+  if(clip.trials.length){
+    const strict=clip.trials.some(t=>t.strict_grasp!=null);
+    const add=resultTable(["目标","场景","接触","夹住","最高抬升","持续夹持",...(strict?["持续抓起","完整入盘"]:[])]);
+    const yes=v=>v==null?"—":v?"是":"否";
+    for(const t of clip.trials) {
+      add([t.label,t.seed,yes(t.target_contact),yes(t.target_pinched),
+        t.peak_mm==null?"—":t.peak_mm.toFixed(1)+" mm",t.held_seconds==null?"—":t.held_seconds.toFixed(3)+" s",
+        ...(strict?[yes(t.strict_grasp),yes(t.strict_placement)]:[])]);
+    }
+    if(!strict) para("逐局记录仅列出接触和抬升等观测。持续抓起和完整入盘以评测报告的统计为准。","subtle");
+    if(clip.label.includes("微调前后")) para("表内显示微调后的这一局。","subtle");
+  }
+  rawContent(clip.report,!clip.trials.length);closeButton("关闭");
+}
+function showReport(report){
+  popup("artifactReport",report.title);
+  para(report.reference?assets.output+"/reference-09-2048":assets.model,"subtle");
+  if(report.kind==="fit"){
+    line("训练窗口",report.n==null?"—":fmt(report.n));
+    line("归一化动作平均绝对误差",fitText(report.mae));
+    para("训练集拟合误差仅用于检查动作预测。抓取、入盘需要闭环仿真评测。","note");
+  } else {
+    if(!report.complete) para("本组评测未完成，仅显示已有记录。","note warn");
+    const rows=report.items;
+    const clips=assets.videos.filter(v=>v.group===report.title);
+    const fields={strict_grasp:"持续抓起",strict_placement:"完整入盘",target_contact:"接触",
+      target_pinched:"夹住",wrong_contact:"误碰",wrong_grasp:"误抬",damage:"破损",warning:"警告"};
+    const add=resultTable(["目标",...Object.values(fields),...(clips.length?["回放"]:[])]);
+    const cells=(obj,n)=>Object.keys(fields).map(k=>scoreText(obj[k],n));
+    for(const row of rows){
+      const tr=add([row.label,...cells(row,row.n)]);
+      if(clips.length){
+        const clip=clips.find(v=>v.target===row.name),cell=tr.insertCell();
+        if(clip) textButton(cell,"播放",()=>watchGroup(clip.group,clip.file.url));
+        else cell.textContent="—";
+      }
+    }
+    if(report.complete){
+      const tr=add(["合计",...cells(report.totals,report.n)],true);
+      if(clips.length) textButton(tr.insertCell(),"播放",()=>watchGroup(report.title));
+      const g=report.totals.strict_grasp,p=report.totals.strict_placement;
+      const pct=v=>v==null?"—":(100*v/report.n).toFixed(1)+"%";
+      para("持续抓起率 "+pct(g)+"　完整入盘率 "+pct(p),"note");
+    }
+    para(report.kind==="cert"?"独立验收 · 20 局内持续抓起至少 15 局达标。":"开发集评测，按回合统计，独立验收另计。","subtle");
+  }
+  rawContent(report.file);closeButton("关闭");
+}
+$("compareRuns").onclick=async()=>{
+  const current=$("resultRun").value, initial=assets;
+  if(!initial || choices.size<2) return;
+  const runs=[...choices.entries()].sort(([a],[b])=>Number(b===current)-Number(a===current));
+  const jepa=isJepa;
+  popup("compare",(jepa?"VLA-JEPA":"π0.5")+" · 实验对比");
+  const add=resultTable(["实验","末步权重",...(jepa?["流匹配 MAE","精调 MAE"]:[]),"持续抓起","完整入盘"]);
+  const rows=runs.map(([,choice])=>add([choice.caption,"读取中…"]));
+  para(jepa?"MAE 仅描述训练集拟合误差。抓取和入盘只列闭环开发结果。":"只列各实验末步开发结果。第 09 轮历史开发集的初态和噪声不同，同场对照请查看第 11 轮的配对报告。","note");
+  para("未记录或未完成的指标用「—」表示。独立验收不参与对比。","subtle");
+  closeButton("关闭");
+  for(const [i,[id,choice]] of runs.entries()){
+    const row=rows[i];
+    if(!row.isConnected || !dialog.open) return;
+    try{
+      const r=id===current?initial:await api("results",{...choice.body,summary:true});
+      const result=r.reports.find(a=>a.kind==="dev" && a.complete && !a.reference && a.step===(jepa?2304:2048));
+      const values=[r.weights.find(f=>f.final)?.name??r.published?.name??"—"];
+      if(jepa) for(const n of [1024,2304]) values.push(fitText(r.reports.find(a=>a.kind==="fit" && a.step===n)?.mae));
+      for(const k of ["strict_grasp","strict_placement"]) values.push(scoreText(result?.totals[k],result?.n));
+      row.deleteCell(-1);for(const value of values) row.insertCell().textContent=value;
+    }catch{row.cells[1].textContent="读取失败";}
+  }
+};
+function guide() {
+  popup("guide","启动与使用说明");
+  heading(connected?"本机已连接 · 下次如何启动面板":"如何启动面板");
+  content.append($("launchPanel").querySelector(".launchSteps").cloneNode(true));
+  heading("1　选择模型与显卡");
+  para("在顶部切换 π0.5 或 VLA-JEPA，进度、日志和实验各自保存。硬件预设只调整本机的计算方式。同一时间只能运行一个任务。");
+  para(isJepa?"VLA-JEPA 使用 47 条示范的冻结特征训练动作专家。4070 分两批计算，5090 整批计算，分别至少需要 5 和 6 GiB 空闲显存。":"π0.5 联合微调 LoRA。4070 分层加载，5090 整模驻留，分别至少需要 6 和 26 GiB 空闲显存。");
+  heading("2　选用默认方案");
+  para("第一次训练建议保留「默认」。鼠标悬停在方案、阶段或参数上查看解释，也可以点参数旁的说明图标。改动优化器参数会切换到独立实验。");
+  heading("3　检查环境，再开始");
+  para("打开「环境检查」看顶部建议。首次使用建议点「GPU 首批自检」，让显卡试算一批数据。只想离线核对本地数据时可选「CPU 数据检查」。补齐文件或释放显存后点「刷新」。两项检查均可单独跳过，回到主面板点「开始训练」并确认后才开训。");
+  heading("4　暂停与恢复");
+  para("保留启动窗口。关闭网页不会暂停。请点「暂停训练」并等到「已暂停」再关机。回到同一目录和模型，选择原实验继续。意外中断后会从完整断点重算未保存的步骤。");
+  para(isJepa?"结束后展示训练集动作拟合误差，实际抓取需另外评测。":"训练结束后，新旧模型各做 32 局开发仿真，结果与正式验收分开记录。","note");
+  heading("5　查看成果");
+  para("点顶部「训练成果」浏览当前模型的实验。可以下载已保存的权重、断点与日志，展开报告、播放录像或对比实验。这里切换实验不会改变上方训练配置。恢复训练仍需保留原实验目录。");
+  closeButton();
+}
+function explain() {
+  popup("parameters","超参数方案与保存策略");
+  heading(labelOf());
+  for(const [key,name] of Object.entries(planNames)){
+    const p=planValues(key);
+    line(name,decimal(p.lr)+" → "+decimal(p.decay_lr)+(isJepa?"　精调 "+decimal(p.refine_lr)+" → "+decimal(p.refine_decay_lr):""));
+    element(content,"div",planNotes[key],"fix");
+  }
+  para("切换方案会恢复本模型的权重衰减和梯度裁剪默认值，保留硬件和保存间隔。后两套用于试验，尚未验证能改善抓取。","note");
+  for(const [key,name] of Object.entries({...fields,interval:"断点保存间隔"})){
+    heading(name);
+    const range=key==="interval"?"":key.endsWith("decay_lr")?"范围为 0 至对应阶段峰值。":"范围为 "+$(key).min+" 至 "+$(key).max+"。";
+    para(fieldHelp(key)+range);
+  }
+  para("优化器参数相同会回到同一实验，改变保存间隔不会新建实验。续训请保持原微批量。","note");
+  closeButton();
+}
+function recipe() {
+  popup("recipe","完整训练配方");
+  const c=readConfig(),s=data?.state;
+  heading(labelOf()+" · "+(planNames[planKey(c)]||"自定义"));
+  const label=element(content,"label","选择档位","dropdown"), picker=element(label,"select");
+  for (const [key,min] of (isJepa?[["split4",5],["resident8",6]]:[["auto",6],["split4",6],["resident4",19],["resident8",26]]))
+    picker.add(new Option(names[key]+"　≥ "+min+" GiB",key));
+  picker.value=profile;
+  picker.disabled=!!data?.busy;
+  para(isJepa?"分批档每次更新累积两次梯度，整批档一次计算所有样本。续训沿用原档位。":"自动档按空闲显存选择，首次自检显存不足时可逐档重试。指定档位不自动降档。续训沿用已保存的微批与驻留方式。","subtle");
+  if (s?.checkpoint) line("断点档位",names[s.profile] || "待核对");
+  line("每步总样本数",isJepa?"流匹配 24 · 动作精调 16":"8 · 每项任务 1 个");
+  for (const [k,name] of Object.entries(fields)) line(name,Number.isFinite(c[k])?c[k]:"请检查输入");
+  line("完整断点","每 "+c.interval+" 步");
+  heading("固定设置");
+  if(isJepa){
+    line("模型","VLA-JEPA · 冻结 Qwen · 关闭世界模型");
+    line("起始权重","黑方块第 2 轮 · 640 步动作专家");
+    line("输入","俯视和腕部相机的冻结特征 · 当前关节状态 · 英文指令");
+    line("第一阶段","1,024 步 · 流匹配");
+    line("第二阶段","1,280 步 · 四步去噪精调");
+    line("优化器","两阶段分别初始化 AdamW · 预热各 48 步 · 余弦衰减");
+    line("动作与采样","7 步绝对目标 · 种子 125025");
+    line("结果","训练集拟合诊断 · 不含仿真评测");
+  }else{
+  line("模型","官方 π0.5 · 双相机 RGB");
+  line("起始权重","第 08 轮 · 2,048 步");
+  line("训练预算","2,048 步 · 采样种子 50002");
+  line("微调","冻结视觉塔 · 联合 LoRA");
+  line("LoRA","秩 16 · 缩放参数 32");
+  line("优化器","AdamW · 余弦衰减与预热");
+  line("动作","预测 50 步 · 执行 10 步再观察");
+  line("开发评测","第 11 轮与第 09 轮各 32 局");
+  line("场景与噪声","61010 · 201 / 202");
+  }
+  if (s && !invalid && !dirty) {
+    line("模型目录",s.model);
+    if(!isJepa)line("结果目录",s.output);
+    line("训练日志",s.output+(isJepa?"-panel.log":".log"));
+  }
+  para(isJepa?"保留 47 条示范的 939 个训练窗口。第二阶段更换损失函数，两段曲线的数值不可直接比较。":"固定训练步数与采样顺序，保留已核验的 2,090 个完整窗口。开发评测不使用独立验收组。","note");
+  closeButton("关闭");
+  if (!picker.disabled) button("应用档位",()=>{profile=picker.value;setConfig({...readConfig(),profile});edit();dialog.close();},true);
+}
+function initEnvironment() {
+  content.replaceChildren($("envTemplate").content.cloneNode(true));
+  foot.replaceChildren();
+  $("envLogs").onclick=()=>{dialog.close();tab(true);$("logTab").focus();};
+  $("envRefresh").onclick=async()=>{
+    const btn=$("envRefresh");
+    if (btn.getAttribute("aria-busy")==="true") return;
+    btn.setAttribute("aria-busy","true");set("envRefreshLabel","刷新中…");
+    checkError="";
+    const ok=await refresh(true);
+    if (!btn.isConnected) return;
+    btn.setAttribute("aria-busy","false");set("envRefreshLabel",ok?"已刷新":"刷新");
+    if (ok) setTimeout(()=>{if (btn.isConnected && btn.getAttribute("aria-busy")==="false") set("envRefreshLabel","刷新");},1600);
+  };
+  $("envCpu").onclick=()=>act("check",data.config,data.state.run);
+  $("envGpuTest").onclick=()=>confirmAction("probe");
+  for (const info of content.querySelectorAll(".envAction .link")) info.onclick=()=>helpFor(info);
+}
+function actionHelp(id,text) {
+  const btn=$(id),info=btn.closest(".envAction").querySelector(".link");
+  // The wrapper still receives pointer events when the actual button is disabled.
+  for(const el of [btn.parentElement,btn,info]){
+    el.dataset.help=text;
+    if (anchor===el && !bubble.hidden) {
+      set("hoverHelp",text);positionHelp(el);
+    }
+  }
+}
+function checkGuidance(title,next,style="",logs=false) {
+  $("envGuide").className="note envGuide "+style;
+  $("envIcon").setAttribute("href",style==="ok"?"#passed":style?"#warn":"#info");
+  set("envTitle",title);set("envNext",next);show("envLogs",logs);
+}
+function environmentContent() {
+  set("dialogTitle","环境检查 · "+(isJepa?"VLA-JEPA":"π0.5"));
+  if (!connected || !data) {
+    hideHelp();content.replaceChildren();foot.replaceChildren();
+    para(fileMode?"这里只能预览，检查需要连接本机服务。":"暂时无法读取本机状态，面板会自动重连。","note warn");
+    para("请先启动本机面板。看到「本机已连接」后，再打开环境检查。");
+    closeButton("关闭");button("查看启动步骤",guide,true);return;
+  }
+  // Keep controls, keyboard focus and the details disclosure stable across polls.
+  if (!$("envGuide")) initEnvironment();
+  const {env:e,minGiB,blocks,busy,state:s,job}=data;
+  const missing=e.free_mib==null?0:Math.max(0,minGiB*1024-e.free_mib);
+  const tooSmall=e.total_mib!=null && e.total_mib<minGiB*1024;
+  const issues=e.checks.filter(item=>item.status!=="ok");
+  const error=issues.find(item=>item.status==="error");
+  const running=pendingCheck || (job?.code===null?job.action:"");
+  const locked=waiting || busy || !!invalid || dirty;
+  const usingGpu=s.live || (busy && running!=="check") || running==="probe";
+  const low=missing>0 && !usingGpu;
+  const cpuMissing=issues.find(item=>["python","data","package"].includes(item.key) || (isJepa && item.key==="model"));
+  const result=job && job.action!=="train" && job.code!==null && !busy && !pendingCheck ? job : null;
+  set("envGpu",e.gpu || "未检测到 NVIDIA 显卡");
+  set("envFree",roundMiB(e.free_mib)+" / "+roundMiB(e.total_mib)+" GiB");
+  $("envFree").className=low?"low":"";
+  set("envMinimum","显卡自检和训练至少需 "+minGiB+" GiB 空闲");
+  set("envSystem",e.system+"　·　内存 "+(e.ram_gib??"—")+" GiB　·　GPU "+(e.util_pct??"—")+"%　·　"+(e.temp_c??"—")+" °C");
+  const rows=$("envRows"), key=JSON.stringify(e.checks);
+  if (rows.dataset.key!==key) {
+    rows.dataset.key=key;rows.replaceChildren();
+    for (const item of e.checks) {
+      line(item.label,item.detail,item.status,rows);
+      if (item.fix) element(rows,"div",item.fix,"fix");
+    }
+  }
+  const details=$("envDetails"), issueKey=issues.map(item=>item.key+item.status).join(",");
+  if (issueKey && issueKey!==details.dataset.issues) details.open=true;
+  details.dataset.issues=issueKey;
+  set("envCount",issues.length?issues.length+" 项需留意":(low?"其他 ":"")+e.checks.length+" 项正常");
+  $("envCount").className=issues.length?"warn":"";
+  set("envGpuText",(isJepa?"试跑两个阶段":"试跑一批数据")+"，看显卡能否正常训练。确认后会占用显存，可能联网下载。");
+  $("envRefresh").disabled=waiting;
+  $("envCpu").disabled=locked;
+  $("envGpuTest").disabled=locked || !!blocks.length;
+  const lockReason=busy || waiting?"请等当前任务结束":invalid?"请先修改训练参数":dirty?"正在核对配置":"";
+  const memoryIssue=tooSmall?"所选配置超出本机显存容量":"还差 "+fmt(missing)+" MiB 空闲显存";
+  function status(id,action,reason) {
+    const active=running===action, last=result?.action===action;
+    const message=active?(pendingCheck?"正在提交…":"检查中…"):last?(result.code===0?"上次通过":"上次未通过"):"";
+    set(id,[message,active?"":reason].filter(Boolean).join(" · "));
+    $(id).className=active?"running":last && result.code===0 && !reason?"pass":"";
+  }
+  status("envCpuStatus","check",lockReason || (cpuMissing?cpuMissing.label+"未就绪，离线检查可能失败":""));
+  const gpuReason=low?memoryIssue:lockReason || (error?error.label+"需处理":blocks[0]);
+  status("envGpuStatus","probe",gpuReason);
+  actionHelp("envRefresh","只更新硬件和文件信息，不会下载文件，也不会重复运行 CPU 或 GPU 检查。");
+  actionHelp("envCpu",($("envCpuStatus").textContent?$("envCpuStatus").textContent+"。":"")+
+    (isJepa?"点击后立即用处理器核对缓存特征、起始权重和断点，并试算动作。":"点击后立即用处理器核对 110 条示范、训练参数和断点。")+"只用本机已有文件，不会下载或安装。");
+  actionHelp("envGpuTest",($("envGpuStatus").textContent?$("envGpuStatus").textContent+"。":"")+
+    (isJepa?"确认后检查流匹配和动作精调能否正常计算。只使用本地特征，无需下载底模。":"确认后检查显卡能否完成一次训练计算和动作预测。缺少底模时会下载约 14.5 GB。")+"检查结束后自动停止。");
+
+  // A training job can itself be in the probe phase. Only standalone checks stop after testing.
+  if (running==="check" || running==="probe") {
+    const label=running==="check"?"CPU 数据检查":"GPU 首批自检";
+    checkGuidance(pendingCheck?"正在提交"+label:label+"进行中","结果会自动显示。关闭此窗口不会中断检查。","",!pendingCheck);
+  } else if (s.live || running==="train") {
+    checkGuidance(s.phase==="pausing"?"正在保存训练进度":s.phase==="eval"?"正在进行仿真评测":"训练任务正在运行","同一时间只能运行一个任务。等任务暂停或结束后再检查。","",true);
+  } else if (busy || waiting) {
+    checkGuidance("已有其他任务占用项目","当前无法启动新检查。任务结束后按钮会自动恢复。");
+  } else if (invalid || dirty) {
+    checkGuidance(invalid?"请先修改训练参数":"正在核对配置",invalid || "核对完成后就能选择检查。",invalid?"error":"");
+  } else if (checkError) {
+    checkGuidance("未能提交检查",checkError+" 请刷新后重试。","error");
+  } else if (result && result.code!==0) {
+    const canPrepare=result.action==="check" && cpuMissing && !blocks.length;
+    checkGuidance((result.action==="check"?"CPU 数据检查":"GPU 首批自检")+"未通过",canPrepare?
+      "本地文件或依赖尚未备齐。可以跳过离线检查，点「GPU 首批自检」联网准备。":
+      "打开运行日志查看原因。处理后点「刷新」，再重试检查。","error",true);
+  } else if (s.conflict || error) {
+    checkGuidance(s.conflict?"请先核对已有训练进度":error.label+"需要处理",s.conflict || error.detail+"。请按下方「环境明细」中的提示处理后刷新。","error");
+  } else if (low) {
+    checkGuidance(tooSmall?memoryIssue:"GPU 自检"+memoryIssue,tooSmall?
+      "回到主面板选择适合本机的硬件预设。续训需要使用原来的配置。":
+      "先关闭游戏等占用显卡的程序，再点「刷新」。"+(!cpuMissing && !result?"也可以先做 CPU 数据检查。":""),"warn");
+  } else if (blocks.length) {
+    checkGuidance("暂时无法进行 GPU 自检",blocks[0],"warn");
+  } else if (s.phase==="done" || result?.action==="probe") {
+    checkGuidance(s.phase==="done"?"本次训练已完成":"GPU 首批自检通过","关闭此窗口，回到主面板点「"+nextLabel(s)+"」。","ok");
+  } else {
+    const title=result?"CPU 数据检查通过":s.checkpoint?"已找到上次保存的进度":"首次使用，建议先做 GPU 首批自检";
+    checkGuidance(title,(result || s.checkpoint?"接下来可选「GPU 首批自检」。":"无需先做 CPU 检查。")+"自检通过后，回到主面板点「"+nextLabel(s)+"」。",result?"ok":"");
+  }
+}
+function environment() {
+  checkError="";
+  popup("environment","环境检查 · "+(isJepa?"VLA-JEPA":"π0.5"));
+  environmentContent();
+  if (!fileMode) refresh(true);
+}
+function confirmAction(action) {
+  const {config:c,state:s,blocks,env:e}=data;
+  if (action!=="pause" && blocks.length) {environment();return;}
+  if (invalid || dirty || !connected) return;
+  const training=action==="train",name=training ? nextLabel(s):"GPU 首批自检";
+  if (action==="pause") {
+    popup("confirm","申请暂停");
+    para(isJepa?"当前操作结束后，系统会保存进度与优化器状态。请等面板显示「已暂停」再关机。":"会先完成当前操作。训练时将保存当前步，评测时将写完本组 8 局。请等面板显示「已暂停」再关闭电脑。");
+    closeButton("取消");button("确认暂停",()=>act("pause",c,s.run),true);return;
+  }
+  popup("confirm",training?"确认"+name:"确认 GPU 首批自检");
+  heading(labelOf()+" · "+(planNames[planKey(c)]||"自定义方案"));
+  if(s.tag)line("实验标识",s.tag.slice(1));
+  line("本机设备",e.gpu);
+  line("显存策略",names[c.profile]);
+  if (!training) {
+    line("当前空闲显存",roundMiB(e.free_mib)+" GiB");
+    para((isJepa?"显卡会分别试跑流匹配和动作精调。":"显卡会用第一批数据试算训练误差和动作。")+"检查后自动停止，不会修改模型或开始训练。","note");
+    para(isJepa?"首次使用可能联网安装依赖，无需下载底模。":"如本机文件不全，程序可能联网补齐训练数据、依赖和约 14.5 GB 的底模。","subtle");
+    for (const item of e.checks) if (item.status==="warn") para(item.fix||item.detail,"fix");
+    button("返回环境检查",environment);
+    button("确认自检",()=>act("probe",c,s.run),true);
+    return;
+  }
+  line(isJepa?"流匹配学习率":"学习率",decimal(c.lr)+" → "+decimal(c.decay_lr));
+  if(isJepa)line("精调学习率",decimal(c.refine_lr)+" → "+decimal(c.refine_decay_lr));
+  line("权重衰减 / 梯度裁剪",c.weight_decay+" / "+c.grad_clip);
+  line("保存间隔","每 "+c.interval+" 步");
+  line("输出目录",isJepa?s.model:s.output);
+  if (isJepa) {
+    const source=s.checkpoint?"核验完整断点"+(s.saved?"（第 "+s.saved+" 步）":"")+"后继续":"从黑方块第 2 轮第 640 步权重开始";
+    para(source+"，训练动作专家至 2,304 步。仅计算训练集拟合误差，不运行仿真或真机。","note");
+  } else {
+    const actionText=s.finished?"仅继续未完成的仿真评测。":s.checkpoint?
+      "核验完整断点"+(s.saved?"（第 "+s.saved+" 步）":"")+"后继续到 2,048 步。":"从第 08 轮权重开始，更新模型参数 2,048 步。";
+    para(actionText+"随后对新旧模型各评测 32 局。只运行 MuJoCo，不连接真机。","note");
+  }
+  if (e.checks.some(item=>item.status==="warn")) {
+    for (const item of e.checks) if (item.status==="warn") para(item.fix||item.detail,"fix");
+  }
+  para(isJepa?"首次使用可能需要联网安装依赖。使用预先计算的特征，不下载 π0.5 或 Qwen 底模。":"可能需要联网安装依赖并下载约 14.5 GB 底模。请保持电脑唤醒，启动后可在运行日志查看输出。","subtle");
+  closeButton("取消");
+  button("确认"+name,()=>act(action,c,s.run),true);
+}
+function results() {
+  const s=data.state;
+  const openAssets=()=>button("查看权重与录像",()=>{dialog.close();showAssets(true);},true);
+  if(isJepa){
+    popup("results","VLA-JEPA 训练结果");
+    heading("训练集归一化动作平均绝对误差");
+    for(const [i,stage] of ["流匹配 · 1,024 步","精调 · 2,304 步"].entries()) line(stage,s.done.fits[i]?.toFixed(6)??"未记录");
+    line("末步权重",s.model+"/expert-2304.safetensors");
+    line("训练日志",s.model+"/training.jsonl");
+    para("两项误差都使用相同的 939 个训练窗口。实际抓取效果需要另做闭环仿真。","note");
+    closeButton();openAssets();return;
+  }
+  popup("results","配对评测结果");
+  for (const v of ["11","09"]) {
+    const row=s.done.totals?.[v];heading("第 "+v+" 轮 · 32 局");
+    if(!row){para("缺少此轮统计，请核对评测报告。","note warn");continue;}
+    for (const [k,label] of Object.entries({strict_grasp:"持续抓起",strict_placement:"完整入盘",
+       wrong_contact:"误碰",wrong_grasp:"误抬",damage:"破损",warning:"仿真警告"})) line(label,(row[k]??"—")+" / 32");
+  }
+  para(s.done.assessment,"note");para("逐项结果保存在 "+s.output+"/comparison.json。开发集结果不能替代独立验收。");
+  closeButton();openAssets();
+}
+$("start").onclick=async()=>{
+  if (waiting || !connected || !data || invalid || dirty) return;
+  if (data.state.phase==="done") {results();return;}
+  if (data.state.live) {confirmAction("pause");return;}
+  $("start").disabled=true;
+  const expected=data.state.run;
+  await refresh(true);
+  if (!data.busy && data.state.run===expected && data.state.phase!=="done" && connected && !dirty && !invalid) confirmAction("train");
+};
+$("guide").onclick=guide;
+$("reset").onclick=()=>{
+  selectConfig(defaults[model]);
+  notify("已恢复本机默认配置");
+};
+$("reload").onclick=()=>fileMode?location.reload():refresh(true);
+$("details").onclick=$("environment").onclick=environment;
+$("extraProfile").onclick=$("recipe").onclick=recipe;
+$("explain").onclick=explain;
+$("close").onclick=()=>dialog.close();
+dialog.onclose=()=>{hideHelp();view="";};
+$("graphTab").onclick=()=>tab(false);
+$("logTab").onclick=()=>tab(true);
+for (const el of document.querySelectorAll("[role=tab]")) el.onkeydown=ev=>{
+  if (ev.key==="ArrowLeft" || ev.key==="ArrowRight") {
+    const target=el.id==="graphTab"?$("logTab"):$("graphTab");target.click();target.focus();
+  }
+};
+$("copy").onclick=async()=>{
+  try {await navigator.clipboard.writeText($("log").textContent);notify("已复制日志");}
+  catch {notify("请选中日志文字后手动复制。");}
+};
+for (const k of [...Object.keys(jepaFields),"interval"]) $(k).oninput=edit;
+for (const id of ["pi05","jepa"]) $(id).onclick=()=>switchModel(id);
+for (const id of Object.keys(factors)) $(id).onclick=()=>selectConfig({
+  ...defaults[model],profile,interval:Number($("interval").value),...planValues(id)
+});
+for (const radio of document.querySelectorAll("[name=profile]")) radio.onchange=()=>{
+  if (radio.checked) {profile=radio.value;updateProfile();edit();}
+};
+$("runs").onchange=()=>{
+  const selected=data.runs.find(item=>item.tag===$("runs").value);
+  if (selected || !$("runs").value) selectConfig(selected?.config||data.defaults);
+};
+setModel("pi05");setConfig(defaults.pi05);renderControls();
+if (fileMode) online(false);
+else {
+  refresh();
+  setInterval(()=>{if (!dirty || invalid || !connected) refresh();},3000);
+  document.addEventListener("visibilitychange",()=>{if (!document.hidden && !dirty) refresh();});
+}
+</script>
+</body>
+</html>

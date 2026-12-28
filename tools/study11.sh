@@ -11,14 +11,19 @@ esac
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || fail '无法进入项目目录。'
 entry=assets/so101/study_11.py
 monitor=assets/so101/study_11_progress.py
-log=outputs/study-11.log
-[[ -s $entry && -s $monitor ]] || fail "缺少训练或进度模块，请先完整解压训练包。"
+config=assets/so101/study_11_config.py
+[[ -s $entry && -s $monitor && -s $config ]] || fail "缺少训练或进度模块，请先完整解压训练包。"
 export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa HF_HUB_OFFLINE=1
 export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 export PYTHONNOUSERSITE=1
 unset PYTHONHOME PYTHONPATH
 
-if [[ $mode == @(train|prompt) && -s models/study-dual-11/finished.json && -s outputs/study-11/done.json ]]; then
+settings=$(python3 -B "$config") || fail '请核对训练配置和 Python 环境。'
+read -r min_gib suffix <<< "$settings"
+model="models/study-dual-11$suffix"
+output="outputs/study-11$suffix"
+log="$output.log"
+if [[ $mode == @(train|prompt) && -s $model/finished.json && -s $output/done.json ]]; then
     echo '训练和仿真评测已结束，正在读取结果。'
     mode=status
 fi
@@ -54,11 +59,12 @@ if [[ $mode == check ]]; then
     export CUDA_VISIBLE_DEVICES=''
     [[ -x $python && ( $managed == 0 || -f $venv/.ready ) ]] ||
         fail '尚未准备训练环境。只读检查不会联网或安装。双击一键训练.cmd 并按 Y 可自动准备后训练。'
+    python3.12 -B tools/prepare_study11.py --check
     exec "$python" -B "$entry" check
 fi
 
 if [[ $mode == prompt ]]; then
-    cat <<'HELP'
+    cat <<HELP
 
    π0.5  八物品自主抓取训练  |  第 11 轮
 
@@ -66,12 +72,12 @@ if [[ $mode == prompt ]]; then
 首次运行会按需下载依赖、训练数据和约 14.5 GB 底模。
 程序根据空闲显存试跑第一批，确认梯度和动作有效后开始训练。
 训练共 2048 步。新旧模型各评测 32 局，窗口会显示结果和报告位置。
-双击「训练进度.html」可看曲线、剩余时间和已保存步数。
-想停下来时请双击「暂停训练.cmd」，等训练窗口显示“已暂停”再关机。
-Ubuntu 可另开终端运行 bash tools/study11.sh pause。运行期间请避免休眠。
+在训练面板选择相同配置即可查看进度或申请暂停。请等“已暂停”再关机。
+默认配置也可双击「训练进度.html」或「暂停训练.cmd」。
+Ubuntu 可在相同配置下运行 bash tools/study11.sh pause。运行期间请避免休眠。
 
-训练日志   outputs/study-11.log
-保存断点   models/study-dual-11/expert-resume.pt
+训练日志   $log
+保存断点   $model/expert-resume.pt
 
 再次双击并确认后，会从最近一次完整断点继续。
 如果训练已经完成，只会补做未完成的仿真评测。
@@ -135,7 +141,7 @@ check_gpu() {
     IFS=, read -r free total <<< "${gpu//[[:space:]]/}"
     [[ $free =~ ^[0-9]+$ && $total =~ ^[0-9]+$ ]] || fail '无法读取空闲显存。'
     echo "显存空闲 $free MiB，共 $total MiB。"
-    (( free >= 6144 )) || fail '可用显存不足 6 GiB，请释放显存再重新打开训练。'
+    (( free >= min_gib * 1024 )) || fail "可用显存不足 $min_gib GiB，请释放显存再重新打开训练。"
 }
 
 show_stage() {
@@ -167,7 +173,11 @@ trap 'echo "已中止。保留最近的完整断点，下次双击并确认后�
         export SO101_OWNER=$BASHPID
         python3 -B "$monitor" begin
         trap 'python3 -B "$monitor" exit || true' EXIT
-        echo '可随时双击「训练进度.html」查看进度。暂停请双击「暂停训练.cmd」。'
+        if [[ -n $suffix ]]; then
+            echo "自定义实验 $output。请在训练面板使用相同配置查看进度和申请暂停。"
+        else
+            echo '可随时双击「训练进度.html」查看进度。暂停请双击「暂停训练.cmd」。'
+        fi
     fi
     check_gpu
     system_packages

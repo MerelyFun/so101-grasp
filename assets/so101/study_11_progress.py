@@ -11,12 +11,16 @@ import sys
 from time import monotonic, time
 from uuid import uuid4
 
-MODEL = Path("models/study-dual-11")
-SNAPSHOT = Path("outputs/study-11-progress.js")
-REQUEST = Path("outputs/study-11-pause.txt")
+from study_11_config import from_env, suffix
+
+CONFIG = from_env()
+SUFFIX = suffix(CONFIG)
+MODEL = Path(f"models/study-dual-11{SUFFIX}")
+OUTPUT = Path(f"outputs/study-11{SUFFIX}")
+SNAPSHOT = Path(f"{OUTPUT}-progress.js")
+REQUEST = Path(f"{OUTPUT}-pause.txt")
 PREFIX = "window.SO101_PROGRESS = "
 ACTIVE = {"setup", "probe", "train", "screen", "eval"}
-INTERVAL = 16
 
 
 class Paused(Exception):
@@ -33,9 +37,9 @@ def _write(path, text):
         tmp.unlink(missing_ok=True)
 
 
-def read_snapshot():
+def read_snapshot(path=None):
     try:
-        raw = SNAPSHOT.read_text(encoding="utf-8").strip()
+        raw = (path or SNAPSHOT).read_text(encoding="utf-8").strip()
         if raw.startswith(PREFIX) and raw.endswith(";"):
             state = json.loads(raw[len(PREFIX):-1])
             if isinstance(state, dict) and state.get("run"):
@@ -55,7 +59,7 @@ def _started(pid):
 
 def active(state):
     return (state.get("phase") in ACTIVE and state.get("started")
-            and state["started"] == _started(state["owner"]))
+            and state["started"] == _started(state.get("owner", 0)))
 
 
 def _signature(model):
@@ -91,9 +95,10 @@ def duration(seconds):
 
 def describe(state):
     step = state.get("step", 0)
-    text = f"训练 {step}/2048（{step/2048:.1%}）"
+    total = state.get("total", 2048)
+    text = f"训练 {step}/{total}（{step/total:.1%}）"
     if step and state.get("loss") is not None:
-        text += f"  损失 {state['loss']:.5f}  近 {min(32,step)} 步均值 {state['mean']:.5f}"
+        text += f"  损失 {state['loss']:.5f}  近 {state.get('mean_steps',min(32,step))} 步均值 {state['mean']:.5f}"
     if state.get("phase") == "train":
         text += f"  训练剩余约 {duration(state.get('eta'))}"
     return text + (f"  已保存 {state['saved']} 步" if state.get("saved") else "  尚无已确认断点")
@@ -109,34 +114,40 @@ def status():
         print(state["hint"])
     state["saved"] = saved_step(state)
     print(describe(state))
-    print(f"已保存评测 {state.get('evaluated', 0)}/64 局。详细记录见 outputs/study-11.log。")
+    print(f"已保存评测 {state.get('evaluated', 0)}/64 局。详细记录见 {OUTPUT}.log。")
     return True
 
 
 class Controller:
-    def __init__(self, *, fresh=False):
-        self.model = MODEL
+    def __init__(self, *, fresh=False, model=MODEL, output=OUTPUT, config=CONFIG, total=2048,
+                 phase_start=0, owner=None):
+        self.model = model
+        self.snapshot = Path(f"{output}-progress.js")
+        self.request = Path(f"{output}-pause.txt")
+        self.interval = config["interval"]
+        self.total = total
+        self.phase_start = phase_start  # reset loss statistics when the objective changes
         self.requested = False
         self.last_print = monotonic()
         self.timings = []
         self.warned = False
-        owner = int(os.getenv("SO101_OWNER", os.getpid()))
-        old = read_snapshot()
+        owner = owner or int(os.getenv("SO101_OWNER", os.getpid()))
+        old = read_snapshot(self.snapshot)
         if not fresh and old.get("owner") == owner and active(old):
             self.state = old
         else:
-            saved = saved_step(old)
-            self.state = dict(run=uuid4().hex, owner=owner, started=_started(owner),
+            saved = saved_step(old, model)
+            self.state = dict(run=uuid4().hex, owner=owner, started=_started(owner), config=config, total=total,
                               saved=saved, step=saved or 0, file=old.get("file") if saved else None,
                               series=old.get("series", [])[:saved] if saved else [],
-                              evaluated=old.get("evaluated", 0) if saved == 2048 else 0)
+                              evaluated=old.get("evaluated", 0) if saved == total else 0)
         self.since = self.state.get("since", time())
 
     def publish(self, **values):
         self.state.update(values, since=self.since, updated=time())
         try:
             data = json.dumps(self.state, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-            _write(SNAPSHOT, PREFIX + data + ";\n")
+            _write(self.snapshot, PREFIX + data + ";\n")
         except (OSError, ValueError) as exc:
             if not self.warned:
                 print("进度页写入失败，请查看训练窗口。", exc, flush=True)
@@ -149,14 +160,14 @@ class Controller:
     def pending(self):
         if not self.requested:
             try:
-                self.requested = REQUEST.read_text(encoding="utf-8") == self.state["run"]
+                self.requested = self.request.read_text(encoding="utf-8") == self.state["run"]
             except (OSError, ValueError):
                 pass
         return self.requested
 
     def boundary(self):
         if self.pending():
-            hint = "已暂停。请在原目录再次启动并按 Y 继续。"
+            hint = "已暂停。请在原目录选用相同配置继续。"
             self.publish(phase="paused", hint=hint, eta=None)
             print(hint, describe(self.state), flush=True)
             raise Paused()
@@ -164,6 +175,11 @@ class Controller:
     def stage(self, phase, hint, **values):
         self.publish(phase=phase, hint=hint, **values)
         self.boundary()
+
+    def _average(self, series):
+        n = len(series)
+        count = min(32, n-self.phase_start if n > self.phase_start else n)
+        return dict(mean=sum(series[-count:])/count if count else None, mean_steps=count)
 
     def start(self, out, step, phase="train", hint="正在学习抓取动作"):
         self.model = out
@@ -180,10 +196,12 @@ class Controller:
                    lr=rows[-1].get("lr") if rows else None,
                    peak_mib=rows[-1].get("peak_mib") if rows else self.state.get("peak_mib"),
                    loss=series[-1] if series else None,
-                   mean=sum(series[-32:])/min(32,step) if step else None)
+                   **self._average(series))
 
     def update(self, row):
         now = monotonic()
+        if self.phase_start and row["step"] == self.phase_start+1:
+            self.timings.clear()
         self.timings = (self.timings + [now-self.previous])[-32:]
         self.previous = now
         speed = sum(self.timings)/len(self.timings)
@@ -191,14 +209,14 @@ class Controller:
         series = self.state["series"]
         series.append(round(row["loss"], 7))
         self.publish(phase="train", hint="正在学习抓取动作", step=step, loss=row["loss"],
-                     mean=sum(series[-32:])/min(32,step), speed=speed, lr=row["lr"],
-                     peak_mib=round(row["peak_mib"]), eta=(2048-step)*speed if len(self.timings)>=3 else None)
-        if step > 1 and step % INTERVAL and (step <= 3 or now-self.last_print >= 5):
+                     **self._average(series), speed=speed, lr=row["lr"],
+                     peak_mib=round(row["peak_mib"]), eta=(self.total-step)*speed if len(self.timings)>=3 else None)
+        if step > 1 and step % self.interval and (step <= 3 or now-self.last_print >= 5):
             print(describe(self.state), flush=True)
             self.last_print = now
 
     def should_save(self, step):
-        return step == 1 or step % INTERVAL == 0 or self.pending()
+        return step in (1, self.phase_start, self.total) or step % self.interval == 0 or self.pending()
 
     def saved(self, step):
         self.publish(saved=step, file=_signature(self.model))
@@ -239,7 +257,7 @@ def launcher(command, *args):
     elif command == "exit":
         control = Controller()
         if control.state.get("phase") in ACTIVE:
-            control.publish(phase="stopped", hint="任务已停止，请检查训练窗口或 outputs/study-11.log。")
+            control.publish(phase="stopped", hint=f"任务已停止，请检查训练窗口或 {OUTPUT}.log。")
 
 
 if __name__ == "__main__":

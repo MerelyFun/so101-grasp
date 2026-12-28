@@ -1,0 +1,12 @@
+# PyTorch and torchvision come from the CUDA index selected by jepa_environment.py.
+lerobot[vla_jepa]==0.7.0
+qwen-vl-utils==0.0.14
+transformers==5.22.2
+diffusers==0.39.0
+# LeRobot and Transformers need >=1.31. Diffusers 0.39 requires <2.
+huggingface-hub>=1.31.0,<2.0
+importlib-metadata==8.7.0
+accelerate==1.16.0
+safetensors==0.8.0
+tokenizers==0.23.3
+numpy==2.2.6

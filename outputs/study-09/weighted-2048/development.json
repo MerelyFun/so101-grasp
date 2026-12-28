@@ -1,0 +1,309 @@
+{
+  "source": {
+    "file": "models/study-dual-09/step-2048.safetensors",
+    "sha256": "c3964dd6a1bb6db435c434ce63e6154c7037167a1469d086f2fa7ff3fbf2be0d"
+  },
+  "complete": true,
+  "first10": {
+    "correct": 63,
+    "comparisons": 70,
+    "per_task": [
+      9,
+      9,
+      10,
+      9,
+      10,
+      10,
+      6
+    ],
+    "mae": 0.07647097110748291,
+    "median_trajectory": 0.15574130415916443,
+    "per_seed": [
+      {
+        "seed": 7101,
+        "hits": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mae": 0.07169979810714722
+      },
+      {
+        "seed": 7102,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.05612744018435478
+      },
+      {
+        "seed": 7103,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mae": 0.08318524062633514
+      },
+      {
+        "seed": 7104,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.06550846248865128
+      },
+      {
+        "seed": 7105,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.06255017220973969
+      },
+      {
+        "seed": 7106,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.08577857166528702
+      },
+      {
+        "seed": 7107,
+        "hits": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "mae": 0.14685942232608795
+      },
+      {
+        "seed": 7108,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.06506674736738205
+      },
+      {
+        "seed": 7109,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mae": 0.05939866974949837
+      },
+      {
+        "seed": 7110,
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mae": 0.06853527575731277
+      }
+    ]
+  },
+  "scores": [
+    {
+      "name": "chips_bag",
+      "task": "Pick up the bag of chips and place it in the green tray.",
+      "count": 4,
+      "target_contact": 4,
+      "target_pinched": 2,
+      "target_lifted": 2,
+      "strict_grasp": 2,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 1,
+      "swapped_grasps": 1
+    },
+    {
+      "name": "apple",
+      "task": "Pick up the apple and place it in the green tray.",
+      "count": 4,
+      "target_contact": 2,
+      "target_pinched": 0,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "banana",
+      "task": "Pick up the banana and place it in the green tray.",
+      "count": 4,
+      "target_contact": 2,
+      "target_pinched": 1,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "snack_carton",
+      "task": "Pick up the oat cracker box and place it in the green tray.",
+      "count": 4,
+      "target_contact": 2,
+      "target_pinched": 0,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "soft_bread",
+      "task": "Pick up the bread and place it in the green tray.",
+      "count": 4,
+      "target_contact": 3,
+      "target_pinched": 1,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "jelly_pouch",
+      "task": "Pick up the jelly pouch and place it in the green tray.",
+      "count": 4,
+      "target_contact": 4,
+      "target_pinched": 2,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 0,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "bowl_chip",
+      "task": "Pick up one potato chip from the bowl and place it in the green tray.",
+      "count": 4,
+      "target_contact": 0,
+      "target_pinched": 0,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 1,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    },
+    {
+      "name": "table_chip",
+      "task": "Pick up the potato chip from the table and place it in the green tray.",
+      "count": 4,
+      "target_contact": 2,
+      "target_pinched": 0,
+      "target_lifted": 0,
+      "strict_grasp": 0,
+      "success": 0,
+      "strict_placement": 0,
+      "wrong_contact": 2,
+      "wrong_grasp": 0,
+      "damage": 0,
+      "warning": 0,
+      "original_grasps": 0,
+      "swapped_grasps": 0
+    }
+  ],
+  "candidate": {
+    "name": "chips_bag",
+    "task": "Pick up the bag of chips and place it in the green tray.",
+    "count": 4,
+    "target_contact": 4,
+    "target_pinched": 2,
+    "target_lifted": 2,
+    "strict_grasp": 2,
+    "success": 0,
+    "strict_placement": 0,
+    "wrong_contact": 0,
+    "wrong_grasp": 0,
+    "damage": 0,
+    "warning": 0,
+    "original_grasps": 1,
+    "swapped_grasps": 1
+  }
+}

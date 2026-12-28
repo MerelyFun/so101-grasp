@@ -9,9 +9,11 @@ import sys
 from time import time_ns, monotonic
 from types import SimpleNamespace
 import study_11_progress as monitor
+from study_11_config import apply_optimizer, check_recipe, profiles
 
-MODEL = Path("models/study-dual-11")
-OUTPUT = Path("outputs/study-11")
+CONFIG = monitor.CONFIG
+MODEL = monitor.MODEL
+OUTPUT = monitor.OUTPUT
 DONE = OUTPUT/"done.json"
 
 
@@ -39,7 +41,7 @@ def status():
     elif monitor.status():
         return
     elif finished.exists():
-        print("训练已完成。再次双击并确认后，只会继续未完成的仿真开发评测。")
+        print("训练已完成。按原配置再次确认后，只会继续未完成的仿真开发评测。")
     elif log.exists() and log.stat().st_size:
         for line in reversed(log.read_bytes().splitlines()):
             try:
@@ -47,9 +49,10 @@ def status():
                 break
             except (ValueError, KeyError):
                 continue
-        print("显示的是最近日志。中断后再次双击并确认，程序会核对完整断点。")
+        print("显示的是最近日志。按原配置再次确认后，程序会核对完整断点。")
     else:
-        print("第 11 轮尚无已记录的训练步。双击 一键训练.cmd 并按 Y 可启动。")
+        print("此配置尚无已记录的训练步。请在训练面板确认配置后启动。" if monitor.SUFFIX else
+              "第 11 轮尚无已记录的训练步。双击 一键训练.cmd 并按 Y 可启动。")
 
 
 def progress(row):
@@ -78,6 +81,7 @@ def validate_saved(data, plan, control=None):
             check(read(MODEL/"recipe.json").get("index_sha256") == INDEX_SHA, "数据集不符，拒绝覆盖。")
         return "uninitialized"
     recipe = read(MODEL/"recipe.json")
+    check_recipe(recipe, CONFIG)
     check(recipe.get("profile") in PROFILES, "断点缺少设备配置，请使用对应的训练版本。")
     expected = dict(study=11, mode="dual", steps=STEPS, seed=SEED, micro=PROFILES[recipe["profile"]], batch=8,
                     stats=data[3], sources=data[0], index_sha256=INDEX_SHA, peft_targets=TARGETS,
@@ -123,6 +127,12 @@ def prepare(control=None):
     read_data(Path("outputs/native-bowl-03/index.json"))
     cfg = native.configuration("cpu")
     cfg.chunk_size = cfg.n_action_steps = 50
+    apply_optimizer(cfg, CONFIG)
+    optimizer, schedule = cfg.get_optimizer_preset(), cfg.get_scheduler_preset()
+    check(optimizer.lr == schedule.peak_lr == CONFIG["lr"] and schedule.decay_lr == CONFIG["decay_lr"]
+          and optimizer.weight_decay == CONFIG["weight_decay"] and optimizer.grad_clip_norm == CONFIG["grad_clip"],
+          "本机 LeRobot 优化器或调度器未应用所选超参数。")
+    print(f"训练配置 {MODEL.name}", json.dumps(CONFIG), flush=True)
     data, plan, audit = checked_data(cfg)
     scene = sim.build_model(sim.SOFT_SCENE, "tray")
     env = sim.SnackPolicyEnv(scene, sim.mj.MjData(scene), None)
@@ -138,6 +148,7 @@ def prepare(control=None):
 
 def configure(cfg):
     from study_relative_check import NAMES
+    apply_optimizer(cfg, CONFIG)
     cfg.use_relative_actions = True
     cfg.action_feature_names = NAMES.copy()
     cfg.relative_exclude_joints = ["gripper"]
@@ -163,7 +174,7 @@ def fit(data, plan, resume, profile="split4", *, probe=False):
                 v.copy_(weights[k])
                 check(torch.equal(v.cpu(), weights[k]), "起始权重加载失败。")
     args = SimpleNamespace(model=MODEL, resume=resume, mode="dual", steps=STEPS, micro=PROFILES[profile],
-        profile=profile, probe=probe,
+        profile=profile, probe=probe, training_config=CONFIG,
         plan=plan, plan_sha=plan["plan_sha256"], relative=True, expanded=True, targets=TARGETS,
         screen=partial(screen, callback=lambda: None), output=OUTPUT, train_seed=SEED,
         parent=dict(file=str(PARENT), sha256=PARENT_SHA), progress=progress)
@@ -183,15 +194,6 @@ def fit(data, plan, resume, profile="split4", *, probe=False):
         return args, cfg, policy
 
 
-def profiles(free_gib):
-    choices = []
-    if free_gib >= 26:
-        choices.append("resident8")
-    if free_gib >= 19:
-        choices.append("resident4")
-    return choices + ["split4"]
-
-
 def choose_profile(choices, trial):
     import torch
     for name in choices:
@@ -209,7 +211,8 @@ def device_probe(data, plan, resume):
     from importlib.metadata import version
     from study_11_data import PROFILES
     free, total = torch.cuda.mem_get_info()
-    choices = [read(MODEL/"recipe.json")["profile"]] if resume else profiles(free/2**30)
+    requested = check_recipe(read(MODEL/"recipe.json"), CONFIG) if resume else CONFIG["profile"]
+    choices = profiles(free/2**30, requested)
     def trial(profile):
         print(f"首批自检 {profile}，微批 {PROFILES[profile]}，每次更新共 8 个样本。", flush=True)
         torch.cuda.reset_peak_memory_stats()
@@ -347,9 +350,9 @@ def main():
         device_probe(data,plan,mode in ("resume","evaluate"))
         print("自检完成，未执行优化器更新。")
         return
-    device_path = Path("outputs/study-11-device.json")
+    device_path = Path(f"{OUTPUT}-device.json")
     if mode == "uninitialized":
-        archive = MODEL.with_name(f"study-dual-11-before-first-checkpoint-{time_ns()}")
+        archive = MODEL.with_name(f"{MODEL.name}-before-first-checkpoint-{time_ns()}")
         MODEL.rename(archive)
         print("已保留首次断点之前的中断记录", archive)
     if mode != "evaluate":
@@ -358,7 +361,7 @@ def main():
         control.stage("probe", "正在检查显存、首批梯度和动作预测", gpu=torch.cuda.get_device_name())
         (args,cfg,policy), device = device_probe(data,plan,mode=="resume")
         atomic(device_path,device)
-        control.stage("probe", "首批自检通过，正在准备优化器", micro=device["micro"],
+        control.stage("probe", "首批自检通过，正在准备优化器", micro=device["micro"], profile=device["profile"],
                       total_mib=device["total_mib"], peak_mib=device["peak_allocated_mib"])
         args.resume, args.probe, args.control = mode=="resume", False, control
         signal.signal(signal.SIGINT, control.interrupt)
@@ -366,9 +369,12 @@ def main():
         del args, cfg, policy
         if validate_saved(data, plan) != "evaluate":
             raise RuntimeError("还没有完整的末步权重。请再次启动以继续训练。")
-    elif device_path.is_file():
-        device = read(device_path)
-        control.publish(gpu=device["gpu"], micro=device["micro"], total_mib=device["total_mib"])
+    else:
+        profile = check_recipe(read(MODEL/"recipe.json"), CONFIG)
+        profiles(torch.cuda.mem_get_info()[0]/2**30, profile)
+        if device_path.is_file():
+            device = read(device_path)
+            control.publish(gpu=device["gpu"], micro=device["micro"], profile=profile, total_mib=device["total_mib"])
     signal.signal(signal.SIGINT, control.interrupt)
     control.stage("eval", "训练已完成，正在准备新旧模型配对评测", eta=0)
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -387,7 +393,7 @@ if __name__ == "__main__":
     except monitor.Paused:
         pass
     except KeyboardInterrupt:
-        print("已中断。下次双击并确认，将从最近的完整断点继续。")
+        print("已中断。按原配置再次确认后，将从最近的完整断点继续。")
         sys.exit(130)
     except FileNotFoundError as exc:
         sys.exit(f"缺少文件 {exc.filename}，请确认已完整解压并保留目录结构。")

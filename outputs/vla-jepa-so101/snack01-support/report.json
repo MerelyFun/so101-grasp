@@ -1,0 +1,24 @@
+{
+  "case": "61010-1-202-snack_carton",
+  "trajectory_sha256": "765063b0e433eb6d386deb90ce6f66a8bc13dc1895e80de91395d1fa7c58859e",
+  "replay": {
+    "case": "61010-1-202-snack_carton",
+    "controls": 250,
+    "poses": 251,
+    "states": 36,
+    "error": 0.0,
+    "strict_grasp": false,
+    "strict_placement": false
+  },
+  "table_during_hold": 74,
+  "held_steps": 74,
+  "all_qualifying_steps": 75,
+  "qualifying_steps_free_of_table": 0,
+  "tilt_during_hold_deg": [
+    72.67784369229291,
+    86.21418571383936
+  ],
+  "initial_tilt_deg": 0.0,
+  "trace_start_index": 1200,
+  "trace_end_index": 1800
+}

@@ -2,11 +2,21 @@
 
 [返回首页](../README.md) · [已安装环境，直接跑一局](#运行演示)
 
-只想训练 π0.5 时，完整解压第 11 轮一体包，双击「一键训练.cmd」并按 Y。Linux 在解压目录运行 `bash tools/study11.sh`。需要新电脑配置和结果说明时看[第 11 轮训练手册](STUDY11.md)。下文的项目包用于复现两项辅助演示。
+## 打开训练面板
+
+下载并完整解压 [π0.5 第 11 轮训练包](https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/SO101-PI05-Study11.zip)，进入 `SO101-PI05`。已有新版 GitHub 源码时可直接进入仓库根目录。Windows 先完成下方第 1 步，再双击「训练面板.cmd」。Ubuntu 24.04 用普通用户运行 `bash tools/panel.sh`。面板只在本机提供服务。请保留启动窗口。
+
+在顶部选模型，点「训练成果」后选择「查看第 09 轮历史成果」或「查看 JEPA 01 历史成果」。报告与录像已随包提供，查看时不需要 GPU 或安装训练依赖。权重可在面板单独下载。详见 [π0.5 成果](STUDY11.md#训练成果)和 [VLA-JEPA 成果](JEPA.md#训练成果)。
+
+训练 π0.5 时选本机显卡，保留「默认 · 推荐」，点「环境检查」核对资源。点「开始训练」并确认后才会开训。VLA-JEPA 训练所需的本地双模型包未公开。
+
+π0.5 默认实验也可双击「一键训练.cmd」并按 Y，或在 Ubuntu 运行 `bash tools/study11.sh`。下面的独立进度和暂停入口仅适用于这项实验。
 
 双击「训练进度.html」可随时看进度。双击「暂停训练.cmd」，等原窗口显示“已暂停”再关闭。在同一目录重新打开「一键训练.cmd」并按 Y 即可继续。Ubuntu 在另一终端进入项目目录运行 `bash tools/study11.sh pause`。
 
-从[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)下载 `SO101-project.zip` 和 `SHA256SUMS.txt`。Windows 用户把两个文件放进新建的 `C:\SO101` 文件夹，Ubuntu 用户放在 `~/Downloads`。暂时不要解压。只跑演示无需训练包。
+## 运行方块分拣或水果入盘演示
+
+从 [v1.2.0 发布页](https://github.com/MerelyFun/so101-grasp/releases/tag/v1.2.0) 下载 `SO101-project.zip` 和 `SHA256SUMS.txt`。Windows 用户把两个文件放进新建的 `C:\SO101` 文件夹，Ubuntu 用户放在 `~/Downloads`。暂时不要解压。只跑演示无需训练包。
 
 下面按 Windows 11 + NVIDIA 显卡编写，建议预留 50 GB 空间。无需连接机械臂。原生 Ubuntu 24.04 用户装好 NVIDIA 驱动后直接从第 2 步开始。
 

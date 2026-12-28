@@ -1,0 +1,39 @@
+{
+  "sha256": "a415b14cd0ab4540666a40c28de63b55d457f30a814b4f0676d6675ffbf7df41",
+  "frames": 126,
+  "hz": 10,
+  "original": [
+    {
+      "folder": "snack01/development/61010-0-201-apple",
+      "sha256": "3e1a962c1ab51629b2394c73d959342b2ace669f1dcb24ac0c1f214fb107c579"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-banana",
+      "sha256": "1a920d77f085e9676943089c94ba13a68c3b5be7ba709f16840197dc89adb164"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-snack_carton",
+      "sha256": "1b617d16ff1242b6fb2e9e5015f9bc3b961a103fc6bb63c6a6e1cbb1d86800ee"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-soft_bread",
+      "sha256": "dabc233100ec3b0737053ee59dafb68df289167f09b18452bd3b0c4311608be9"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-jelly_pouch",
+      "sha256": "c82e5d298887afd9aca984378b1fdba086b3b4137adfef1041b151a846d477be"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-chips_bag",
+      "sha256": "09f1edbd690eac6cb8dde73845dde113f47fb8d0cb402c770cb6a0f911dba7d7"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-table_chip",
+      "sha256": "0fdf81839245608b655a2cc45453c8ab4a4897109c1735d4ae508f8ba8007a36"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-bowl_chip",
+      "sha256": "847f775a7c875390455b7bd41c0e6cf2e8e4b8193f000b9bf93c88d76a762b50"
+    }
+  ]
+}

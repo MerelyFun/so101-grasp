@@ -1,8 +1,27 @@
 # SO-101 机械臂抓取与分拣
 
-用一句英文让机械臂从八种物品中选一件，抓起后放入绿盘。训练和评测都在 MuJoCo 仿真中运行，无需连接机械臂。
+用一句英文指定八种物品中的一件，训练 SO-101 机械臂把它抓起并放入绿盘。评测在 MuJoCo 仿真中进行，无需连接机械臂。
 
-## 在 RTX 5090 上训练 π0.5
+## 第一次使用
+
+**[下载 π0.5 训练包](https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/SO101-PI05-Study11.zip)** · [只下载源码、评测和录像](https://github.com/MerelyFun/so101-grasp/archive/refs/tags/v1.3.0.zip) · [版本说明和校验值](https://github.com/MerelyFun/so101-grasp/releases/tag/v1.3.0)
+
+1. 完整解压。训练包进入 `SO101-PI05`，源码进入包含「训练面板.cmd」的目录。两个版本都能直接看评测和录像，无需显卡或训练依赖。
+2. **Windows** 先按[新电脑准备](docs/STUDY11.md#新电脑准备)装好 WSL2 和 Ubuntu 24.04，再双击「训练面板.cmd」。**Ubuntu 24.04** 用普通用户运行 `bash tools/panel.sh`。保留启动窗口，浏览器显示「本机已连接」即可。单独双击 HTML 只能预览。
+3. 顶部选择模型，点「训练成果」，再点「查看第 09 轮历史成果」或「查看 JEPA 01 历史成果」。可下载末步权重、看逐物报告、播放和下载录像。打开面板不会自动训练。
+
+| 最新完成的实验 | 末步权重 | 开发集持续抓起 / 完整入盘 | 可直接查看 |
+|---|---|---|---|
+| π0.5 第 09 轮 | [2,048 步 LoRA · 7.2 MB](https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/study09-step-2048.safetensors) | 2/32 · 0/32 | [报告](outputs/study-09/weighted-2048/development.json) · [32 段录像](outputs/study-09/weighted-2048/) |
+| VLA-JEPA 第 01 轮 | [2,304 步动作专家 · 621 MB](https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/jepa01-expert-2304.safetensors) | 0/32 · 0/32 | [报告](outputs/vla-jepa-so101/snack01/development/report.json) · [八任务合成录像](outputs/vla-jepa-so101/snack01-videos/development-group-0.mp4) |
+
+两组开发场景和噪声不同，成绩分开看。权重需配合相应底模使用，不能单独续训。公开版支持训练 [π0.5 第 11 轮](docs/STUDY11.md#训练面板)。[VLA-JEPA](docs/JEPA.md) 的训练还需要本地双模型包中的特征和起始权重，这些输入未公开。
+
+## 在本机或 RTX 5090 上训练 π0.5
+
+选择本机显卡，首次训练建议使用「默认 · 推荐」。打开「环境检查」，按提示补齐系统组件，再做「GPU 首批自检」。点「开始训练」并确认后才会更新模型。面板可查看进度、日志，暂停并继续原实验。
+
+以下单独入口只管理 π0.5 默认实验。VLA-JEPA 和自定义实验请在面板操作。
 
 **Windows**　完整解压 `SO101-PI05-Study11.zip`，进入 `SO101-PI05`，双击 [一键训练.cmd](一键训练.cmd)，按 **Y**。第一次使用需要先配置 [WSL2 和 Ubuntu 24.04](docs/STUDY11.md#新电脑准备)。
 
@@ -18,7 +37,7 @@ bash tools/study11.sh
 
 另开终端，在项目目录执行 `bash tools/study11.sh pause` 申请暂停，或执行 `bash tools/study11.sh status` 查看状态。
 
-一体包已含示范、起始权重和对照权重。用源码时，把随版本提供的 `SO101-study11-data.zip` 保持压缩放在仓库根目录。缺少数据时启动器会尝试从对应版本的 Release 下载。当前为发布前版本，公开的 v1.2.0 没有这份数据。无需依次训练之前的轮次。
+一体包已含 110 条示范、第 08 轮末步起始权重和第 09 轮末步对照权重，无需再下数据或训练前几轮。使用源码时，启动器按需自动下载并校验[第 11 轮数据附件](https://github.com/MerelyFun/so101-grasp/releases/download/v1.3.0/SO101-study11-data.zip)。手动下载时请保持压缩，放在仓库根目录。
 
 程序按需安装依赖、准备约 14.5 GB 的底模，再检查显存和首批梯度。建议预留 50 GB 空间。空闲的 32 GB 显卡优先将整个模型放在 GPU 上。完成 2,048 步后，程序自动对新旧模型各做 32 局仿真，在 `outputs/study-11/comparison.json` 中列出每种物品的变化。
 
@@ -38,7 +57,7 @@ bash tools/study11.sh
 
 ## 复现已发布的演示和历史训练
 
-从 [GitHub Releases](https://github.com/MerelyFun/so101-grasp/releases/latest) 的 **Assets** 选择附件。只看录像无需安装。普通 `git clone` 和 `Source code` 不含微调权重。
+从 [v1.2.0 发布页](https://github.com/MerelyFun/so101-grasp/releases/tag/v1.2.0) 的 **Assets** 选择历史附件。只看录像无需安装。普通 `git clone` 和 `Source code` 不含微调权重。
 
 | 你的目标 | 下载附件 | 下一步 |
 |---|---|---|

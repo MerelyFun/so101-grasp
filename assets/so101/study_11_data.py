@@ -10,6 +10,7 @@ from official_run import (OBS_LANGUAGE_TOKENS, RGB, STATE, check, file_hash, mak
 import numpy as np
 from snacks_joint import ENGLISH, prompt
 from study_06 import TARGETS
+from study_11_config import recipe_options
 from study_relative_check import NAMES, relative_stats
 
 INDEX = Path("outputs/study-data-11b/index.json")
@@ -168,14 +169,16 @@ def plan_for(data):
 
 
 def recipe_for(recipe, args, cfg):
+    options = recipe_options(cfg, args.training_config)
     check(recipe["mode"] == "dual" and recipe["steps"] == STEPS and
           recipe["micro"] == PROFILES.get(args.profile) and
+          args.training_config["profile"] in ("auto", args.profile) and
           recipe["params"] == 1795072 and args.train_seed == SEED and args.targets == TARGETS and
           args.parent == {"file": PARENT.as_posix(), "sha256": PARENT_SHA} and
           args.plan_sha == PLAN_SHA == digest(args.plan["weighted"]) and args.plan["sampling"] == SAMPLING and
           args.plan["development"] == DEV and cfg.chunk_size == 50 and cfg.num_inference_steps == 10 and
           cfg.use_relative_actions and cfg.relative_exclude_joints == ["gripper"] and
-          cfg.action_feature_names == NAMES and cfg.freeze_vision_encoder and cfg.optimizer_lr == 2.5e-4,
+          cfg.action_feature_names == NAMES and cfg.freeze_vision_encoder,
           "第 11 轮模型或训练参数发生变化。")
     check(recipe["sources"] == json.loads(INDEX.read_bytes())["episodes"] and file_hash(INDEX) == INDEX_SHA,
           "训练过程中数据索引发生变化。")
@@ -183,7 +186,7 @@ def recipe_for(recipe, args, cfg):
                 optimizer_reset=True, index_sha256=INDEX_SHA, peft_targets=TARGETS, r=16, lora_alpha=32,
                 relative=True, action_feature_names=NAMES, relative_exclude_joints=["gripper"],
                 plan_sha256=args.plan_sha, sampling=SAMPLING, development=DEV, expanded=True,
-                baseline_sha256=args.plan["baseline_sha256"], sample_counts=args.plan["counts"])
+                baseline_sha256=args.plan["baseline_sha256"], sample_counts=args.plan["counts"], **options)
 
 
 def checked_data(cfg):

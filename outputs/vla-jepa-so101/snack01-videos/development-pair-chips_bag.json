@@ -1,0 +1,15 @@
+{
+  "sha256": "a53e1ed6d9f4d663e14c5e337815f720cea7959d09e31b1a494839514554c71b",
+  "frames": 126,
+  "hz": 10,
+  "original": [
+    {
+      "folder": "test01/chips_bag",
+      "sha256": "505de01efa196c1f25042d7e6fdeb9e8f0384f73e42ca4d9fc09722120b1a3a9"
+    },
+    {
+      "folder": "snack01/development/61010-0-201-chips_bag",
+      "sha256": "09f1edbd690eac6cb8dde73845dde113f47fb8d0cb402c770cb6a0f911dba7d7"
+    }
+  ]
+}
