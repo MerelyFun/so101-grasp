@@ -13,11 +13,12 @@ if "%~1"=="" (
 )
 if /i "%~1"=="check" set "mode=check"
 if /i "%~1"=="status" set "mode=status"
+if /i "%~1"=="pause" set "mode=pause"
 if /i "%~1"=="train" set "mode=train"
 if /i "%~1"=="probe" set "mode=probe"
 if defined mode goto launch
 :usage
-echo 用法  一键训练.cmd [check ^| status ^| probe ^| train]
+echo 用法  一键训练.cmd [check ^| status ^| pause ^| probe ^| train]
 goto finish
 
 :launch

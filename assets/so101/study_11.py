@@ -4,9 +4,11 @@ import gc
 import json
 import math
 from pathlib import Path
+import signal
 import sys
 from time import time_ns, monotonic
 from types import SimpleNamespace
+import study_11_progress as monitor
 
 MODEL = Path("models/study-dual-11")
 OUTPUT = Path("outputs/study-11")
@@ -34,6 +36,8 @@ def status():
                   f"完整入盘 {row['strict_placement']}/32，误碰 {row['wrong_contact']}/32。")
         print(result["assessment"])
         print("逐项结果", result["report"])
+    elif monitor.status():
+        return
     elif finished.exists():
         print("训练已完成。再次双击并确认后，只会继续未完成的仿真开发评测。")
     elif log.exists() and log.stat().st_size:
@@ -55,7 +59,7 @@ def progress(row):
           f"预计还需 {left} 分钟（不含评测）", flush=True)
 
 
-def validate_saved(data, plan):
+def validate_saved(data, plan, control=None):
     import torch
     from safetensors.torch import load_file
     from study_11_data import (INDEX_SHA, PARENT, PARENT_SHA, SEED, STEPS, TARGETS,
@@ -83,7 +87,7 @@ def validate_saved(data, plan):
     state = torch.load(resume, map_location="cpu", weights_only=True)
     step = state["step"]
     opt = state["optimizer"]["state"]
-    check(1 <= step <= STEPS and (step == 1 or step % 32 == 0) and
+    check(type(step) is int and 1 <= step <= STEPS and
           len(state["weights"]) == len(opt) == 104 and all(int(o["step"]) == step for o in opt.values())
           and state["scheduler"]["last_epoch"] == step and state["cuda"] is not None and
           state["cpu"] is not None and state["rng"] and state["remaining"] is not None,
@@ -99,6 +103,8 @@ def validate_saved(data, plan):
         check(step == STEPS and weights.keys() == state["weights"].keys() and
               all(torch.equal(v, weights[k]) for k, v in state["weights"].items()), "最终权重与断点不同。")
     print(f"已验证第 {step} 步完整断点。")
+    if control:
+        control.start(MODEL, step, "setup", f"已核对第 {step} 步完整断点")
     if finished.exists():
         mark = read(finished)
         check(mark["step"] == step and mark["plan_sha256"] == plan["plan_sha256"], "训练完成记录不符。")
@@ -106,7 +112,7 @@ def validate_saved(data, plan):
     return "resume"
 
 
-def prepare():
+def prepare(control=None):
     from study_06 import native
     from study_11_data import PARENT, PARENT_SHA, check, checked_data, file_hash
     import pi05_snacks_pilot as sim
@@ -124,7 +130,7 @@ def prepare():
     check(len(set(starts)) == 2 and not set(starts).intersection(r["start"] for r in data[0]),
           "开发布局与训练布局重合。")
     audit.update(development_starts=starts)
-    mode = validate_saved(data, plan)
+    mode = validate_saved(data, plan, control)
     print(f"示范 {audit['episodes']} 条，其中纠偏 {sum(audit['recoveries'].values())} 条。"
           f"全部 {audit['windows']} 个窗口通过动作核验。开发集初态无重合。", flush=True)
     return data, plan, audit, mode
@@ -260,7 +266,7 @@ def paired_summary(reports, starts):
                 sources={v:r["source"] for v,r in reports.items()})
 
 
-def evaluate_last(stats, audit):
+def evaluate_last(stats, audit, control=None):
     import torch
     from official_run import file_hash, make_pi05_pre_post_processors, check
     from study_04 import evaluate
@@ -274,6 +280,8 @@ def evaluate_last(stats, audit):
     conditions = [(s, swap) for s in DEV["noise_seeds"] for swap in (False, True)]
     reports, starts = {}, {}
     for name, (model, norm) in (("11", (MODEL, stats)), ("09", reference())):
+        if control:
+            control.stage("eval", f"第 {name} 轮 · 正在核对评测条件和首段动作", version=name)
         print(f"第 {name} 轮末步权重，正在评测 32 局。", flush=True)
         folder = OUTPUT/(f"dev-{STEPS}" if name=="11" else f"reference-09-{STEPS}")
         folder.mkdir(exist_ok=True)
@@ -286,7 +294,7 @@ def evaluate_last(stats, audit):
             atomic(folder/"inputs.json",inputs)
         pre, post = make_pi05_pre_post_processors(cfg,norm)
         evaluate(policy, pre, post, model, STEPS, folder, conditions, callback=lambda: None,
-                 scene_seed=DEV["scene_seed"])
+                 scene_seed=DEV["scene_seed"], **({"control":control} if control else {}))
         report = rank(folder, **DEV)
         starts[name] = []
         for seed, swap in conditions:
@@ -307,19 +315,27 @@ def evaluate_last(stats, audit):
     atomic(path,result)
     atomic(DONE,dict(totals=result["totals"],assessment=result["assessment"],report=str(path),
                      report_sha256=file_hash(path)))
+    if control:
+        control.publish(phase="done", hint=result["assessment"], evaluated=64, totals=result["totals"])
     status()
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=["status", "check", "probe", "train"])
+    ap.add_argument("command", choices=["status", "pause", "check", "probe", "train"])
     cmd = ap.parse_args().command
     if cmd == "status":
         return status()
+    if cmd == "pause":
+        return monitor.pause()
     if cmd == "train" and DONE.exists() and (MODEL/"finished.json").exists():
         return status()
+    control = None
+    if cmd == "train":
+        control = monitor.Controller()
+        control.stage("setup", "正在核对示范、动作和完整断点")
     print("正在读取训练数据和官方处理器，检查双相机、英文指令、关节及动作。", flush=True)
-    data, plan, audit, mode = prepare()
+    data, plan, audit, mode = prepare(control)
     if cmd == "check":
         print(json.dumps(audit, ensure_ascii=False))
         print("CPU 预检通过。未训练、未调用显卡。")
@@ -331,6 +347,7 @@ def main():
         device_probe(data,plan,mode in ("resume","evaluate"))
         print("自检完成，未执行优化器更新。")
         return
+    device_path = Path("outputs/study-11-device.json")
     if mode == "uninitialized":
         archive = MODEL.with_name(f"study-dual-11-before-first-checkpoint-{time_ns()}")
         MODEL.rename(archive)
@@ -338,13 +355,22 @@ def main():
     if mode != "evaluate":
         print("从完整断点恢复。" if mode == "resume" else "从第 08 轮权重开始第 11 轮。", flush=True)
         from official_study import train
+        control.stage("probe", "正在检查显存、首批梯度和动作预测", gpu=torch.cuda.get_device_name())
         (args,cfg,policy), device = device_probe(data,plan,mode=="resume")
-        atomic(Path("outputs/study-11-device.json"),device)
-        args.resume, args.probe = mode=="resume", False
+        atomic(device_path,device)
+        control.stage("probe", "首批自检通过，正在准备优化器", micro=device["micro"],
+                      total_mib=device["total_mib"], peak_mib=device["peak_allocated_mib"])
+        args.resume, args.probe, args.control = mode=="resume", False, control
+        signal.signal(signal.SIGINT, control.interrupt)
         train(args,cfg,policy,data)
         del args, cfg, policy
         if validate_saved(data, plan) != "evaluate":
             raise RuntimeError("还没有完整的末步权重。请再次启动以继续训练。")
+    elif device_path.is_file():
+        device = read(device_path)
+        control.publish(gpu=device["gpu"], micro=device["micro"], total_mib=device["total_mib"])
+    signal.signal(signal.SIGINT, control.interrupt)
+    control.stage("eval", "训练已完成，正在准备新旧模型配对评测", eta=0)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     atomic(OUTPUT/"data-audit.json", audit)
     stats = data[3]
@@ -352,12 +378,14 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
     print("训练完成。开始两组各 32 局配对仿真，不使用独立验收组。", flush=True)
-    evaluate_last(stats, audit)
+    evaluate_last(stats, audit, control)
 
 
 if __name__ == "__main__":
     try:
         main()
+    except monitor.Paused:
+        pass
     except KeyboardInterrupt:
         print("已中断。下次双击并确认，将从最近的完整断点继续。")
         sys.exit(130)

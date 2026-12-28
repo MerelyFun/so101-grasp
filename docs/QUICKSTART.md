@@ -4,6 +4,8 @@
 
 只想训练 π0.5 时，完整解压第 11 轮一体包，双击「一键训练.cmd」并按 Y。Linux 在解压目录运行 `bash tools/study11.sh`。需要新电脑配置和结果说明时看[第 11 轮训练手册](STUDY11.md)。下文的项目包用于复现两项辅助演示。
 
+双击「训练进度.html」可随时看进度。双击「暂停训练.cmd」，等原窗口显示“已暂停”再关闭。在同一目录重新打开「一键训练.cmd」并按 Y 即可继续。Ubuntu 在另一终端进入项目目录运行 `bash tools/study11.sh pause`。
+
 从[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)下载 `SO101-project.zip` 和 `SHA256SUMS.txt`。Windows 用户把两个文件放进新建的 `C:\SO101` 文件夹，Ubuntu 用户放在 `~/Downloads`。暂时不要解压。只跑演示无需训练包。
 
 下面按 Windows 11 + NVIDIA 显卡编写，建议预留 50 GB 空间。无需连接机械臂。原生 Ubuntu 24.04 用户装好 NVIDIA 驱动后直接从第 2 步开始。

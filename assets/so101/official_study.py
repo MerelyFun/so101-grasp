@@ -39,6 +39,7 @@ def load(mode):
 def train(args,cfg,policy,data):
     rows,demos,pools,stats=data
     plan=getattr(args,"plan",None)
+    control=getattr(args,"control",None)
     dual=args.mode=="dual"
     expanded=getattr(args,"expanded",False)
     if plan is not None:
@@ -132,10 +133,16 @@ def train(args,cfg,policy,data):
         tmp.write_bytes(b"".join(old[:begin-1]))
         (out/f"interrupted-{__import__('time').time_ns()}.jsonl").write_bytes(b"".join(old))
         tmp.replace(log)
+    if control:
+        control.start(out, begin-1)
     def finish_if_ready(step):
         if step not in ((256,512,1024,2048) if expanded else (256,512)):
             return False
+        if control:
+            control.screen(step)
         result=args.screen(policy,pre,post,args.output/f"weighted-{step}")
+        if control:
+            control.after_screen()
         check(policy.training,"Training mode lost after screen")
         if expanded and step<args.steps:
             return False
@@ -194,7 +201,9 @@ def train(args,cfg,policy,data):
             row["last_tensor_change"]=(params[-1]-before).abs().max().item()
         with (out/"training.jsonl").open("a") as f:
             print(json.dumps(row),file=f)
-        if step in (1,2,args.steps) or step%32==0:
+        if control:
+            control.update(row)
+        elif step in (1,2,args.steps) or step%32==0:
             if getattr(args, "progress", None):
                 args.progress(row)
             else:
@@ -211,10 +220,13 @@ def train(args,cfg,policy,data):
                 with __import__("safetensors").safe_open(str(path),framework="pt") as f:
                     check(all(torch.equal(f.get_tensor(k),v.detach().cpu()) for k,v in state.items()),"Bad save")
                 print("Reload verified",flush=True)
-        if plan is not None and (step==1 or step%32==0):
+        if plan is not None and (control.should_save(step) if control else step==1 or step%32==0):
             opt.zero_grad(set_to_none=True)
             save_state(out,step,policy,opt,sched,rng,remaining,row["seconds"])
-            print("Saved expert resume",step,flush=True)
+            if control:
+                control.saved(step)
+            else:
+                print("Saved expert resume",step,flush=True)
             if finish_if_ready(step):
                 return stats
         if args.mode!="expert" and not dual and (step%16==0 or step in (1,args.steps)):

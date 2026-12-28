@@ -65,7 +65,7 @@ class TestStudy11(unittest.TestCase):
             self.assertEqual(entry.validate_saved(data, plan), "uninitialized")
             # Synthetic metadata for the launcher. The optimizer itself is exercised
             # by test_study_train_04 on a one-parameter CPU regression fixture.
-            step = 32
+            step = 37  # A user-requested pause can occur between periodic saves.
             state = dict(step=step, weights=weights, optimizer=dict(state={i:dict(step=step) for i in range(104)}),
                          remaining={}, scheduler=dict(last_epoch=step), rng=random.getstate(),
                          cpu=torch.get_rng_state(), cuda=torch.zeros(1, dtype=torch.uint8))

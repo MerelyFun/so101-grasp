@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SO-101 / π0.5 训练进度</title>
+<style>
+:root {
+  --ink:#0b121f; --muted:#515c6c; --line:#d1dae5; --green:#006b5c; --ok:#009541;
+  font:clamp(14px,min(1.302vw,1.953vh),20px)/1.4 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:#f0f4f9; color:var(--ink); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {margin:0 auto; width:min(93.4%,1434px); padding:.8rem 0}
+header,.row,.legend,footer,h1,.status,.last {display:flex; align-items:center}
+header,.row {justify-content:space-between; gap:1rem}
+header {padding:0 .45rem .9rem}
+h1,h2,p,dl,dd,ol {margin:0}
+h1 {gap:1rem; font-size:1.9rem; letter-spacing:-.03em}
+h1 svg {width:2.6rem; flex:none}
+h2 {font-size:1.45rem; line-height:1.3}
+.last {gap:.65rem; font-size:1.08rem; white-space:nowrap}
+.last::before {content:""; width:.7rem; height:.7rem; border-radius:100%; background:var(--dot,#aeb8c4)}
+#demo {color:var(--muted); border-left:1px solid #98a3b2; padding-left:1rem; margin-left:.5rem}
+section, footer {background:white; border:1px solid var(--line); border-radius:.85rem}
+section {padding:1rem 1.45rem 1rem}
+ol {list-style:none; padding:.25rem 0 1.38rem; border-bottom:1px solid var(--line); display:flex}
+li {position:relative; text-align:center; width:20%; font-size:1.11rem; color:#333c4b}
+li:not(:first-child)::before {content:""; position:absolute; left:calc(-50% + 1.55rem); right:calc(50% + 1.55rem);
+  top:.86rem; height:.13rem; border-radius:2px; background:#c5ceda}
+li::after {content:""; display:block; position:absolute; left:50%; top:.9rem; transform:translate(-50%,-50%);
+  border-radius:50%; background:#ccd3dc; width:1.8rem; height:1.8rem}
+li span {display:block; padding-top:2.1rem}
+li.complete::after {background:var(--ok)}
+li.complete span::after {content:""; position:absolute; z-index:1; left:50%; top:.82rem; width:.78rem; height:.4rem;
+  border:solid white; border-width:0 0 .17rem .17rem; transform:translate(-50%,-50%) rotate(-45deg)}
+li.current {font-weight:700; color:var(--green)}
+li.current::after {background:white; border:.43rem solid var(--green); box-sizing:border-box}
+.status {gap:1.5rem; margin:.93rem 0 .32rem}
+#phase {color:var(--green); font-size:1.6rem; flex-shrink:0}
+#hint {color:var(--muted); font-size:1.1rem; border-left:2px solid #bbc4ce; padding-left:1.5rem}
+.numbers {line-height:1.12; font-size:3.65rem; font-weight:700; letter-spacing:-.025em}
+.numbers small {font-size:1.97rem; font-weight:500; color:#687280; letter-spacing:0}
+#percent {color:var(--green)}
+.track {height:1rem; margin:.74rem 0 1.45rem; border-radius:2rem; overflow:hidden; background:#dee4ea}
+#fill {height:100%; width:0; background:var(--green); border-radius:inherit; transition:width .45s}
+.stats {display:grid; grid-template-columns:23% 26.5% 26% 24.5%}
+.stats div+div {border-left:1px solid var(--line); padding-left:2.5rem}
+dt {font-size:1.07rem; color:var(--muted)}
+.stats dd {font-weight:650; font-size:1.88rem; line-height:1.2; margin-top:.12rem}
+.grid {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:.8rem; margin:.9rem 0 .75rem}
+.grid section {padding-top:.92rem; padding-bottom:.62rem}
+.switch {border:1px solid #a9b9cb; border-radius:.55rem; display:flex}
+button {font-family:inherit; font-weight:500; font-size:.96rem; line-height:1.4;
+  border:none; background:none; color:#232d3d; padding:.26rem .95rem; min-width:5.85rem;
+  cursor:pointer; border-radius:.5rem; margin:-1px}
+button:hover {background:#edf4f3}
+button:focus-visible {outline:3px solid #1f83da; outline-offset:2px; z-index:1}
+button[aria-pressed=true] {background:var(--green); color:white; font-weight:600}
+.plot {height:14.4rem; margin-top:.52rem; position:relative}
+#chart {width:100%; height:100%; overflow:visible}
+#empty {position:absolute; inset:0; text-align:center; align-content:center; color:var(--muted)}
+.legend {justify-content:center; gap:2.6rem; font-size:.94rem}
+.legend span::before {content:""; display:inline-block; margin-right:.5rem; vertical-align:middle;
+  width:1.8rem; height:3px; border-radius:3px; background:#59cc56}
+.legend span+span::before {background:var(--green)}
+.details dl {margin-top:.4rem}
+.details dl div {display:flex; gap:.5rem; justify-content:space-between; align-items:center; padding:.49rem 0}
+.details dl div+div {border-top:1px solid var(--line)}
+.details dt {color:#273241; flex-shrink:0}
+.details dd {text-align:right; font-size:1.12rem; font-weight:500; overflow-wrap:anywhere}
+footer {font-size:1rem; gap:1.1rem; padding:.62rem 1.5rem}
+footer svg {width:1.45rem; color:var(--green); flex:none}
+@media (max-width:940px) {
+  .stats div+div {padding-left:1rem}
+  .stats dd {font-size:1.55rem}
+  .grid {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+  button {padding:.32rem .55rem; min-width:4.4rem}
+}
+@media (max-width:720px) {
+  body {width:94%}
+  header {flex-wrap:wrap; gap:.42rem; padding:.3rem 0 .8rem}
+  h1 {font-size:1.42rem; gap:.55rem}
+  h1 svg {width:2rem}
+  .last {font-size:.92rem}
+  section {padding:.85rem}
+  ol {padding-bottom:.8rem}
+  li {font-size:.9rem}
+  li:not(:first-child)::before {left:calc(-50% + 1rem); right:calc(50% + 1rem); top:.7rem}
+  li::after {width:1.42rem; height:1.42rem; top:.71rem}
+  li.current::after {border-width:.33rem}
+  li.complete span::after {width:.6rem; height:.27rem; top:.63rem}
+  li span {padding-top:1.78rem}
+  #phase {font-size:1.36rem}
+  #hint {font-size:.94rem; padding-left:.68rem}
+  .status {gap:.68rem}
+  .numbers {font-size:clamp(1.66rem,7.6vw,2.6rem)}
+  .numbers small {font-size:.52em}
+  .track {height:.7rem; margin-bottom:1rem}
+  .stats {grid-template-columns:1fr 1fr; row-gap:.9rem}
+  .stats div:nth-child(3) {border:none; padding-left:0}
+  .stats dd {font-size:1.44rem}
+  .grid {grid-template-columns:minmax(0,1fr)}
+  h2 {font-size:1.22rem}
+  footer {padding:.8rem; gap:.6rem; font-size:.94rem}
+  .legend {gap:1rem}
+}
+@media (max-width:360px) {
+  li {font-size:.8rem}
+  button {min-width:0; font-size:.87rem}
+  .row {gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce) {#fill {transition:none}}
+</style>
+<header>
+  <h1><svg viewBox="0 0 52 46" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="2" width="48" height="42" rx="9" stroke="currentColor"/>
+    <path d="M10 23h9l5-10 7 20 4-10h7" stroke="#006b5c"/></svg>SO-101 / π0.5 训练进度</h1>
+  <div class="last"><span id="time">等待数据</span><span id="demo" hidden>演示数据</span></div>
+</header>
+<main>
+  <section aria-label="当前进度">
+    <ol><li><span>环境准备</span></li><li><span>模型自检</span></li><li><span>模型训练</span></li><li><span>配对评测</span></li><li><span>完成</span></li></ol>
+    <div class="status" role="status"><h2 id="phase">等待启动</h2><p id="hint">双击「一键训练.cmd」，按 Y 开始或继续。</p></div>
+    <div class="row numbers"><div><span id="steps">0</span> <small>/ 2,048 步</small></div><span id="percent">0%</span></div>
+    <div class="track" role="progressbar" aria-label="已计算训练步数" aria-valuemin="0" aria-valuemax="2048" aria-valuenow="0"><div id="fill"></div></div>
+    <dl class="stats">
+      <div><dt>本次用时</dt><dd id="elapsed">—</dd></div>
+      <div><dt>训练剩余约</dt><dd id="eta">—</dd></div>
+      <div><dt>每步用时</dt><dd id="speed">—</dd></div>
+      <div><dt>可恢复断点</dt><dd id="saved">—</dd></div>
+    </dl>
+  </section>
+  <div class="grid">
+    <section>
+      <div class="row">
+        <h2>训练损失</h2>
+        <div class="switch" role="group" aria-label="曲线范围">
+          <button aria-pressed="true" data-count="0">全部</button><button aria-pressed="false" data-count="128">最近 128 步</button>
+        </div>
+      </div>
+      <div class="plot">
+        <svg id="chart" role="img" aria-label="训练损失随步数变化"></svg>
+        <p id="empty">完成第 1 步后，这里会显示损失曲线。</p>
+      </div>
+      <div class="legend"><span>单步损失</span><span>32 步均值</span></div>
+    </section>
+    <section class="details">
+      <h2>运行详情</h2>
+      <dl>
+        <div><dt>显卡</dt><dd id="gpu">—</dd></div>
+        <div><dt>峰值显存</dt><dd id="memory">—</dd></div>
+        <div><dt>微批大小</dt><dd id="micro">—</dd></div>
+        <div><dt>学习率</dt><dd id="lr">—</dd></div>
+        <div><dt>已评测</dt><dd id="evaluated">0 / 64 局</dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+<footer>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><path d="M11 11h1v5m-1 0h2m-1-9v.25"/></svg>
+  <p id="guide">双击「暂停训练.cmd」暂停，再次双击「一键训练.cmd」继续。</p>
+</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const text = (id, value) => { $(id).textContent = value ?? "—"; };
+const number = value => value.toLocaleString("en-US");
+const phases = {setup:"准备中", probe:"自检中", train:"训练中", screen:"动作检查", eval:"评测中",
+                done:"已完成", paused:"已暂停", stopped:"已停止"};
+let current = null, count = 0;
+const guide = $("guide").textContent;
+function duration(seconds) {
+  if (!Number.isFinite(seconds)) return "—";
+  const n = Math.max(0,Math.round(seconds));
+  return [Math.floor(n/3600), Math.floor(n/60)%60, n%60].map(v => String(v).padStart(2,"0")).join(":");
+}
+function drawChart() {
+  const points = current?.series || [];
+  const svg = $("chart");
+  svg.replaceChildren();
+  $("empty").hidden = !!points.length;
+  if (!points.length) return;
+  const {width:w,height:h} = svg.getBoundingClientRect();
+  const size = w < 500 ? 10 : Math.min(w/42, h/16);
+  const left = 4.2*size, bottom = h - 2.6*size, right = w - 1.3*size;
+  const first = count ? Math.max(0,points.length-count) : 0;
+  let sum = 0;
+  const means = points.map((v,i) => {
+    sum += v - (points[i-32] ?? 0);
+    return sum / Math.min(32,i+1);
+  });
+  const peak = Math.max(1e-7,...points.slice(first),...means.slice(first));
+  const unit = 10**Math.floor(Math.log10(peak));
+  const max = Math.ceil(peak/unit)*unit;
+  const x = i => left + (i-first) * (right-left) / Math.max(1,points.length-1-first);
+  const y = v => bottom - v/max * (bottom-size);
+  function add(tag, attrs, value) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name,v] of Object.entries(attrs)) node.setAttribute(name,v);
+    if (value !== undefined) node.textContent = value;
+    svg.append(node);
+  }
+  function label(px,py,value,anchor="middle") {
+    add("text",{x:px,y:py,fill:"#313b4c","font-size":size,"text-anchor":anchor},value);
+  }
+  const ny = w < 500 ? 5 : 8;
+  if (w >= 500) {
+    label(size*.05,bottom/2,"损");
+    label(size*.05,bottom/2+size*1.15,"失");
+  }
+  for (let i=0; i<=ny; i++) {
+    const v = max*i/ny;
+    add("line",{x1:left,x2:right,y1:y(v),y2:y(v),stroke:"#b8c6da","stroke-dasharray":"4 4"});
+    label(left-size*.65,y(v)+size*.32, v && v < .001 ? v.toExponential(0) : v.toFixed(max < .1 ? 3 : 2),"end");
+  }
+  add("path",{d:"M"+left+" "+size+"V"+bottom+"H"+right,stroke:"#485468",fill:"none"});
+  const nx = Math.min(w < 500 ? 4 : 8,points.length-first-1);
+  for (let i=0; i<=nx; i++) {
+    const idx = first + Math.round(i*(points.length-first-1)/(nx||1));
+    label(x(idx),bottom+size*1.23,number(idx+1));
+  }
+  label((left+right)/2,h-size*.09,"训练步数");
+  for (const [data,color,stroke] of [[points,"#5acc59",1.35],[means,"#006b5c",2.8]]) {
+    const d = data.slice(first).map((v,i) => (i?"L":"M")+x(i+first).toFixed(2)+" "+y(v).toFixed(2)).join("");
+    add("path",{d,fill:"none",stroke:color,"stroke-width":stroke,"stroke-linejoin":"round"});
+    if (points.length === 1) add("circle",{cx:left,cy:y(data[0]),r:3.4,fill:color});
+  }
+  svg.setAttribute("aria-label","最近一步损失 "+points.at(-1).toFixed(5)+"，近期均值 "+means.at(-1).toFixed(5));
+}
+function render(s) {
+  const now = Date.now()/1000;
+  const stage = ["setup","probe","train","eval","done"].indexOf(s.phase);
+  const live = (stage>=0 && stage<4) || s.phase==="screen";
+  const stale = live && now-s.updated>120;
+  const index = stage>=0 ? stage : s.evaluated ? 3 : s.step ? 2 : 0;
+  document.querySelectorAll("li").forEach((li,i) => {
+    li.className = i<index || stage===4 ? "complete" : i===index ? "current" : "";
+  });
+  $("demo").hidden = !s.demo;
+  document.documentElement.style.setProperty("--dot",stale || s.phase==="stopped" ? "#cc8017" : live || stage===4 ? "#009541" : "#8995a4");
+  text("time","更新于 "+new Date(s.updated*1000).toLocaleTimeString("zh-CN",{hour12:false}));
+  text("phase",stale ? "等待更新" : phases[s.phase]);
+  text("hint",stale ? "超过 2 分钟未更新，请查看训练窗口。"+s.hint : s.hint);
+  text("steps",number(s.step));
+  text("percent",(s.step/2048*100).toFixed(1)+"%");
+  $("fill").style.width = s.step/2048*100+"%";
+  $("fill").parentNode.setAttribute("aria-valuenow",s.step);
+  text("elapsed",duration((live && !stale ? now : s.updated)-s.since));
+  text("eta",stale ? "—" : (s.phase==="train" && s.eta==null ? "估算中" : duration(s.eta)));
+  text("speed",s.speed ? s.speed.toFixed(2)+" 秒" : "—");
+  text("saved",s.saved ? number(s.saved)+" 步" : "—");
+  text("gpu",s.gpu?.replace(/^NVIDIA (GeForce )?/,""));
+  text("memory",s.peak_mib && s.total_mib ? (s.peak_mib/1024).toFixed(1)+" / "+Math.round(s.total_mib/1024)+" GiB" : "—");
+  text("micro",s.micro);
+  text("lr",s.lr==null ? null : Number(s.lr.toPrecision(4)).toString());
+  text("evaluated",s.evaluated+" / 64 局");
+  let note = guide;
+  if (s.phase==="paused" || s.phase==="stopped") note = "保留原目录和断点，双击「一键训练.cmd」并按 Y 继续。";
+  if (s.phase==="eval") note = "评测每组 8 局。申请暂停后，请等本组录像和报告保存完毕。";
+  if (s.phase==="done" && s.totals) note = ["11","09"].map(k =>
+    "第 "+k+" 轮持续抓起 "+s.totals[k].strict_grasp+"/32，完整入盘 "+s.totals[k].strict_placement+"/32").join("。")+"。";
+  text("guide",note);
+  if (current?.updated!==s.updated || current?.run!==s.run) {
+    current=s;
+    drawChart();
+  }
+}
+for (const button of document.querySelectorAll("button")) {
+  button.onclick = () => {
+    count=Number(button.dataset.count);
+    for (const b of document.querySelectorAll("button")) b.setAttribute("aria-pressed",b===button);
+    drawChart();
+  };
+}
+new ResizeObserver(drawChart).observe($("chart"));
+// Local script loads work from file:// without a server, browser extension or fetch.
+function refresh() {
+  const script=document.createElement("script");
+  script.src="./outputs/study-11-progress.js?t="+Date.now();
+  script.onload=script.onerror=() => {
+    script.remove();
+    const s=window.SO101_PROGRESS;
+    if (s && Object.hasOwn(phases,s.phase)) render(s);
+    setTimeout(refresh,3000);
+  };
+  document.head.append(script);
+}
+refresh();
+</script>
+</html>

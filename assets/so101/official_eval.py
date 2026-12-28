@@ -18,7 +18,7 @@ VIDEO_INTERVAL = 5
 
 @torch.no_grad()
 def run(policy, pre, post, folder, seed=50001, stride=10, swap=False, names=None,
-        *, noise_seed=101, scorer=score):
+        *, noise_seed=101, scorer=score, progress=None):
     """Run one independent world per task, sharing only rendering and policy batching."""
     names = list(ENGLISH if names is None else names)
     if not names or len(set(names)) != len(names) or not set(names).issubset(ENGLISH):
@@ -93,6 +93,8 @@ def run(policy, pre, post, folder, seed=50001, stride=10, swap=False, names=None
                     predictions.append(pred.copy())
                     actions.append(np.clip(pred[:, :stride], limits[:, None, :, 0], limits[:, None, :, 1]))
                     resume.wait()
+                    if progress:
+                        progress(len(actions), HORIZON // stride)
                     print(folder, "decision", len(actions), "/", HORIZON // stride,
                           "batch inference seconds", round(elapsed[-1], 3), flush=True)
                 results = [job.result() for job in jobs]
