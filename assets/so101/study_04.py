@@ -33,7 +33,8 @@ def evaluate(policy,pre,post,model,step,folder,conditions,*,callback=None,scene_
     if (folder/"source.json").exists():
         check(source==json.loads((folder/"source.json").read_text()),"Checkpoint changed")
     else:
-        save(folder/"source.json",source)
+        save(folder/"source.tmp",source)
+        (folder/"source.tmp").replace(folder/"source.json")
     policy.eval()
     screen(policy,pre,post,folder,callback=callback)
     for seed,swap in conditions:

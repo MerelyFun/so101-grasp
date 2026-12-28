@@ -43,7 +43,9 @@ def train(args,cfg,policy,data):
     expanded=getattr(args,"expanded",False)
     if plan is not None:
         from study_resume_04 import save_state, restore_state
-        check(args.mode in ("expert","dual") and (args.steps,args.micro)==(2048 if expanded else 512,4),"Unexpected configuration")
+        permitted = (4,8) if plan.get("study")==11 else (4,)
+        check(args.mode in ("expert","dual") and args.steps==(2048 if expanded else 512)
+              and args.micro in permitted, "Unexpected configuration")
     out=args.model
     probe=getattr(args,"probe",False)
     if not probe:
@@ -56,7 +58,11 @@ def train(args,cfg,policy,data):
     recipe=dict(mode=args.mode,base=str(BASE),tasks=[r["task"] for r in rows],sources=rows,
                 stats=stats,params=sum(p.numel() for p in params),steps=args.steps,micro=args.micro,
                 batch=8,seed=50001,optimizer=str(preset),schedule=str(cfg.get_scheduler_preset()))
-    if plan is not None:
+    if plan is not None and plan.get("study") == 11:
+        # The recovery dataset has a separate pinned index, split and normalization.
+        from study_11_data import recipe_for
+        recipe = recipe_for(recipe, args, cfg)
+    elif plan is not None:
         expected=json.loads(Path(plan["source"]).read_text())
         if expanded:
             # Transferred recipes pin the same model relative to the project root.
@@ -90,7 +96,8 @@ def train(args,cfg,policy,data):
     if args.resume:
         check(json.loads((out/"recipe.json").read_text())==recipe,"Changed recipe")
     elif not probe:
-        save(out/"recipe.json",recipe)
+        save(out/"recipe.tmp",recipe)
+        (out/"recipe.tmp").replace(out/"recipe.json")
     if not args.resume and args.mode!="expert" and not dual:
         policy.peft_config["default"].save_pretrained(out)
     rng=random.Random(recipe["seed"])
@@ -123,7 +130,7 @@ def train(args,cfg,policy,data):
         check(len(old)>=begin-1,"Incomplete log")
         tmp=out/"training.tmp"
         tmp.write_bytes(b"".join(old[:begin-1]))
-        log.rename(out/f"interrupted-{__import__('time').time_ns()}.jsonl")
+        (out/f"interrupted-{__import__('time').time_ns()}.jsonl").write_bytes(b"".join(old))
         tmp.replace(log)
     def finish_if_ready(step):
         if step not in ((256,512,1024,2048) if expanded else (256,512)):
@@ -188,7 +195,10 @@ def train(args,cfg,policy,data):
         with (out/"training.jsonl").open("a") as f:
             print(json.dumps(row),file=f)
         if step in (1,2,args.steps) or step%32==0:
-            print(step,total,row["seconds"],row["peak_mib"],flush=True)
+            if getattr(args, "progress", None):
+                args.progress(row)
+            else:
+                print(step,total,row["seconds"],row["peak_mib"],flush=True)
         if step in (1,96,256,args.steps) or (expanded and step in (512,1024)):
             opt.zero_grad(set_to_none=True)
             state=active(policy) if args.mode=="expert" or dual else adapter(policy)

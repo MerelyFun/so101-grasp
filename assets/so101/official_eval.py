@@ -125,8 +125,9 @@ def run(policy, pre, post, folder, seed=50001, stride=10, swap=False, names=None
                   denoise_steps=cfg.num_inference_steps, chunk=cfg.chunk_size, stride=stride,
                   hz=sim.HZ, batch_size=count, batch_inference_seconds=elapsed,
                   inference_seconds=sum(elapsed), rollout_seconds=duration, trials=trials, totals=totals)
-    save(folder / "report.json", report)
     for i, row in enumerate(trials):
         save_video(folder / row["video"], (image[i] for image in frames), sim.HZ // VIDEO_INTERVAL)
+    save(folder / "report.tmp", report)
+    (folder / "report.tmp").replace(folder / "report.json")
     print(folder, totals, flush=True)
     return report

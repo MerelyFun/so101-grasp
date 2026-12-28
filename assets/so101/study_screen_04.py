@@ -106,6 +106,8 @@ def run_screen(base, pre, post, folder):
         np.savez(path.with_suffix(".npz"),predictions=values,target=target)
         report.update(objects=names, tasks=tasks, tokens=tokens, seeds=list(SEEDS),
                       scene_seed=50001, shared_noise=True, denoise_steps=10)
-    with path.open("x", encoding="utf-8") as stream:
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
+    tmp.replace(path)
     return report

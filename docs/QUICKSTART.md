@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [已安装环境，直接跑一局](#运行演示)
 
-只训练八物品 π0.5 可直接按[第 10 轮命令](STUDY10.md)克隆仓库。下文的项目包用于复现两项辅助演示。
+只想训练 π0.5 时，完整解压第 11 轮一体包，双击「一键训练.cmd」并按 Y。Linux 在解压目录运行 `bash tools/study11.sh`。需要新电脑配置和结果说明时看[第 11 轮训练手册](STUDY11.md)。下文的项目包用于复现两项辅助演示。
 
 从[发布页](https://github.com/MerelyFun/so101-grasp/releases/latest)下载 `SO101-project.zip` 和 `SHA256SUMS.txt`。Windows 用户把两个文件放进新建的 `C:\SO101` 文件夹，Ubuntu 用户放在 `~/Downloads`。暂时不要解压。只跑演示无需训练包。
 

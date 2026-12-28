@@ -1,0 +1,113 @@
+{
+  "episodes": 110,
+  "by_task": {
+    "apple": 25,
+    "banana": 26,
+    "chips_bag": 24,
+    "jelly_pouch": 10,
+    "snack_carton": 10,
+    "soft_bread": 8,
+    "table_chip": 5,
+    "bowl_chip": 2
+  },
+  "recoveries": {
+    "apple": 3,
+    "banana": 4,
+    "snack_carton": 4,
+    "jelly_pouch": 4,
+    "chips_bag": 14,
+    "bowl_chip": 1
+  },
+  "withdrawals": {
+    "apple": 2,
+    "banana": 2,
+    "chips_bag": 1,
+    "jelly_pouch": 1,
+    "snack_carton": 1,
+    "soft_bread": 2
+  },
+  "windows": 2090,
+  "max_roundtrip_rad": 4.172325134277344e-07,
+  "index_sha256": "c93cf79a01b623c6738b0917b244ca70265c472ff555cd99a90f1a4790e10ed4",
+  "stats_sha256": "b5732d1b9ed0745889f8d1e975838e9f3ec989bce1ae9455c91fc539d2cfb01e",
+  "plan_sha256": "30bb8e4f2051f497163ee28b94fe66f978cf43f00c9d28ed5ea5e5752a2112c2",
+  "sample_counts": {
+    "apple": {
+      "full": 896,
+      "approach": 256,
+      "recovery": 256,
+      "close": 256,
+      "open": 256,
+      "withdrawal": 128
+    },
+    "banana": {
+      "approach": 256,
+      "full": 896,
+      "recovery": 256,
+      "close": 256,
+      "open": 256,
+      "withdrawal": 128
+    },
+    "snack_carton": {
+      "full": 896,
+      "recovery": 256,
+      "close": 256,
+      "open": 256,
+      "withdrawal": 128,
+      "approach": 256
+    },
+    "soft_bread": {
+      "full": 1152,
+      "close": 256,
+      "open": 256,
+      "withdrawal": 128,
+      "approach": 256
+    },
+    "jelly_pouch": {
+      "full": 896,
+      "close": 256,
+      "open": 256,
+      "withdrawal": 128,
+      "approach": 256,
+      "recovery": 256
+    },
+    "chips_bag": {
+      "close": 256,
+      "full": 896,
+      "open": 256,
+      "withdrawal": 128,
+      "approach": 256,
+      "recovery": 256
+    },
+    "table_chip": {
+      "full": 1280,
+      "open": 256,
+      "approach": 256,
+      "close": 256
+    },
+    "bowl_chip": {
+      "open": 256,
+      "full": 1216,
+      "approach": 256,
+      "recovery": 64,
+      "close": 256
+    }
+  },
+  "development": {
+    "scene_seed": 61010,
+    "noise_seeds": [
+      201,
+      202
+    ]
+  },
+  "development_starts": [
+    "f4c475ef00da913dc16fdf00de799b5163c297fcff53d2a14f9995e61cc775c3",
+    "ae33c330fea51b229339a726ff1abce8cfd154e5a1d382937d9924eea740c597"
+  ],
+  "data_archive_sha256": "7d78c9be5983458cb49fae89dbd4721acdfdfc7f274f6afd3cb92adc61ef738c",
+  "unique_initial_states": 28,
+  "distinct_action_sequences": 86,
+  "rejected": 32,
+  "study": 11,
+  "scope": "CPU data audit only. No policy performance measured."
+}

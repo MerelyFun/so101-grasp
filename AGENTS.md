@@ -8,7 +8,7 @@
 |---|---|---|
 | 安装、运行与下载 | [快速上手](docs/QUICKSTART.md) | 版本、环境、所需附件和预期输出 |
 | 仿真与设备接入 | [真机接入](docs/HARDWARE.md) · [仿真入口](tools/so101.sh) | 相机、关节单位、控制接口与执行边界 |
-| 数据与训练 | [第 10 轮计划](docs/STUDY10.md) · [训练入口](tools/study10.sh) · [历史训练](docs/TRAINING.md) | 数据来源、配方、断点、输出目录 |
+| 数据与训练 | [第 11 轮](docs/STUDY11.md) · [一键训练入口](tools/study11.sh) · [第 10 轮计划](docs/STUDY10.md) · [历史训练](docs/TRAINING.md) | 数据来源、配方、断点、输出目录 |
 | 评分与复核 | [逐局判定](assets/so101/study_goal_eval.py) · [开发集汇总](assets/so101/study_rank_05.py) | 样本是否完整、成功条件、失败原因 |
 
 先检查工作区差异和正在运行的任务。保留他人的改动、原始示范和已有实验。源码仓库不含训练权重，运行演示使用对应版本的项目包。运行八物品训练还需训练包。以实际配方、断点和报告为准，发现文档与程序不符时记录差异。
@@ -39,9 +39,11 @@
 
 ## 4. 验收与复现
 
+第 11 轮使用专用数据包。先用 `python3.12 tools/prepare_study11.py --check` 校验已解压的 110 条记录及权重。环境齐备后 `bash tools/study11.sh check` 检查 2,090 个完整窗口及开发初态。只有用户确认开训才运行训练模式。微批和显存配置写入配方，续训不得改变。新旧末步分别用各自归一化统计做 32 局配对评测，不使用独立验收组。
+
 | 检查 | 通过条件 | 结论范围 |
 |---|---|---|
-| 脚本与文档 | 分别运行 `bash -n tools/so101.sh`、`bash -n tools/train.sh`、`bash -n tools/study10.sh`，检查改动涉及的命令、链接和路径 | 语法与入口有效 |
+| 脚本与文档 | 分别运行 `bash -n tools/so101.sh`、`bash -n tools/train.sh`、`bash -n tools/study10.sh`、`bash -n tools/study11.sh`，检查改动涉及的命令、链接和路径 | 语法与入口有效 |
 | 项目包 | 在干净解压目录运行 `bash tools/so101.sh verify`，检查完整性和缺失提示 | 缺少底模仍可通过，需另测推理 |
 | 辅助演示 | 按变更运行 `bash tools/so101.sh blocks both` 或 `bash tools/so101.sh fruit apple`，核对报告和视频 | 单局只验证流程，公布成功率需复跑对应评测组 |
 | 八物品开发集 | `development.json` 中 `complete=true`，八种物品各四局，原位和换位各用两种噪声 | 用于筛选候选。`screen.json` 的 70 次首段动作比较只用于诊断 |

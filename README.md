@@ -1,22 +1,24 @@
 # SO-101 机械臂抓取与分拣
 
-在 MuJoCo 中用英文指令控制 SO-101。可以直接复现两套辅助抓放演示，也可以接着训练八物品自主抓取策略。
+用一句英文让机械臂从八种物品中选一件，抓起后放入绿盘。训练和评测都在 MuJoCo 仿真中运行，无需连接机械臂。
 
-**[第一次运行](docs/QUICKSTART.md)** · [下载项目包](https://github.com/MerelyFun/so101-grasp/releases/latest) · [失败分析与下一轮训练](docs/STUDY10.md) · [真机接入](docs/HARDWARE.md)
+## 在 RTX 5090 上训练 π0.5
 
-## 直接训练 π0.5 · study-10
+**Windows**　完整解压 `SO101-PI05-Study11.zip`，进入 `SO101-PI05`，双击 [一键训练.cmd](一键训练.cmd)，按 **Y**。第一次使用需要先配置 [WSL2 和 Ubuntu 24.04](docs/STUDY11.md#新电脑准备)。
 
-使用 Ubuntu 24.04 或 WSL2、支持 CUDA 13.2 的 NVIDIA 驱动，建议预留 50 GB。下面最后一条命令会新建虚拟环境、安装依赖、校验训练数据和底模，然后开始 2,048 步联合训练。只想验证环境时，先看[分步命令](docs/STUDY10.md)。
+**Ubuntu 24.04**　在解压后的目录或此版本仓库根目录运行一行。按 **Y** 开始，中断后执行同一行继续。
 
 ```bash
-sudo apt update
-sudo apt install -y git python3.12-venv libosmesa6 libgl1 libglfw3 libglib2.0-0t64 ffmpeg
-git clone --branch v1.2.0 --depth 1 https://github.com/MerelyFun/so101-grasp.git
-cd so101-grasp
-bash tools/study10.sh run
+bash tools/study11.sh
 ```
 
-另开终端在同一目录运行 `bash tools/study10.sh status` 查看最近一步。中断后用 `bash tools/study10.sh resume`。训练完成后运行 `bash tools/study10.sh eval all`，在相同场景下比较第 09、10 轮。第 10 轮只调整闭爪附近的采样频率，效果待测。
+一体包已含示范、起始权重和对照权重。用源码时，把随版本提供的 `SO101-study11-data.zip` 保持压缩放在仓库根目录。缺少数据时启动器会尝试从对应版本的 Release 下载。当前为发布前版本，公开的 v1.2.0 没有这份数据。无需依次训练之前的轮次。
+
+程序按需安装依赖、准备约 14.5 GB 的底模，再检查显存和首批梯度。建议预留 50 GB 空间。空闲的 32 GB 显卡优先将整个模型放在 GPU 上。完成 2,048 步后，程序自动对新旧模型各做 32 局仿真，在 `outputs/study-11/comparison.json` 中列出每种物品的变化。
+
+**为什么做这轮实验**　上一轮选出的薯片袋模型独立测试只抓起 2/20，完整放稳 0/20。新数据补充了抓偏后回正、松爪后撤离的画面和动作。先看同场景下能否多抓起、放得稳、少误碰。第 11 轮尚无训练成绩，RTX 5090 实机表现待测。
+
+[训练说明与数据审计](docs/STUDY11.md) · [第 09 轮逐局数据](docs/study09-evidence.json) · [仿真演示](docs/QUICKSTART.md) · [真机接入说明](docs/HARDWARE.md)
 
 ## 目前能做到什么
 
@@ -26,9 +28,9 @@ bash tools/study10.sh run
 | 指定苹果或香蕉放入绿盘 | π0.5 V4 分阶段控制，视觉纠偏 | 首次 **10/12**，计入重试 **12/12** | [看苹果入盘](outputs/handoff-apple-v4/apple_36202.mp4) |
 | 从八种物品中抓取指定的一件 | π0.5 联合微调，自主预测动作 | study-09 薯片袋独立验收持续抓起 **2/20**，完整放稳 **0/20** | [逐局数据](docs/study09-evidence.json) |
 
-**目前仅支持仿真。** 真机抓放执行器尚未实现，RTX 5090 环境尚未实测。两套辅助演示的成绩不能用来衡量八物品自主抓取能力。[查看评分标准、报告和复测命令](docs/RESULTS.md)
+**目前仅支持仿真。** 真机抓放执行器尚未实现。两套辅助演示的成绩不能用来衡量八物品自主抓取能力。[查看评分标准、报告和复测命令](docs/RESULTS.md)
 
-## 我需要下载什么
+## 复现已发布的演示和历史训练
 
 从 [GitHub Releases](https://github.com/MerelyFun/so101-grasp/releases/latest) 的 **Assets** 选择附件。只看录像无需安装。普通 `git clone` 和 `Source code` 不含微调权重。
 
@@ -38,6 +40,6 @@ bash tools/study10.sh run
 | 训练 study-10 | 直接克隆，入口自动取回训练包、底模和所需权重 | [第 10 轮计划](docs/STUDY10.md) |
 | 重现 study-08 或旧 study-09 快照 | `SO101-training.zip`（142 MB，47 条示范和历史断点） | [历史训练命令](docs/TRAINING.md) |
 
-第一次建议先跑方块分拣，脚本会下载约 2.94 GB 官方权重。水果演示与八物品训练共用约 14.5 GB 的官方 π0.5 底模，只需下载一次。
+方块分拣会下载约 2.94 GB 官方权重。水果演示与八物品训练共用约 14.5 GB 的官方 π0.5 底模，只需下载一次。
 
 [模型文件与下载排障](docs/HANDOFF.md) · [开发与验收规范](AGENTS.md)

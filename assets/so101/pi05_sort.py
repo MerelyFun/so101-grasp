@@ -63,11 +63,21 @@ def load_weights(checkpoint, config):
     return policy.eval().requires_grad_(False)
 
 
-def place_pi05_on_cuda(policy, device, *, resident_tail=0, resident_vision=False):
+def place_pi05_on_cuda(policy, device, *, resident_tail=0, resident_vision=False, full_resident=False):
     core = policy.model
     backbone = core.paligemma_with_expert
     paligemma = backbone.paligemma
     language = paligemma.model.language_model
+    if full_resident:
+        # Run before installing offload hooks. Preserve LeRobot's mixed dtypes
+        # and the shared embedding instead of casting the entire policy.
+        policy.to(device=device)
+        paligemma.lm_head.weight = language.embed_tokens.weight
+        if (any(p.device != device for p in policy.parameters()) or
+                any(b.device != device for b in policy.buffers()) or
+                paligemma.lm_head.weight is not language.embed_tokens.weight):
+            raise RuntimeError("Incomplete PI05 device placement")
+        return
     if resident_vision:
         paligemma.model.vision_tower.to(device)
     else:
